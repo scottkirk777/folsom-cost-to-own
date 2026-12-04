@@ -273,6 +273,14 @@ MAPTEXT = ('<p><strong>East of East Bidwell Street</strong> is where most of the
            '<p><strong>West of East Bidwell Street</strong> is mostly open on the map. The UC Davis Health clinic is here, near the freeway. Most of the land between here and Prairie City Road has no streets yet.</p>'
            '<p class="note">The shaded shape is the city limit south of the freeway. It takes in the freeway edge and a small piece south of White Rock Road, so it is a little larger than the 3,520 acre plan area. The street lines come from OpenStreetMap, which volunteers update, so a street built in the last few months may not be drawn yet.</p>')
 S["osm"] = "https://www.openstreetmap.org/copyright"
+S.update({"dignity": "https://www.dignityhealth.org/sacramento/about-us/press-center/dignity-health-breaks-ground-on-advanced-ambulatory-care-center-at-folsom-ranch",
+ "dignityxl": "https://www.xlconstruction.com/news/beaming-up-dignity-healths-new-folsom-ranch-facility-reaches-new-heights/",
+ "size2023": "https://www.abc10.com/article/news/local/folsom-orangevale/folsom-ranch-construction-progresses-2023/103-29eef939-d037-4dcc-8844-12a7415eff74",
+ "eid": "https://www.eid.org/doing-business-with-eid/design-and-construction-standards/folsom-heights",
+ "area40": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/aerojet-s-area-40",
+ "area40wb": "https://www.waterboards.ca.gov/rwqcb5/water_issues/site_cleanup/aerojet/aerojet2026july_update.pdf",
+ "undercross": "https://www.cbsnews.com/sacramento/news/folsom-highway-50-trail-undercrossing-bike-trail-gap",
+ "corpyard": "https://www.folsom.ca.us/Home/Components/News/News/4570/211"})
 def mapfig(lead=""):
     return (lead + '<figure class="s50mapfig"><a href="/south-of-50/south-of-50-map.svg"><picture><source media="(max-width:760px)" srcset="/south-of-50/south-of-50-map-phone.svg"><img src="/south-of-50/south-of-50-map.svg" width="1200" height="918" loading="lazy" '
             'alt="Map of Folsom south of Highway 50. The area runs from Highway 50 south to White Rock Road and from Prairie City Road east to the El Dorado County line. East Bidwell Street crosses it north to south. Six numbered places are listed below the map."></picture></a>'
@@ -726,7 +734,7 @@ coming_sections = blk(
  '<h2 id="shops-and-services">Shops and services</h2>' +
  ctable("Retail and health care on the way", [
   ("Alder Creek Marketplace. Anchored by Safeway with a fuel station, on a 15 acre site", "90% leased as of May 2026. Opening planned for fall 2027", a(S["safeway"], "Connect CRE")),
-  ("Folsom Ranch Medical Center, Dignity Health", "Site work under way in early 2025, with a new phasing plan approved", a(S["semi"], "City update, Mar 2025")),
+  ("Dignity Health Advanced Ambulatory Care Center. Three stories, 90,000 square feet, at Alder Creek Parkway and McCarthy Way", "Under construction. The steel frame was finished in July 2026. First patients expected September 2027", a(S["dignityxl"], "XL Construction, July 2026")),
   ("UC Davis Health Folsom Center for Health", "First building open. The health system says more facilities are planned on the campus", a(S["ucd"], "UC Davis Health")),
   ("Folsom Ranch Sports Complex, The Mettle Shop", "Pre-application meetings with the city", a(S["semi"], "City update, Mar 2025"))]) +
  '<p>Announced for Alder Creek Marketplace besides Safeway: Chipotle, MOD Pizza, Jersey Mike\'s, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services.</p>') + blk(
@@ -913,7 +921,7 @@ health_sections = blk(
  '<h2 id="what-is-planned">What is planned</h2>' +
  table("Health care on the way", ["What", "Stage", "Source"], [
   ("More buildings on the UC Davis Health campus", "Planned. UC Davis Health says more facilities are coming but gives no dates", a(S["ucd"], "UC Davis Health")),
-  ("Folsom Ranch Medical Center, Dignity Health", "Site work was under way in early 2025, and the city approved a new phasing plan", a(S["semi"], "City update, Mar 2025")),
+  ("Dignity Health Advanced Ambulatory Care Center. Three stories, 90,000 square feet, at Alder Creek Parkway and McCarthy Way", "Under construction. Ground was broken in October 2025 and the steel frame was finished in July 2026. The builder expects first patients in September 2027. Planned: an outpatient surgery center and specialty care", a(S["dignity"], "Dignity Health, Oct 2025") + ". " + a(S["dignityxl"], "XL Construction, July 2026")),
   ("Transit link between the medical campuses and light rail", "Study. Caltrans awarded a planning grant for service to the Iron Point light rail station", a(S["semi"], "City update, Mar 2025"))], cls="s50stk")) + blk(
  '<h2 id="north-of-50">Just north of 50</h2>'
  '<p>The city\'s hospital, Dignity Health Mercy Hospital of Folsom, is at 1650 Creekside Drive, north of Highway 50. So are the Kaiser Permanente Folsom Medical Offices at 2155 Iron Point Road, which list urgent care and a pharmacy.</p>'
@@ -921,10 +929,10 @@ health_sections = blk(
  '<h2 id="pets">For pets</h2>'
  f'<p>{a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care")} is at 3260 East Bidwell Street, at The Shops at Folsom Ranch.</p>')
 health_faqs = pairs([
- ("Is there a hospital south of 50 in Folsom?", "Not a full hospital yet. The UC Davis Health Folsom Medical Care Clinic is open at 14264 Innovation Drive, and Dignity Health has a medical center planned. Folsom's hospital, Mercy Hospital of Folsom, is north of Highway 50."),
+ ("Is there a hospital south of 50 in Folsom?", "Not a full hospital yet. The UC Davis Health Folsom Medical Care Clinic is open at 14264 Innovation Drive, and Dignity Health is building an outpatient care center due in fall 2027. Folsom's hospital, Mercy Hospital of Folsom, is north of Highway 50."),
  ("When did the UC Davis clinic in Folsom Ranch open?", "It opened to patients on Sept 2, 2025, after a ribbon cutting on Aug 15, 2025. The three-story, 114,000 square foot building cost $182 million."),
  ("What services does the UC Davis Folsom clinic offer?", "UC Davis Health lists primary care, pediatrics and family medicine, cardiology, neurology, hematology and oncology, sports medicine, cancer infusion with 16 bays, lab work and imaging including MRI and CT."),
- ("Is Dignity Health building in Folsom Ranch?", "Yes. The City of Folsom's update for early 2025 showed site work under way for the Folsom Ranch Medical Center and a new phasing plan approved. No opening date is posted."),
+ ("Is Dignity Health building in Folsom Ranch?", "Yes. Dignity Health broke ground in October 2025 on an Advanced Ambulatory Care Center at Alder Creek Parkway and McCarthy Way. It is three stories and 90,000 square feet. The builder expects first patients in September 2027. Dignity Health calls it the first phase of a possible full medical campus."),
 ])
 page("/south-of-50/health-care/",
  "Health Care South of 50 in Folsom: UC Davis Clinic and What's Planned",
@@ -932,11 +940,11 @@ page("/south-of-50/health-care/",
  "Health care", "South of 50 · Health care", "What health care is south of 50 in Folsom?",
  "<strong>The UC Davis Health Folsom Medical Care Clinic, open since Sept 2, 2025.</strong> It is a three-story, 114,000 square foot building at 14264 Innovation Drive with primary care, specialists, imaging and cancer infusion. Dignity Health has a medical center planned nearby. Folsom broker Scott Kirk pulled this from UC Davis Health and city records.",
  ["<strong>Open:</strong> UC Davis Health clinic, 14264 Innovation Dr.",
-  "<strong>Planned:</strong> Folsom Ranch Medical Center by Dignity Health, and more UC Davis buildings.",
+  "<strong>Next:</strong> a Dignity Health outpatient care center, with first patients expected September 2027.",
   "<strong>Hospital:</strong> Mercy Hospital of Folsom, north of 50."],
  '<h2 id="at-a-glance">Health care at a glance</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
  table("Open and planned", [], [("UC Davis Health clinic", "Open"), ("More UC Davis buildings", "Planned"),
-  ("Dignity Health medical center", "Planned"), ("Full hospital south of 50", "None yet"), ("Veterinary hospital", "Open")], numcols=(1,)) +
+  ("Dignity Health care center", "Fall 2027"), ("Full hospital south of 50", "None yet"), ("Veterinary hospital", "Open")], numcols=(1,)) +
  f'<p class="note">Sources: {a(S["ucd"], "UC Davis Health")} and the {a(S["semi"], "City of Folsom")}.</p>',
  health_sections, health_faqs, CTA_H2, CTA_P, btn2=("#uc-davis-health", "See the clinic details"))
 
@@ -949,6 +957,9 @@ shop_sections = blk(
   (a("https://slicehouse.com/folsom", "Slice House by Tony Gemignani"), "Pizza. 3210 E Bidwell St #100", "Feb 3, 2024"),
   (a("https://www.bentoboxrestaurants.com/", "Bento Box"), "Sushi and Japanese. 3210 E Bidwell St #120", "Open"),
   (a(S["g1"], "Golden 1 Credit Union"), "Credit union branch. 3230 E Bidwell St #140", "Dec 20, 2024"),
+  ("Starbucks", "Coffee. 3250 E Bidwell St", "Open"),
+  ("Habit Burger and Grill", "Burgers, with a drive-thru. 3290 E Bidwell St", "Open"),
+  ("Chevron with ExtraMile", "Gas and convenience store. 3240 E Bidwell St", "Open"),
   (a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care"), "Vet. 3260 E Bidwell St", "Open")], cls="s50stk") +
  tl([("Dec 7, 2023", True, "Capriotti\'s opens.", "The first business at The Shops."), ("Feb 3, 2024", False, "Slice House opens.", ""), ("Dec 20, 2024", False, "Golden 1 opens its branch.", ""), ("Fall 2027", False, "Safeway, planned.", "The first supermarket, across the street.")]) +
  f'<p class="s50src">Sources: {a(S["cap"], "ABC10")}. {a(S["slice"], "Pizza Marketplace")}. {a(S["bento"], "ABC10 on Bento Box")}. {a(S["g1"], "Golden 1")}.</p>', first=True) + blk(
@@ -973,8 +984,8 @@ page("/south-of-50/shopping-and-dining/",
  "Shopping and Dining South of 50 in Folsom: What's Open, What's Coming",
  "Capriotti's, Slice House, Bento Box and Golden 1 are open at The Shops at Folsom Ranch. Safeway anchors Alder Creek Marketplace, planned for fall 2027.",
  "Shopping and dining", "South of 50 · Shopping and dining", "Where can you eat and shop south of 50 in Folsom?",
- "<strong>At The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway.</strong> Capriotti's, Slice House and Bento Box are open there, with a Golden 1 branch and a vet. The first supermarket, Safeway, is planned across the street for fall 2027. Folsom broker Scott Kirk keeps this list and checks each place.",
- ["<strong>Open now:</strong> three restaurants, a credit union and a vet.",
+ "<strong>At The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway.</strong> Capriotti's, Slice House, Bento Box, Habit Burger and Starbucks are open there, with a gas station, a Golden 1 branch and a vet. The first supermarket, Safeway, is planned across the street for fall 2027. Folsom broker Scott Kirk keeps this list and checks each place.",
+ ["<strong>Open now:</strong> five places to eat or get coffee, a gas station, a credit union and a vet.",
   "<strong>Coming:</strong> Safeway and ten more tenants at Alder Creek Marketplace, fall 2027.",
   "<strong>Not listed:</strong> anything not confirmed open."],
  '<h2 id="at-a-glance">Shopping at a glance</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
@@ -1168,14 +1179,19 @@ SRC = [("City of Folsom", [
   ("City Council presentations", "Dated council items on parks, maps and the school site", S["council"]),
   ("Fire Station 34 news", "Opening and the police records counter", S["fs34"]),
   ("Prospector Park and Fire Station 34 groundbreaking news", "Nine parks and two fire stations planned", S["parks"]),
-  ("Housing study page", "The Aug 27, 2024 density changes", S["density"])]),
+  ("Housing study page", "The Aug 27, 2024 density changes", S["density"]),
+  ("Aerojet Area 40 page", "The 75 acre cleanup site at the southwest corner", S["area40"]),
+  ("Corporation yard news item, June 2026", "The 36 acre yard site south of the Connector", S["corpyard"])]),
  ("Schools", [
   ("Folsom Cordova Unified School District, Folsom Ranch page", "Schools serving the area and tentative opening dates", S["fcusd"])]),
  ("Other agencies", [
   ("Capital SouthEast Connector JPA, project overview", "White Rock Road phases, budget and status", S["jpa"]),
   ("State CEQA record, Toll Brothers Alder Creek", "The June 24, 2026 notice of exemption", S["tollnoe"]),
   ("UC Davis Health", "The Folsom Medical Care Clinic", S["ucd"]),
-  ("Kaiser Permanente", "Folsom Medical Offices, north of 50", S["kaiser"])]),
+  ("Kaiser Permanente", "Folsom Medical Offices, north of 50", S["kaiser"]),
+  ("Dignity Health, Oct 2, 2025", "Groundbreaking for the Advanced Ambulatory Care Center", S["dignity"]),
+  ("El Dorado Irrigation District", "Folsom Heights water and sewer service", S["eid"]),
+  ("Central Valley Water Board, July 2026", "Aerojet Area 40 cleanup status", S["area40wb"])]),
  ("News and company announcements", [
   ("ABC10", "Capriotti's opening, Prospector Park, Alder Creek Elementary, Bento Box, Alder Creek Marketplace approval", S["cap"]),
   ("Connect CRE, May 26, 2026", "Alder Creek Marketplace tenants and opening", S["safeway"]),
@@ -1184,7 +1200,10 @@ SRC = [("City of Folsom", [
   ("Taylor Morrison news release, Sept 5, 2018", "First model homes", S["tm"]),
   ("Rancho Cordova Independent, Nov 3, 2022", "White Rock Road ribbon cutting", S["conn"]),
   ("KFBK", "Mangini Ranch Elementary groundbreaking", S["kfbk"]),
-  ("Roseville Today", "Southpointe at Folsom Ranch", S["southpointe"])]),
+  ("Roseville Today", "Southpointe at Folsom Ranch", S["southpointe"]),
+  ("ABC10, late 2023", "Approved homes, population and jobs at buildout", S["size2023"]),
+  ("CBS Sacramento, Dec 16, 2025", "Highway 50 trail undercrossing", S["undercross"]),
+  ("XL Construction, July 2026", "Dignity Health building size and schedule", S["dignityxl"])]),
  ("Sacramento County and MetroList", [
   ("2026-27 Sacramento County tax bills", "Mello-Roos and district charges on sample bills. See the bill register", "/method/#bill-register")])]
 src_sections = ""
@@ -1270,6 +1289,46 @@ _v["title"] = "Villages and Builders South of 50 in Folsom, From the City Report
 _v["crumb"] = "Villages and builders"; _v["eyebrow"] = "South of 50 · Villages and builders"
 _v["h1"] = "What are the villages south of 50 in Folsom, and who built them?"
 QUEUE["/south-of-50/"]["faqs"] += [f for f in map_faqs if f[0] in ("What are the boundaries of the Folsom Plan Area?", "Which exit do you take for Folsom Ranch?")]
+
+# ================================================================ RESEARCH ADDED DEC 3 (evening)
+_o = QUEUE["/south-of-50/"]
+_big = blk('<h2 id="how-big">How big it will get</h2>' + stamp('City of Folsom figures, as reported by ABC10 in late 2023') +
+ tiles([("11,461", "Homes the plan is approved for"), ("27,510", "People expected to live here when it is built out"), ("7,800", "Jobs expected at buildout"), ("43%", "Of the approved homes finished by Nov 1, 2026")]) +
+ '<p>The city said in late 2023 that the area is approved for 11,461 homes and about 27,510 people. With 4,962 homes and apartments finished, it is a little under halfway there.</p>'
+ f'<p class="note">In August 2024 the City Council allowed more homes in the Town Center and other spots, so the final count may end up higher. Sources: {a(S["size2023"], "ABC10, quoting a city spokeswoman")}. {a(S["density"], "City of Folsom housing study page")}.</p>')
+_k = '<section class="blk"><div class="wrap narrow">\n<h2 id="what-it-costs">'
+assert _k in _o["sections"]; _o["sections"] = _o["sections"].replace(_k, _big + _k)
+_o["faqs"] += pairs([("How many homes will Folsom Ranch have when it is finished?", "The City of Folsom said in late 2023 that the area south of Highway 50 is approved for 11,461 homes and about 27,510 residents. As of Nov 1, 2026, 4,962 homes and apartments were finished. A 2024 council action allowed more homes in some spots, so the final number may be higher.")])
+
+_c = QUEUE["/south-of-50/whats-coming/"]
+_c["sections"] += blk('<h2 id="also-coming">Also on the way</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("Smaller projects with a record behind them", ["What", "Stage", "Source"], [
+  ("Highway 50 trail undercrossing at Placerville Road. Links the trails north and south of the freeway", "In design. Construction expected summer 2027, at about $2.2 million", a(S["undercross"], "CBS Sacramento, Dec 2025")),
+  ("City corporation yard. A 36 acre site south of the Capital SouthEast Connector", "The City Council approved site planning on May 26, 2026. The city calls it a first step", a(S["corpyard"], "City of Folsom, June 2026")),
+  ("Folsom Heights. 190 acres at the east edge, by the county line", "Under development. Planned for 530 homes and commercial units", a(S["eid"], "El Dorado Irrigation District"))], cls="s50stk")) + blk(
+ '<h2 id="area-40">The land that has to wait: Aerojet Area 40</h2>'
+ '<p>Not all of South of 50 is ready to build on. Area 40 is 75 acres northeast of White Rock Road and Prairie City Road, at the southwest corner of the area. Aerojet used it in the late 1960s and early 1970s, and the soil and groundwater there are contaminated with rocket fuel materials.</p>'
+ '<p>The city says the land is closed to the public and that the public is not currently at risk. Cleanup is overseen by the U.S. EPA, the state Department of Toxic Substances Control and the regional water board. Soil was dug out in 2019 and 2020 and a groundwater barrier went in during 2020. As of July 2026 there was no final cleanup decision yet.</p>'
+ f'<p class="note">This is at the far southwest corner. The homes built so far are on the east side of the area. Sources: {a(S["area40"], "City of Folsom, Aerojet Area 40")}. {a(S["area40wb"], "Central Valley Water Board, July 2026 update")}.</p>')
+_c["faqs"] += pairs([("Is there contaminated land in the Folsom Plan Area?", "Yes, one area. Aerojet Area 40 is 75 acres at the southwest corner, northeast of White Rock Road and Prairie City Road. The soil and groundwater are contaminated with rocket fuel materials from Aerojet's use decades ago. The city says the public is not currently at risk. Cleanup is overseen by the EPA and state agencies, and no final cleanup decision was in place as of July 2026."),
+ ("Is Dignity Health opening in Folsom Ranch?", "Yes. An Advanced Ambulatory Care Center is under construction at Alder Creek Parkway and McCarthy Way. The builder expects first patients in September 2027.")])
+
+_p = QUEUE["/south-of-50/parks-and-trails/"]
+_p["sections"] += blk('<h2 id="crossing-50">Crossing Highway 50 on a bike</h2>'
+ '<p>Today the trails north and south of the freeway do not connect. The city plans an undercrossing beneath Highway 50 along Placerville Road to link them. A city project manager said it would let a rider go from the American River Bike Trail all the way to White Rock Road.</p>'
+ '<p>The project is in design. Construction is expected to start in summer 2027, at an estimated $2.2 million, most of it from a state grant.</p>'
+ f'<p class="note">By the end of 2023 the city counted eight miles of paved, separated trails built south of 50. Sources: {a(S["undercross"], "CBS Sacramento, Dec 16, 2025")}. {a(S["size2023"], "ABC10, late 2023")}.</p>')
+_p["faqs"] += pairs([("Can you bike from Folsom Ranch to the American River trail?", "Not on a connected trail yet. The city plans an undercrossing beneath Highway 50 along Placerville Road to link the trails north and south of the freeway. Construction is expected to start in summer 2027.")])
+
+_m = QUEUE["/south-of-50/measure-w/"]
+_m["sections"] += blk('<h2 id="folsom-heights-water">One exception: Folsom Heights</h2>'
+ '<p>A small part of the area gets its water from somewhere else. Folsom Heights is 190 acres at the east edge, by the county line. It has been in the El Dorado Irrigation District service area since the 1970s. The district says it will provide water and sewer there for 530 homes and commercial units, and those owners will get district bills, not City of Folsom water bills.</p>'
+ f'<p class="s50src">Source: {a(S["eid"], "El Dorado Irrigation District, Folsom Heights")}.</p>')
+_m["faqs"] += pairs([("Who provides water in Folsom Heights?", "The El Dorado Irrigation District, not the City of Folsom. Folsom Heights is 190 acres at the east edge of the area south of Highway 50, and the district says it will serve 530 homes and commercial units there.")])
+
+_s = QUEUE["/south-of-50/shopping-and-dining/"]
+_s["sections"] = _s["sections"].replace('<p class="s50src">Sources: ' + a(S["cap"], "ABC10"), '<p class="note">Starbucks, Habit Burger and Chevron were confirmed open from their current business listings on ' + TODAY_TXT + '. Their opening dates are not on file.</p><p class="s50src">Sources: ' + a(S["cap"], "ABC10"), 1)
+assert "confirmed open from their current business listings" in _s["sections"]
 for _p in QUEUE.values():
     render(**_p)
 import shutil
