@@ -280,7 +280,9 @@ S.update({"dignity": "https://www.dignityhealth.org/sacramento/about-us/press-ce
  "area40": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/aerojet-s-area-40",
  "area40wb": "https://www.waterboards.ca.gov/rwqcb5/water_issues/site_cleanup/aerojet/aerojet2026july_update.pdf",
  "undercross": "https://www.cbsnews.com/sacramento/news/folsom-highway-50-trail-undercrossing-bike-trail-gap",
- "corpyard": "https://www.folsom.ca.us/Home/Components/News/News/4570/211"})
+ "corpyard": "https://www.folsom.ca.us/Home/Components/News/News/4570/211",
+ "pasp": "https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/CityofFolsom-DEIR/N_Folsom_PASP.pdf",
+ "densitynod": "https://ceqanet.lci.ca.gov/2023070470/4", "sacrt": "https://www.sacrt.com/folsom/"})
 def mapfig(lead=""):
     return (lead + '<figure class="s50mapfig"><a href="/south-of-50/south-of-50-map.svg"><picture><source media="(max-width:760px)" srcset="/south-of-50/south-of-50-map-phone.svg"><img src="/south-of-50/south-of-50-map.svg" width="1200" height="918" loading="lazy" '
             'alt="Map of Folsom south of Highway 50. The area runs from Highway 50 south to White Rock Road and from Prairie City Road east to the El Dorado County line. East Bidwell Street crosses it north to south. Six numbered places are listed below the map."></picture></a>'
@@ -1191,6 +1193,9 @@ SRC = [("City of Folsom", [
   ("Kaiser Permanente", "Folsom Medical Offices, north of 50", S["kaiser"]),
   ("Dignity Health, Oct 2, 2025", "Groundbreaking for the Advanced Ambulatory Care Center", S["dignity"]),
   ("El Dorado Irrigation District", "Folsom Heights water and sewer service", S["eid"]),
+  ("SacRT, Folsom transit service", "Bus routes and light rail", S["sacrt"]),
+  ("State CEQA record, Aug 2024", "Room for up to 1,882 more homes in the plan area", S["densitynod"]),
+  ("Folsom Plan Area Specific Plan, LAFCO copy", "Early history, plan totals, the Town Center", S["pasp"]),
   ("Central Valley Water Board, July 2026", "Aerojet Area 40 cleanup status", S["area40wb"])]),
  ("News and company announcements", [
   ("ABC10", "Capriotti's opening, Prospector Park, Alder Creek Elementary, Bento Box, Alder Creek Marketplace approval", S["cap"]),
@@ -1294,11 +1299,14 @@ QUEUE["/south-of-50/"]["faqs"] += [f for f in map_faqs if f[0] in ("What are the
 _o = QUEUE["/south-of-50/"]
 _big = blk('<h2 id="how-big">How big it will get</h2>' + stamp('City of Folsom figures, as reported by ABC10 in late 2023') +
  tiles([("11,461", "Homes the plan is approved for"), ("27,510", "People expected to live here when it is built out"), ("7,800", "Jobs expected at buildout"), ("43%", "Of the approved homes finished by Nov 1, 2026")]) +
- '<p>The city said in late 2023 that the area is approved for 11,461 homes and about 27,510 people. With 4,962 homes and apartments finished, it is a little under halfway there.</p>'
- f'<p class="note">In August 2024 the City Council allowed more homes in the Town Center and other spots, so the final count may end up higher. Sources: {a(S["size2023"], "ABC10, quoting a city spokeswoman")}. {a(S["density"], "City of Folsom housing study page")}.</p>')
+ '<p>The city said in late 2023 that the area is approved for 11,461 homes and about 27,510 people. With 4,962 homes and apartments finished, it is a little under halfway there.</p>' +
+ tl([("2011", False, "The plan as filed: 10,210 homes.", "The specific plan on file with the county boundary commission allotted 10,210 homes and a population of 24,335."),
+     ("2023", True, "Approved for 11,461 homes.", "The city figure in late 2023, with about 27,510 residents and 7,800 jobs at buildout."),
+     ("2024", False, "Room for up to 1,882 more.", "On Aug 27, 2024 the City Council raised allowed densities in targeted spots. The state filing says that allows the potential for 1,882 more homes in the Folsom Plan Area over 12 to 20 years, with 251,266 fewer square feet of non-residential space.")]) +
+ f'<p class="note">These are three different records, not one running total. The 1,882 is a ceiling on what could be added, not homes that are planned or approved one by one. Sources: {a(S["pasp"], "Folsom Plan Area Specific Plan, LAFCO copy")}. {a(S["size2023"], "ABC10, quoting a city spokeswoman")}. {a(S["densitynod"], "State CEQA record, Aug 2024")}.</p>')
 _k = '<section class="blk"><div class="wrap narrow">\n<h2 id="what-it-costs">'
 assert _k in _o["sections"]; _o["sections"] = _o["sections"].replace(_k, _big + _k)
-_o["faqs"] += pairs([("How many homes will Folsom Ranch have when it is finished?", "The City of Folsom said in late 2023 that the area south of Highway 50 is approved for 11,461 homes and about 27,510 residents. As of Nov 1, 2026, 4,962 homes and apartments were finished. A 2024 council action allowed more homes in some spots, so the final number may be higher.")])
+_o["faqs"] += pairs([("How many homes will Folsom Ranch have when it is finished?", "The City of Folsom said in late 2023 that the area south of Highway 50 is approved for 11,461 homes and about 27,510 residents. As of Nov 1, 2026, 4,962 homes and apartments were finished. A 2024 council action allows the potential for up to 1,882 more over 12 to 20 years.")])
 
 _c = QUEUE["/south-of-50/whats-coming/"]
 _c["sections"] += blk('<h2 id="also-coming">Also on the way</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
@@ -1329,6 +1337,22 @@ _m["faqs"] += pairs([("Who provides water in Folsom Heights?", "The El Dorado Ir
 _s = QUEUE["/south-of-50/shopping-and-dining/"]
 _s["sections"] = _s["sections"].replace('<p class="s50src">Sources: ' + a(S["cap"], "ABC10"), '<p class="note">Starbucks, Habit Burger and Chevron were confirmed open from their current business listings on ' + TODAY_TXT + '. Their opening dates are not on file.</p><p class="s50src">Sources: ' + a(S["cap"], "ABC10"), 1)
 assert "confirmed open from their current business listings" in _s["sections"]
+
+# ---- research pass 2: town center, transit, plan totals
+_c["sections"] += blk('<h2 id="town-center">The Town Center</h2>'
+ '<p>The plan sets aside a Town Center that is not built yet. The specific plan describes it as a mixed-use core with homes, live and work studios, shops, restaurants, an urban park and a municipal center. It sits south of the main parkway and west of East Bidwell Street, which the plan still calls Scott Road.</p>'
+ '<p>This is where the 2024 density change matters most. The city named the Town Center as a main target for the added housing.</p>'
+ f'<p class="note">The plan gives the mixed-use land a target of 681 homes and 205,952 square feet of commercial space. Those are the figures in the plan on file, before the 2024 change. Sources: {a(S["pasp"], "Folsom Plan Area Specific Plan, LAFCO copy")}. {a(S["density"], "City of Folsom housing study page")}.</p>')
+_c["faqs"] += pairs([("Is there a town center planned for Folsom Ranch?", "Yes. The Folsom Plan Area Specific Plan sets aside a mixed-use Town Center west of East Bidwell Street, with homes, shops, restaurants, an urban park and a municipal center. It is not built yet. In 2024 the City Council raised the allowed housing density there.")])
+_r = QUEUE["/south-of-50/roads/"]
+_r["sections"] += blk('<h2 id="transit-today">Transit today</h2>' + stamp(f'SacRT Folsom service page, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ '<p>SacRT runs Folsom transit. Its Folsom page lists two bus routes. Route 10 runs between Historic Folsom and the Iron Point light rail station. Route 20 runs from Empire Ranch to Broadstone on school days. Neither is described as running south of Highway 50.</p>'
+ '<p>The nearest light rail is the Gold Line at Iron Point station, north of the freeway. SacRT also lists an on-demand shuttle called SacRT Flex, but the page does not show its service area. Check with SacRT before counting on it.</p>'
+ f'<p class="s50src">Source: {a(S["sacrt"], "SacRT, Folsom transit service")}.</p>')
+_r["faqs"] = [f for f in _r["faqs"] if f[0] != "Is there public transit south of 50 in Folsom?"] + pairs([("Is there public transit south of 50 in Folsom?", "Not a fixed bus route that SacRT lists. Its Folsom page shows Route 10 and Route 20, and neither is described as running south of Highway 50. The nearest light rail is the Gold Line at Iron Point station. The plan for the area includes a transit corridor on Alder Creek Parkway for the future.")])
+_p["sections"] += blk('<h2 id="the-plan-on-paper">The open space, to the acre</h2>'
+ '<p>The specific plan on file puts natural open space at 1,053.1 acres, exactly 30.0 percent of the 3,510.4 acre plan. It lists about 121.7 acres of parks: two community parks of 44.5 and 26.1 acres, 47.6 acres of neighborhood parks and 3.5 acres of local parks.</p>'
+ f'<p class="note">The city\'s current page says more than 130 acres of parks, so the park plan has grown since. Source: {a(S["pasp"], "Folsom Plan Area Specific Plan, LAFCO copy")}.</p>')
 for _p in QUEUE.values():
     render(**_p)
 import shutil
