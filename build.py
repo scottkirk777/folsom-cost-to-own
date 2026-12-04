@@ -1300,7 +1300,7 @@ _o = QUEUE["/south-of-50/"]
 _big = blk('<h2 id="how-big">How big it will get</h2>' + stamp('City of Folsom figures, as reported by ABC10 in late 2023') +
  tiles([("11,461", "Homes the plan is approved for"), ("27,510", "People expected to live here when it is built out"), ("7,800", "Jobs expected at buildout"), ("43%", "Of the approved homes finished by Nov 1, 2026")]) +
  '<p>The city said in late 2023 that the area is approved for 11,461 homes and about 27,510 people. With 4,962 homes and apartments finished, it is a little under halfway there.</p>' +
- tl([("2011", False, "The plan as filed: 10,210 homes.", "The specific plan on file with the county boundary commission allotted 10,210 homes and a population of 24,335."),
+ tl([("At first", False, "The plan as filed: 10,210 homes.", "The copy of the specific plan filed with the county boundary commission during the environmental review allotted 10,210 homes and a population of 24,335."),
      ("2023", True, "Approved for 11,461 homes.", "The city figure in late 2023, with about 27,510 residents and 7,800 jobs at buildout."),
      ("2024", False, "Room for up to 1,882 more.", "On Aug 27, 2024 the City Council raised allowed densities in targeted spots. The state filing says that allows the potential for 1,882 more homes in the Folsom Plan Area over 12 to 20 years, with 251,266 fewer square feet of non-residential space.")]) +
  f'<p class="note">These are three different records, not one running total. The 1,882 is a ceiling on what could be added, not homes that are planned or approved one by one. Sources: {a(S["pasp"], "Folsom Plan Area Specific Plan, LAFCO copy")}. {a(S["size2023"], "ABC10, quoting a city spokeswoman")}. {a(S["densitynod"], "State CEQA record, Aug 2024")}.</p>')
