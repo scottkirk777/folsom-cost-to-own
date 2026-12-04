@@ -265,6 +265,7 @@ import json, subprocess, os
 _mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "map.py")
 if os.path.exists(_mp):
     subprocess.run([sys.executable, _mp, os.path.join(REPO, "south-of-50", "south-of-50-map.svg")], check=True)
+    subprocess.run([sys.executable, _mp, os.path.join(REPO, "south-of-50", "south-of-50-map-phone.svg"), "phone"], check=True)
 MARKS = [(1, "The Shops at Folsom Ranch", "Open", "/south-of-50/shopping-and-dining/"), (2, "Alder Creek Marketplace and Safeway", "Planned for fall 2027", "/south-of-50/shopping-and-dining/#alder-creek-marketplace"),
          (3, "UC Davis Health Folsom Medical Care Clinic", "Open", "/south-of-50/health-care/"), (4, "Alder Creek Elementary", "Open", "/south-of-50/schools/"),
          (5, "Mangini Ranch Elementary", "Open", "/south-of-50/schools/"), (6, "Prospector Park", "Open", "/south-of-50/parks-and-trails/")]
@@ -273,9 +274,9 @@ MAPTEXT = ('<p><strong>East of East Bidwell Street</strong> is where most of the
            '<p class="note">The shaded shape is the city limit south of the freeway. It takes in the freeway edge and a small piece south of White Rock Road, so it is a little larger than the 3,520 acre plan area. The street lines come from OpenStreetMap, which volunteers update, so a street built in the last few months may not be drawn yet.</p>')
 S["osm"] = "https://www.openstreetmap.org/copyright"
 def mapfig(lead=""):
-    return (lead + '<figure class="s50mapfig"><a href="/south-of-50/south-of-50-map.svg"><img src="/south-of-50/south-of-50-map.svg" width="1200" height="918" loading="lazy" '
-            'alt="Map of Folsom south of Highway 50. The area runs from Highway 50 south to White Rock Road and from Prairie City Road east to the El Dorado County line. East Bidwell Street crosses it north to south. Six numbered places are listed below the map."></a>'
-            '<figcaption>Shaded: the Folsom city limit south of Highway 50. Yellow dots are open. The white dot is planned. Diamonds show about where the two proposed interchanges would go. Tap the map to open it full size.</figcaption></figure>'
+    return (lead + '<figure class="s50mapfig"><a href="/south-of-50/south-of-50-map.svg"><picture><source media="(max-width:760px)" srcset="/south-of-50/south-of-50-map-phone.svg"><img src="/south-of-50/south-of-50-map.svg" width="1200" height="918" loading="lazy" '
+            'alt="Map of Folsom south of Highway 50. The area runs from Highway 50 south to White Rock Road and from Prairie City Road east to the El Dorado County line. East Bidwell Street crosses it north to south. Six numbered places are listed below the map."></picture></a>'
+            '<figcaption>Shaded: the Folsom city limit south of Highway 50. Yellow dots are open. The white dot is planned. Diamonds show about where the two proposed interchanges would go. The dotted line on the east side is the El Dorado County line. Tap the map to open it full size.</figcaption></figure>'
             '<ol class="s50legend">' + "".join(f'<li><a href="{u}">{n}</a><span>{st}</span></li>' for _, n, st, u in MARKS) + '</ol>'
             f'<p class="s50src">Map drawn from {a(S["osm"], "OpenStreetMap")} data, read {TODAY_TXT}. Every dot is placed from the map data. The marker for place 2 shows the corner the center is planned for.</p>')
 

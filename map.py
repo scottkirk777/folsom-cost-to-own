@@ -3,7 +3,9 @@ import pickle, math, sys
 import gzip, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 nodes, ways, rels = pickle.load(gzip.open(os.path.join(HERE, 'osm', 'osm-slim.pkl.gz'), 'rb'))
-W, E, S, N = -121.166, -121.074, 38.6055, 38.6605
+PHONE = len(sys.argv) > 2 and sys.argv[2] == 'phone'
+W, E, S, N = (-121.160, -121.078, 38.6065, 38.6535) if PHONE else (-121.166, -121.074, 38.6055, 38.6605)
+K = 1.75 if PHONE else 1.0
 PW = 1200; KX = PW / (E - W); KY = KX / math.cos(math.radians((S + N) / 2)); PH = round((N - S) * KY)
 def xy(lon, lat): return ((lon - W) * KX, (N - lat) * KY)
 def pts(wid): return [nodes[k][:2] for k in ways[wid][0] if k in nodes]
@@ -80,7 +82,7 @@ def mid(name, frac=0.5, south=True):
 svg = [f'<svg class="s50map" width="{PW}" height="{PH}" viewBox="0 0 {PW} {PH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s50map-t s50map-d">',
        '<title id="s50map-t">Map of Folsom south of Highway 50</title>',
        '<desc id="s50map-d">The Folsom city limit south of Highway 50, bounded by Highway 50 on the north, White Rock Road on the south, Prairie City Road on the west and the El Dorado County line on the east, with main roads, built streets and six numbered places.</desc>',
-       '<style>.s50map{background:#f6f5f1}.s50map text{font-family:Inter,system-ui,sans-serif}.s50map .rl{font-size:15px;font-weight:600;fill:#1b1b1c;paint-order:stroke;stroke:#f6f5f1;stroke-width:5px;stroke-linejoin:round}.s50map .big{font-size:19px;font-weight:800;letter-spacing:.02em}.s50map .sm{font-size:13px;font-weight:500;fill:#5c5c5c;paint-order:stroke;stroke:#f6f5f1;stroke-width:4px}.s50map .num{font-size:15px;font-weight:800;fill:#1b1b1c}</style>',
+       f'<style>.s50map{{background:#f6f5f1}}.s50map text{{font-family:Inter,system-ui,sans-serif}}.s50map .rl{{font-size:{15*K:.0f}px;font-weight:600;fill:#1b1b1c;paint-order:stroke;stroke:#f6f5f1;stroke-width:5px;stroke-linejoin:round}}.s50map .big{{font-size:{19*K:.0f}px;font-weight:800;letter-spacing:.02em}}.s50map .sm{{font-size:{13*K:.0f}px;font-weight:500;fill:#5c5c5c;paint-order:stroke;stroke:#f6f5f1;stroke-width:4px}}.s50map .num{{font-size:{15*K:.0f}px;font-weight:800;fill:#1b1b1c}}</style>',
        f'<path d="{path(area, True)}" fill="#fff6bf" stroke="#c9a800" stroke-width="2.5" stroke-dasharray="9 6" stroke-linejoin="round"/>',
        f'<path d="{creek}" fill="none" stroke="#7fb4d6" stroke-width="2"/>',
        f'<path d="{roads(("residential", "unclassified", "living_street"), True)}" fill="none" stroke="#c9c6bb" stroke-width="1.1"/>',
@@ -91,21 +93,21 @@ svg = [f'<svg class="s50map" width="{PW}" height="{PH}" viewBox="0 0 {PW} {PH}" 
        f'<path d="{roads(("motorway",))}" fill="none" stroke="#1b1b1c" stroke-width="5" stroke-linecap="round"/>']
 svg.append(label(-121.128, lat50(-121.128), "HIGHWAY 50", dy=-14, cls="rl big"))
 svg.append(label(*mid('White Rock Road', .45, False), "White Rock Road", dy=24))
-svg.append(label(*mid('Prairie City Road', .4), "Prairie City Road", dx=-12, anchor="end"))
+svg.append(label(*mid('Prairie City Road', .4), "Prairie City Road", dx=14 if PHONE else -12, anchor="start" if PHONE else "end"))
 _eb = min((p for ll in named('East Bidwell Street') for p in ll), key=lambda p: abs(p[1] - 38.6225))
 svg.append(label(*_eb, "East Bidwell Street", dx=-12, anchor="end"))
-svg.append(label(*mid('Alder Creek Parkway', .2), "Alder Creek Parkway", dy=-12, anchor="end"))
-svg.append(label(*mid('Mangini Parkway', .12), "Mangini Parkway", dy=-10))
-svg.append(label(-121.0835, 38.628, "El Dorado County", cls="sm", anchor="middle"))
-svg.append(label(-121.13, 38.6665 - 0.0085, "Folsom, north of 50", cls="sm"))
+if not PHONE: svg.append(label(*mid('Alder Creek Parkway', .2), "Alder Creek Parkway", dy=-12, anchor="end"))
+if not PHONE: svg.append(label(*mid('Mangini Parkway', .12), "Mangini Parkway", dy=-10))
+if not PHONE: svg.append(label(-121.0808, 38.6558, "El Dorado County", cls="sm", anchor="middle"))
+if not PHONE: svg.append(label(-121.13, 38.6665 - 0.0085, "Folsom, north of 50", cls="sm"))
 for name, (lo, la) in PROP:
     x, y = xy(lo, la)
     svg.append(f'<rect x="{x-8:.0f}" y="{y-8:.0f}" width="16" height="16" transform="rotate(45 {x:.0f} {y:.0f})" fill="#f6f5f1" stroke="#1b1b1c" stroke-width="2.5"/>')
-    svg.append(f'<text class="sm" x="{x:.0f}" y="{y+30:.0f}" text-anchor="middle">Proposed interchange, approx.</text><text class="sm" x="{x:.0f}" y="{y+46:.0f}" text-anchor="middle">{name}</text>')
+    svg.append(f'<text class="sm" x="{x:.0f}" y="{y+30*K:.0f}" text-anchor="middle">Proposed, approx.</text>' if PHONE else f'<text class="sm" x="{x:.0f}" y="{y+30:.0f}" text-anchor="middle">Proposed interchange, approx.</text><text class="sm" x="{x:.0f}" y="{y+46:.0f}" text-anchor="middle">{name}</text>')
 for n, lo, la, name, st in MARK:
     x, y = xy(lo, la)
     fill = "#ffe100" if st == "Open" else "#fff"
-    svg.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="13" fill="{fill}" stroke="#1b1b1c" stroke-width="2.5"/><text class="num" x="{x:.0f}" y="{y+5:.0f}" text-anchor="middle">{n}</text>')
+    svg.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{13*K:.0f}" fill="{fill}" stroke="#1b1b1c" stroke-width="2.5"/><text class="num" x="{x:.0f}" y="{y+5*K:.0f}" text-anchor="middle">{n}</text>')
 # north arrow and scale bar (1 mile)
 mile_px = 1609.344 / mx * KX
 svg.append(f'<g transform="translate({PW-70},{PH-150})"><path d="M0,34 L0,-6 M-8,6 L0,-8 L8,6" fill="none" stroke="#1b1b1c" stroke-width="2.5"/><text class="rl" x="0" y="-16" text-anchor="middle">N</text></g>')
