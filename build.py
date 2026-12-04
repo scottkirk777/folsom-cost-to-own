@@ -282,7 +282,13 @@ S.update({"dignity": "https://www.dignityhealth.org/sacramento/about-us/press-ce
  "undercross": "https://www.cbsnews.com/sacramento/news/folsom-highway-50-trail-undercrossing-bike-trail-gap",
  "corpyard": "https://www.folsom.ca.us/Home/Components/News/News/4570/211",
  "pasp": "https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/CityofFolsom-DEIR/N_Folsom_PASP.pdf",
- "densitynod": "https://ceqanet.lci.ca.gov/2023070470/4", "sacrt": "https://www.sacrt.com/folsom/"})
+ "densitynod": "https://ceqanet.lci.ca.gov/2023070470/4", "sacrt": "https://www.sacrt.com/folsom/",
+ "ucd2021": "https://health.ucdavis.edu/news/headlines/uc-davis-health-expands-care-for-patients-in-folsom/2021/10",
+ "akt": "https://www.yahoo.com/news/thousands-homes-200-acre-medical-130000322.html",
+ "update2024": "https://abc10.com/article/news/local/folsom-plan-area-receives-update-elementary-school-fire-station-open-fall-2024/103-bcf1d1e2-6ebc-49cf-bda0-976d901203ff",
+ "regency": "https://www.tollbrothers.com/blog/regency-at-folsom-ranch-clubhouse-opening",
+ "fs34abc": "https://abc10.com/article/news/local/folsom-orangevale/new-folsom-fire-station-34-plan-area-firefighter/103-c9e2d60f-7363-41fc-bc3a-8e2b04259589",
+ "names": "https://www.folsom.ca.us/residents/names-about-town", "manginitrails": "https://ceqanet.lci.ca.gov/2025060500"})
 def mapfig(lead=""):
     return (lead + '<figure class="s50mapfig"><a href="/south-of-50/south-of-50-map.svg"><picture><source media="(max-width:760px)" srcset="/south-of-50/south-of-50-map-phone.svg"><img src="/south-of-50/south-of-50-map.svg" width="1200" height="918" loading="lazy" '
             'alt="Map of Folsom south of Highway 50. The area runs from Highway 50 south to White Rock Road and from Prairie City Road east to the El Dorado County line. East Bidwell Street crosses it north to south. Six numbered places are listed below the map."></picture></a>'
@@ -922,7 +928,7 @@ health_sections = blk(
  f'<p class="s50src">Source: {a(S["ucd"], "UC Davis Health, Aug 2025")}.</p>', first=True) + blk(
  '<h2 id="what-is-planned">What is planned</h2>' +
  table("Health care on the way", ["What", "Stage", "Source"], [
-  ("More buildings on the UC Davis Health campus", "Planned. UC Davis Health says more facilities are coming but gives no dates", a(S["ucd"], "UC Davis Health")),
+  ("More buildings on the UC Davis Health campus. The campus is 34.5 acres at East Bidwell Street and Highway 50", "Planned, no dates. In 2021 UC Davis Health named a micro-hospital, an outpatient surgery center and a hotel as later phases", a(S["ucd2021"], "UC Davis Health, Oct 2021")),
   ("Dignity Health Advanced Ambulatory Care Center. Three stories, 90,000 square feet, at Alder Creek Parkway and McCarthy Way", "Under construction. Ground was broken in October 2025 and the steel frame was finished in July 2026. The builder expects first patients in September 2027. Planned: an outpatient surgery center and specialty care", a(S["dignity"], "Dignity Health, Oct 2025") + ". " + a(S["dignityxl"], "XL Construction, July 2026")),
   ("Transit link between the medical campuses and light rail", "Study. Caltrans awarded a planning grant for service to the Iron Point light rail station", a(S["semi"], "City update, Mar 2025"))], cls="s50stk")) + blk(
  '<h2 id="north-of-50">Just north of 50</h2>'
@@ -1208,7 +1214,11 @@ SRC = [("City of Folsom", [
   ("Roseville Today", "Southpointe at Folsom Ranch", S["southpointe"]),
   ("ABC10, late 2023", "Approved homes, population and jobs at buildout", S["size2023"]),
   ("CBS Sacramento, Dec 16, 2025", "Highway 50 trail undercrossing", S["undercross"]),
-  ("XL Construction, July 2026", "Dignity Health building size and schedule", S["dignityxl"])]),
+  ("XL Construction, July 2026", "Dignity Health building size and schedule", S["dignityxl"]),
+  ("The Sacramento Bee, Dec 27, 2023", "The AKT and UC Davis proposal south of White Rock Road", S["akt"]),
+  ("ABC10, spring 2024", "Homes occupied, residents, Alder Creek Elementary enrollment", S["update2024"]),
+  ("Toll Brothers, July 2023", "Regency clubhouse", S["regency"]),
+  ("UC Davis Health, Oct 2021", "Campus size and later phases", S["ucd2021"])]),
  ("Sacramento County and MetroList", [
   ("2026-27 Sacramento County tax bills", "Mello-Roos and district charges on sample bills. See the bill register", "/method/#bill-register")])]
 src_sections = ""
@@ -1353,6 +1363,36 @@ _r["faqs"] = [f for f in _r["faqs"] if f[0] != "Is there public transit south of
 _p["sections"] += blk('<h2 id="the-plan-on-paper">The open space, to the acre</h2>'
  '<p>The specific plan on file puts natural open space at 1,053.1 acres, exactly 30.0 percent of the 3,510.4 acre plan. It lists about 121.7 acres of parks: two community parks of 44.5 and 26.1 acres, 47.6 acres of neighborhood parks and 3.5 acres of local parks.</p>'
  f'<p class="note">The city\'s current page says more than 130 acres of parks, so the park plan has grown since. Source: {a(S["pasp"], "Folsom Plan Area Specific Plan, LAFCO copy")}.</p>')
+
+# ---- research pass 3: growth, next door, Regency, Fire Station 34, names
+_big2 = blk('<h2 id="how-fast">How fast it has grown</h2>' +
+ table("Homes over time, from three city counts", ["When", "Count", "Source"], [
+  ("End of 2023", "About 2,650 homes occupied", a(S["size2023"], "ABC10")),
+  ("Spring 2024", "About 3,048 homes occupied, or about 8,230 residents", a(S["update2024"], "ABC10, from a council update")),
+  ("Nov 1, 2026", "4,962 homes and apartments finished", a(S["bldg"], "City building report"))], cls="s50stk") +
+ '<p class="note">The first two rows count occupied homes. The last counts homes with a certificate of occupancy. They are close, but not the same measure.</p>')
+assert _k in _o["sections"]; _o["sections"] = _o["sections"].replace(_k, _big2 + _k)
+_c["sections"] += blk('<h2 id="next-door">Next door: the proposal south of White Rock Road</h2>'
+ '<p>This one is not part of South of 50, but anyone buying near White Rock Road should know about it. In December 2023 the developer AKT and UC Davis Health filed plans for about 2,800 acres just south of White Rock Road, across Sacramento and El Dorado counties.</p>'
+ '<p>The Sacramento Bee reported up to 4,000 homes in each county and a 200 acre medical campus led by UC Davis, aimed at older adults and people with disabilities. Company officials said it would take years.</p>'
+ f'<p class="note">That is the filing as reported in December 2023. I found no newer public record of where it stands. Source: {a(S["akt"], "The Sacramento Bee, Dec 27, 2023")}.</p>')
+_c["faqs"] += pairs([("What is planned south of White Rock Road in Folsom?", "In December 2023 the developer AKT and UC Davis Health filed plans for about 2,800 acres south of White Rock Road, with up to 8,000 homes across Sacramento and El Dorado counties and a 200 acre medical campus. It is separate from the Folsom Plan Area, and officials said it would take years.")])
+_v["sections"] = _v["sections"].replace('The city report lists them by phase number, not by those names.</p>',
+ 'The city report lists them by phase number, not by those names.</p><p>Regency is gated and limited to residents 55 and older. Its 18,000 square foot clubhouse opened in July 2023 with indoor and outdoor pools, a fitness center, and bocce and pickleball courts. Source: ' + a(S["regency"], "Toll Brothers, July 2023") + '.</p>', 1)
+assert "18,000 square foot clubhouse" in _v["sections"]
+_wb = QUEUE["/south-of-50/whats-built/"]
+_wb["sections"] += blk('<h2 id="fire-station-34">Fire Station 34</h2>'
+ '<p>Fire Station 34 is at 3255 Westwood Drive. It is the city\'s sixth fire station and the first one south of the freeway. The city broke ground on June 29, 2023 and built it in about 14 months. It opened on Sept 26, 2024.</p>'
+ f'<p class="s50src">Sources: {a(S["fs34abc"], "ABC10")}. {a(S["fs34"], "City of Folsom")}.</p>')
+_h = QUEUE["/south-of-50/history/"]
+_h["sections"] = _h["sections"].replace('<p class="s50src">Sources: ' + a(S["pasp"], "Folsom Plan Area Specific Plan, on file with Sacramento LAFCO"),
+ '<p>One ranching name is still on the map. The city says the Russell name comes from a family that arrived in the Folsom area in the 1860s and built a large cattle operation. Source: ' + a(S["names"], "City of Folsom, Names About Town") + '.</p><p class="s50src">Sources: ' + a(S["pasp"], "Folsom Plan Area Specific Plan, on file with Sacramento LAFCO"), 1)
+assert "One ranching name is still on the map" in _h["sections"]
+_sc = QUEUE["/south-of-50/schools/"]
+_sc["sections"] = _sc["sections"].replace("Two stories, about 71,000 square feet, planned for 764 students.", "Two stories, about 71,000 square feet, planned for 764 students. It opened for the 2024-25 school year with 530 enrolled.", 1)
+assert "530 enrolled" in _sc["sections"]
+_p["sections"] = _p["sections"].replace('<p class="note">This is the newest trail report the city has posted.', '<p>A state filing from June 2025 describes the Mangini Ranch trail design as about three miles of paved trail near Savannah Parkway, East Bidwell Street and White Rock Road. Source: ' + a(S["manginitrails"], "State CEQA record, June 2025") + '.</p><p class="note">This is the newest trail report the city has posted.', 1)
+assert "about three miles of paved trail" in _p["sections"]
 for _p in QUEUE.values():
     render(**_p)
 import shutil
