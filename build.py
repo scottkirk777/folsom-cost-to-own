@@ -760,12 +760,15 @@ coming_sections = blk(
      ("2031", False, "Buffalo Creek High School, Phase 1.", "Tentative, by the school district."),
      ("2033", False, "Prairie City Middle School, Phase 1.", "Tentative, by the school district.")]) +
  '<p class="note">Developers and the school district set these dates, and they can move. Each row on this page shows its stage and where it came from.</p>'
- f'<p class="s50src">Sources: {a(S["safeway"], "Connect CRE, May 26, 2026")}. {a(S["fcusd"], "FCUSD, Folsom Ranch page")}.</p>', first=True) + blk(
+ f'<p class="s50src">Sources: {a(S["ft_walls"], "Folsom Times, Nov 4, 2026")}. {a(S["safeway"], "Connect CRE, May 26, 2026")}. {a(S["fcusd"], "FCUSD, Folsom Ranch page")}.</p>', first=True) + blk(
  '<h2 id="homes">More homes</h2>' +
  ctable("Homes approved or on the way", [
-  ("Toll Brothers at Alder Creek. 1,424 home lots in 18 villages, on about 464 acres west of East Bidwell Street", "The City Council heard it June 23, 2026. The city filed its notice of exemption the next day", a(S["tollnoe"], "State CEQA record") ),
+  ("Toll Brothers at Alder Creek. 1,424 home lots in 18 villages, on about 464 acres west of East Bidwell Street", "The City Council heard it June 23, 2026. The city filed its notice of exemption the next day", a(S["ft_alder"], "Folsom Times") + ". " + a(S["tollnoe"], "State CEQA record")),
   ("Copper Vue at Russell Ranch. Gated townhomes by Lennar", "Listed by the builder as coming soon", a(S["copper"], "Lennar")),
   ("Alder Creek Apartments. 265 apartments", "Mapped. No building permits as of Nov 1, 2026", a(S["bldg"], "City building report")),
+  ("Folsom Heights, Villages 4 to 8. 273 detached homes on about 53 acres, east of Empire Ranch Road. Applicant: Elliott Homes", "Design approved by the Planning Commission, reported Apr 29, 2026", a(S["ft_heights"], "Folsom Times")),
+  ("Toll Brothers at Folsom Ranch, Phase 1A. 49 lots on about 8.8 acres, south of Mangini Parkway and west of East Bidwell Street", "Final map approved by the City Council in March 2026", a(S["ft_49"], "Folsom Times, Mar 12, 2026")),
+  ("Javanifard and Zarghami project. A residential community on about 30 acres near 13953 Mangini Parkway", "State notice of determination filed Mar 20, 2026", a(S["javan"], "State CEQA record")),
   ("Veranda at Folsom Heights. Detached townhomes", "Small-lot map went to the City Council Sept 23, 2025, as Resolution 11461", C("City council records")),
   ("Town Center North", "Large-lot map approved by the City Council Jan 28, 2025", C("City council records")),
   ("Hillsborough, Area 40", "Large-lot map before the City Council Dec 10, 2024, and listed by the city as approved", a(S["semi"], "City update, Mar 2025"))]) +
@@ -773,18 +776,19 @@ coming_sections = blk(
  '<p>227 homes were already under construction as of Nov 1, 2026. <a href="/south-of-50/whats-built/#still-building">See where</a>.</p>') + blk(
  '<h2 id="shops-and-services">Shops and services</h2>' +
  ctable("Retail and health care on the way", [
-  ("Alder Creek Marketplace. Anchored by Safeway with a fuel station, on a 15 acre site", "90% leased as of May 2026. Opening planned for fall 2027", a(S["safeway"], "Connect CRE")),
+  ("Alder Creek Marketplace. 95,000 square feet, anchored by Safeway with a fuel station", "Walls going up as of Nov 4, 2026. 90% leased as of May 2026. First tenants expected in 2027", a(S["ft_walls"], "Folsom Times") + ". " + a(S["safeway"], "Connect CRE")),
   ("Dignity Health Advanced Ambulatory Care Center. Three stories, 90,000 square feet, at Alder Creek Parkway and McCarthy Way", "Under construction. The steel frame was finished in July 2026. First patients expected September 2027", a(S["dignityxl"], "XL Construction, July 2026")),
   ("UC Davis Health Folsom Center for Health", "First building open. The health system says more facilities are planned on the campus", a(S["ucd"], "UC Davis Health")),
-  ("Folsom Ranch Sports Complex, The Mettle Shop", "Pre-application meetings with the city", a(S["semi"], "City update, Mar 2025"))]) +
+  ("Folsom Ranch Sports Complex. Nearly 21 acres, with a 3,000 seat arena and three ice sheets. The Mettle Shop put the cost at $90 million", "Application filed, reported May 5, 2025. I found no newer record", a(S["ft_sports"], "Folsom Times")),
+  ("Prairie City Road Business Park. An industrial office park and high-density apartments on 74 acres", "State water board notice filed Feb 9, 2026", a(S["pcrbp"], "State CEQA record"))]) +
  '<p>Announced for Alder Creek Marketplace besides Safeway: Chipotle, MOD Pizza, Jersey Mike\'s, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services.</p>') + blk(
  '<h2 id="schools-and-parks">Schools and parks</h2>' +
  ctable("Public places on the way", [
   ("Rocky Ridge Elementary", "Scheduled to open in 2028", a(S["fcusd"], "FCUSD")),
   ("Buffalo Creek High School, Phase 1", "Tentative, 2031", a(S["fcusd"], "FCUSD")),
   ("Prairie City Middle School, Phase 1", "Tentative, 2033. A move of the site next to the high school site went to the City Council Dec 9, 2025", C("City council records")),
-  ("Jackrabbit Hill Park, the area's Neighborhood Park 1", "The name went to the City Council Mar 10, 2026 and the master plan May 26, 2026", C("City council records")),
-  ("Community Park West", "Alternative sites taken up by the City Council in April 2026", C("City council records")),
+  ("Jackrabbit Hill Park. Empire Ranch Road at Mangini Parkway", "In design. The city lists construction from May 2027 and an opening in July 2028", a(S["projinfo"], "City of Folsom")),
+  ("Community Park West. 48 acres on the west edge", "Still planned at its first site. Two backup sites approved on first reading in April 2026, because the Area 40 cleanup could take two to three more years", a(S["ft_swap"], "Folsom Times, Apr 16, 2026")),
   ("Eight more parks and a second fire station", "Planned. Prospector Park is the first of nine parks, and Fire Station 34 the first of two stations", a(S["parks"], "City of Folsom"))]) +
  '<p><a class="fs" href="/south-of-50/schools/">See the schools page &rarr;</a></p>') + blk(
  '<h2 id="roads">Roads</h2>' +
@@ -839,10 +843,10 @@ parks_sections = blk(
  '<h2 id="parks">Parks, one by one</h2>' + dots +
  table("Parks south of 50", ["Park", "Status", "Source"], [
   ("Prospector Park. 11.8 acres at 4578 Sparrow Dr, next to Mangini Ranch Elementary", "Open. The first park south of 50", a(S["park"], "ABC10")),
-  ("Jackrabbit Hill Park, the area's Neighborhood Park 1", "In design. The name went to the City Council Mar 10, 2026 and the master plan May 26, 2026", a(S["council"], "City council records")),
-  ("Community Park West", "Site being settled. Alternative sites went to the City Council in April 2026", a(S["council"], "City council records")),
+  ("Jackrabbit Hill Park. Empire Ranch Road at Mangini Parkway", "In design. The name went to the City Council Mar 10, 2026 and the master plan May 26, 2026", a(S["projinfo"], "City of Folsom")),
+  ("Community Park West", "Site being settled. Alternative sites went to the City Council in April 2026", a(S["ft_swap"], "Folsom Times, Apr 16, 2026")),
   ("Six more parks", "Planned. The city says Prospector Park is the first of nine", a(S["parks"], "City of Folsom"))], cls="s50stk")) + blk(
- '<h2 id="trails">Trails</h2>' + stamp('City of Folsom update for Oct 2024 to Mar 2025') +
+ '<h2 id="trails-old">Trails</h2>' + stamp('City of Folsom update for Oct 2024 to Mar 2025') +
  table("Trail work the city has reported", ["Trail", "Length", "Status in the city update"], [
   ("Regency at Folsom Ranch trail, Phase 1", "0.49 miles", "Completed in 2025"),
   ("Regency at Folsom Ranch trail, Phases 2, 4 and 5", "1.48 miles", "Out to bid in April 2025"),
@@ -1441,8 +1445,6 @@ assert "One ranching name is still on the map" in _h["sections"]
 _sc = QUEUE["/south-of-50/schools/"]
 _sc["sections"] = _sc["sections"].replace("Two stories, about 71,000 square feet, planned for 764 students.", "Two stories, about 71,000 square feet, planned for 764 students. It opened for the 2024-25 school year with 530 enrolled.", 1)
 assert "530 enrolled" in _sc["sections"]
-_p["sections"] = _p["sections"].replace('<p class="note">This is the newest trail report the city has posted.', '<p>A state filing from June 2025 describes the Mangini Ranch trail design as about three miles of paved trail near Savannah Parkway, East Bidwell Street and White Rock Road. Source: ' + a(S["manginitrails"], "State CEQA record, June 2025") + '.</p><p class="note">This is the newest trail report the city has posted.', 1)
-assert "about three miles of paved trail" in _p["sections"]
 
 # ---- research pass 4 (Dec 3, late)
 _p = QUEUE["/south-of-50/parks-and-trails/"]
@@ -1469,14 +1471,15 @@ _p["sections"] += blk('<h2 id="jackrabbit-hill-park">Next park: Jackrabbit Hill 
  '<p>Prospector Park was Neighborhood Park 3 on the plan. The City Council approved the name in January 2022, after two public calls for names in fall 2021. The city says it honors the prospectors who came here in the Gold Rush.</p>'
  '<p>The council approved the park plan in October 2021. Bids came in March 2023, KYA Services built it, and the city says it opened in December 2024. It has a play area, a multi-use field, dog parks, and tennis, volleyball and basketball courts.</p>'
  f'<p class="s50src">Sources: {a(S["parkplan"], "City of Folsom, park planning")}. {a(S["projinfo"], "City of Folsom, current project information")}.</p>') + blk(
- '<h2 id="trail-projects">Trail projects, one by one</h2>' + stamp(f'City project page and Folsom Times, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ '<h2 id="trails">Trails, one by one</h2>' + stamp(f'City project page and Folsom Times, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
  table("Trail projects south of 50 and the links to it", ["Trail", "What it is", "Status"], [
   ("Mangini Ranch trails", "About three miles of paved, separated trail. Public access at Prospector Park", "Open. Ribbon cutting was Oct 28, 2026"),
   ("Regency trails", "About three miles inside the Toll Brothers Regency area", "The city page called them paved and close to done, with a March 2026 opening listed. I found no record of the opening"),
   ("White Rock Road trail", "Two new segments along White Rock Road. One runs from Empire Ranch Road to Stonebriar Drive in El Dorado County", "City lists an opening in September 2027"),
   ("Folsom-Placerville Rail Trail on East Bidwell Street", "About 1.25 miles on the north side, from Iron Point Road to the Humbug-Willow Creek Trail", "City lists an opening in October 2027"),
   ("Highway 50 undercrossing", "The link under the freeway along Placerville Road", "In design. No construction date")], cls="s50stk") +
- f'<p class="note">The city page does not show when each entry was last updated, so dates here are the city\'s listed targets, not promises. Sources: {a(S["projinfo"], "City of Folsom, current project information")}. {a(S["ft_trails"], "Folsom Times, Nov 2, 2026")}.</p>')
+ f'<p class="note">The city page does not show when each entry was last updated, so dates here are the city\'s listed targets, not promises. Sources: {a(S["projinfo"], "City of Folsom, current project information")}. {a(S["ft_trails"], "Folsom Times, Nov 2, 2026")}.</p>'
+ '<p>The Capital SouthEast Connector along White Rock Road also includes a parallel bike and walking trail. <a href="/south-of-50/roads/">See the roads page</a>.</p>')
 _p["faqs"] += pairs([("When will Jackrabbit Hill Park open in Folsom?", "The City of Folsom lists an opening in July 2028, with construction from May 2027 to April 2028. The park is planned at Empire Ranch Road and Mangini Parkway, south of Highway 50."),
  ("Are the Mangini Ranch trails open?", "Yes. The city opened about three miles of paved trail in Mangini Ranch with a ribbon cutting on Oct 28, 2026. Public access is at Prospector Park, 4578 Sparrow Drive."),
  ("When did Prospector Park open?", "The City of Folsom says Prospector Park opened in December 2024. It is 11.8 acres on Mangini Parkway, next to Mangini Ranch Elementary.")])
@@ -1484,15 +1487,6 @@ _p["faqs"] += pairs([("When will Jackrabbit Hill Park open in Folsom?", "The Cit
 _c = QUEUE["/south-of-50/whats-coming/"]
 _rep(_c, 'The City Council heard it June 23, 2026. The city filed its notice of exemption the next day', 'The City Council approved it 4 to 1 on June 23, 2026. The map sets aside a 10 acre park, a 10 acre elementary school site and a 2.1 acre fire station site')
 _rep(_c, 'Construction expected summer 2027, at about $2.2 million', 'CBS reported construction for summer 2027 at about $2.2 million. The city page gives no date')
-_c["sections"] += blk('<h2 id="more-on-file">More on file with the city and the state</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
- table("Projects with a public record, newest first", ["What", "Stage", "Source"], [
-  ("Folsom Heights, Villages 4 to 8. 273 detached homes on about 53 acres, east of Empire Ranch Road. Applicant: Elliott Homes", "Design approved by the Planning Commission, reported Apr 29, 2026", a(S["ft_heights"], "Folsom Times")),
-  ("Community Park West. 48 acres on the west edge", "Still planned at its first site. Two backup sites approved on first reading in April 2026, because Area 40 cleanup could take two to three more years", a(S["ft_swap"], "Folsom Times, Apr 16, 2026")),
-  ("Javanifard and Zarghami project. A residential community on about 30 acres near 13953 Mangini Parkway", "State notice of determination filed Mar 20, 2026", a(S["javan"], "State CEQA record")),
-  ("Toll Brothers at Folsom Ranch, Phase 1A. 49 lots on about 8.8 acres, south of Mangini Parkway and west of East Bidwell Street", "Final map approved by the City Council in March 2026", a(S["ft_49"], "Folsom Times, Mar 12, 2026")),
-  ("Prairie City Road Business Park. An industrial office park and high-density apartments on 74 acres", "State water board notice filed Feb 9, 2026", a(S["pcrbp"], "State CEQA record")),
-  ("Folsom Ranch Sports Complex. Nearly 21 acres, with a 3,000 seat arena and three ice sheets. The Mettle Shop put the cost at $90 million", "Application filed, reported May 5, 2025. I found no newer record", a(S["ft_sports"], "Folsom Times"))], cls="s50stk") +
- '<p class="note">A filing is not a finished project. Each row is the last public step I could find, with its date.</p>')
 _c["faqs"] += pairs([("Did Folsom approve the Toll Brothers Alder Creek project?", "Yes. The Folsom City Council approved it 4 to 1 on June 23, 2026. It has 1,424 home lots in 18 villages on about 464 acres, with sites for a park, an elementary school and a fire station."),
  ("Is an ice rink planned in Folsom Ranch?", "One has been proposed. In May 2025 The Mettle Shop applied for the Folsom Ranch Sports Complex, with a 3,000 seat arena and three ice sheets on nearly 21 acres. I found no approval on record as of December 2026.")])
 
@@ -1528,13 +1522,33 @@ _o = QUEUE["/south-of-50/"]
 _latest = blk('<h2 id="latest">What changed in 2026</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
  tl([('<span style="font-size:15px">Nov&nbsp;4</span>', True, "Walls are up at Alder Creek Marketplace.", 'Safeway anchors it. First tenants are expected in 2027. <a href="/south-of-50/shopping-and-dining/#alder-creek-marketplace">Shopping</a>'),
      ('<span style="font-size:15px">Nov&nbsp;1</span>', False, "4,962 homes and apartments finished.", 'Another 227 are under construction. <a href="/south-of-50/whats-built/">What\'s built</a>'),
-     ('<span style="font-size:15px">Oct&nbsp;28</span>', False, "Mangini Ranch trails open.", 'About three miles of paved trail. <a href="/south-of-50/parks-and-trails/#trail-projects">Parks and trails</a>'),
+     ('<span style="font-size:15px">Oct&nbsp;28</span>', False, "Mangini Ranch trails open.", 'About three miles of paved trail. <a href="/south-of-50/parks-and-trails/#trails">Parks and trails</a>'),
      ('<span style="font-size:15px">Jun&nbsp;23</span>', False, "Toll Brothers at Alder Creek approved.", 'The City Council voted 4 to 1 for 1,424 home lots. <a href="/south-of-50/whats-coming/">What\'s coming</a>'),
      ('<span style="font-size:15px">May&nbsp;26</span>', False, "City corporation yard site moves ahead.", 'A 36 acre site south of the Connector. <a href="/south-of-50/whats-coming/#also-coming">What\'s coming</a>'),
      ('<span style="font-size:15px">Mar&nbsp;10</span>', False, "Jackrabbit Hill Park gets its name.", 'The second park. The city targets July 2028. <a href="/south-of-50/parks-and-trails/#jackrabbit-hill-park">Parks and trails</a>')]) +
  f'<p class="s50src">Sources: {a(S["ft_walls"], "Folsom Times")}. {a(S["bldg"], "City building report")}. {a(S["ft_trails"], "Folsom Times")}. {a(S["ft_alder"], "Folsom Times")}. {a(S["corpyard"], "City of Folsom")}. {a(S["ft_jack"], "Folsom Times")}.</p>')
 _kk = '<section class="blk"><div class="wrap narrow">\n<h2 id="how-fast">'
 assert _kk in _o["sections"]; _o["sections"] = _o["sections"].replace(_kk, _latest + _kk)
+# ---- pass 6: put every section where a reader expects it
+import re as _re
+def place(path, move, after, drop=()):
+    d = QUEUE[path]
+    bs = [x for x in _re.split(r'(?=<section class="blk)', d["sections"]) if x.strip()]
+    bid = lambda b: (_re.search(r'<h2 id="([^"]+)"', b) or [None, ""])[1]
+    ids = [bid(b) for b in bs]
+    for i in list(move) + [after] + list(drop): assert ids.count(i) == 1, (path, i, ids)
+    moved = [bs[ids.index(i)] for i in move]
+    out = []
+    for b, i in zip(bs, ids):
+        if i in move or i in drop: continue
+        out.append(b)
+        if i == after: out += moved
+    assert len(out) == len(bs) - len(drop)
+    d["sections"] = ''.join(out)
+place("/south-of-50/parks-and-trails/", ["jackrabbit-hill-park", "prospector-park", "trails", "crossing-50"], "parks", drop=["trails-old"])
+place("/south-of-50/history/", ["moving-the-dirt"], "from-plan-to-first-house")
+place("/south-of-50/whats-built/", ["fire-station-34"], "schools-parks-and-safety")
+place("/south-of-50/schools/", ["granite-springs"], "what-opens-when")
 for _p in QUEUE.values():
     render(**_p)
 import shutil
