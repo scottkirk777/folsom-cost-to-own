@@ -129,6 +129,17 @@ def page(path, title, desc, crumb, eyebrow, h1, answer, facts, panel, sections, 
          cta_h2, cta_p, btn1=("#contact", "Ask Scott about a house"), btn2=None):
     if path not in DROP:
         QUEUE[path] = dict(path=path, title=title, desc=desc, crumb=crumb, eyebrow=eyebrow, h1=h1, answer=answer, facts=facts, panel=panel, sections=sections, faqs=list(faqs), cta_h2=cta_h2, cta_p=cta_p, btn1=btn1, btn2=btn2)
+def settle_2027(h):
+    # Two reports disagree on when Alder Creek Marketplace opens (first half of 2027 vs fall 2027).
+    # Every mention says 2027, except the one paragraph that sets out both reports, and Dignity Health.
+    keep = ["Connect CRE reported a fall 2027 opening", "due in fall 2027"]
+    for i, k in enumerate(keep): h = h.replace(k, "@@K%d@@" % i)
+    for o, n in [("Planned fall 2027", "Planned for 2027"), ("Fall 2027, planned", "2027, planned"), (", fall 2027", ", 2027"),
+                 ("in fall 2027", "in 2027"), ("for fall 2027", "for 2027"), ("Fall 2027", "2027"), ("fall 2027", "2027")]:
+        h = h.replace(o, n)
+    for i, k in enumerate(keep): h = h.replace("@@K%d@@" % i, k)
+    return h
+
 def render(path, title, desc, crumb, eyebrow, h1, answer, facts, panel, sections, faqs,
          cta_h2, cta_p, btn1=("#contact", "Ask Scott about a house"), btn2=None):
     url = SITE + path
@@ -198,6 +209,7 @@ def render(path, title, desc, crumb, eyebrow, h1, answer, facts, panel, sections
 {FOOT}"""
     d = os.path.join(REPO, path.strip("/"))
     os.makedirs(d, exist_ok=True)
+    out = settle_2027(out)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
     REG.append((path, crumb, faqs))
     print("wrote", path, len(out))
@@ -580,6 +592,9 @@ dir_sections = blk(
  '<h2 id="parks-fire-and-city">Parks, fire and city services</h2>' +
  dtable("City places", [
   ("Prospector Park", "11.8 acres, the first of nine planned parks. 4578 Sparrow Dr", a(S["park"], "ABC10 story")),
+  ("Mangini Ranch trails", "About three miles of paved trail, open since Oct 28, 2026. Start at Prospector Park", a(S["ft_trails"], "Folsom Times")),
+  ("Jackrabbit Hill Park", "Planned. Empire Ranch Rd at Mangini Pkwy. City target is July 2028", a(S["projinfo"], "City of Folsom")),
+  ("City parks and trails projects", "The city's running list, with schedules", a(S["projinfo"], "City of Folsom")),
   ("Fire Station 34", "Opened Sept 26, 2024. 3255 Westwood Dr", a(S["fs34"], "City of Folsom")),
   ("Police records counter", "At Fire Station 34. Tuesday to Thursday, 8 a.m. to noon", a("https://www.folsom.ca.us/Home/Components/News/News/4122/211", "City of Folsom"))])) + blk(
  '<h2 id="community">Community</h2>' +
@@ -1508,6 +1523,18 @@ _h["faqs"] += pairs([("Who was the master developer of Russell Ranch in Folsom?"
 _sc = QUEUE["/south-of-50/schools/"]
 _sc["sections"] += blk('<h2 id="granite-springs">One more school site: Granite Springs Elementary</h2>'
  f'<p>The Toll Brothers Alder Creek map, approved in June 2026, sets aside a 10 acre elementary school site on the west side. Folsom Times reported that the school district calls it Granite Springs Elementary. I found no opening date. Source: {a(S["ft_alder"], "Folsom Times, June 24, 2026")}.</p>')
+# ---- pass 5: what changed lately, on the overview
+_o = QUEUE["/south-of-50/"]
+_latest = blk('<h2 id="latest">What changed in 2026</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tl([("Nov 4", True, "Walls are up at Alder Creek Marketplace.", 'Safeway anchors it. First tenants are expected in 2027. <a href="/south-of-50/shopping-and-dining/#alder-creek-marketplace">Shopping</a>'),
+     ("Nov 1", False, "4,962 homes and apartments finished.", 'Another 227 are under construction. <a href="/south-of-50/whats-built/">What\'s built</a>'),
+     ("Oct 28", False, "Mangini Ranch trails open.", 'About three miles of paved trail. <a href="/south-of-50/parks-and-trails/#trail-projects">Parks and trails</a>'),
+     ("June 23", False, "Toll Brothers at Alder Creek approved.", 'The City Council voted 4 to 1 for 1,424 home lots. <a href="/south-of-50/whats-coming/">What\'s coming</a>'),
+     ("May 26", False, "City corporation yard site moves ahead.", 'A 36 acre site south of the Connector. <a href="/south-of-50/whats-coming/#also-coming">What\'s coming</a>'),
+     ("Mar 10", False, "Jackrabbit Hill Park gets its name.", 'The second park. The city targets July 2028. <a href="/south-of-50/parks-and-trails/#jackrabbit-hill-park">Parks and trails</a>')]) +
+ f'<p class="s50src">Sources: {a(S["ft_walls"], "Folsom Times")}. {a(S["bldg"], "City building report")}. {a(S["ft_trails"], "Folsom Times")}. {a(S["ft_alder"], "Folsom Times")}. {a(S["corpyard"], "City of Folsom")}. {a(S["ft_jack"], "Folsom Times")}.</p>')
+_kk = '<section class="blk"><div class="wrap narrow">\n<h2 id="how-fast">'
+assert _kk in _o["sections"]; _o["sections"] = _o["sections"].replace(_kk, _latest + _kk)
 for _p in QUEUE.values():
     render(**_p)
 import shutil
