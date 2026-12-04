@@ -1280,7 +1280,8 @@ SRC = [("City of Folsom", [
   ("KB Home, Mar 22, 2024", "Esquire at Folsom Ranch opening", S["kbesq"]),
   ("Toll Brothers, Sept 2023 and Apr 2024", "Preserve at Folsom Ranch opening and model homes", S["tollpres"])]),
  ("Sacramento County and MetroList", [
-  ("2026-27 Sacramento County tax bills", "Mello-Roos and district charges on sample bills. See the bill register", "/method/#bill-register")])]
+  ("2026-27 Sacramento County tax bills", "Mello-Roos and district charges on sample bills. See the bill register", "/method/#bill-register"),
+  ("MetroList sold single-family homes, ZIP 95630, Nov 1, 2025 to Oct 31, 2026", "Resale counts, median prices, single-story share and HOA dues by neighborhood. See the method page", "/method/")])]
 src_sections = ""
 SRC_TILES = tiles([(str(sum(len(r) for _, r in SRC)), "Records behind this guide"), (str(len(SRC[0][1])), "From the City of Folsom"), ("Nov 1, 2026", "Date of the building report used"), (str(len(SRC)), "Kinds of source, from city records to news stories")])
 for n, (grp, rows) in enumerate(SRC):
@@ -1549,6 +1550,25 @@ _v["sections"] += blk('<h2 id="villages-on-the-way">Villages on the way</h2>' + 
 _rv = 'The city report lists them by phase number, not by those names.</p>'
 assert _rv in _v["sections"]
 _v["faqs"] += pairs([("How many more homes are approved in Folsom Ranch?", "The largest approval is Toll Brothers at Alder Creek, with 1,424 home lots in 18 villages, approved by the Folsom City Council on June 23, 2026. Folsom Heights Villages 4 to 8 adds 273 homes. Neither is in the city building report yet.")])
+# ---- resale figures already published on the four neighborhood pages (MetroList, 12 months to Oct 31, 2026)
+SOLD = [("Regency at Folsom Ranch", "/regency-folsom-ranch/", "46", "$736,950", "46 of 46", "$286 a month", "$13,782"),
+        ("Russell Ranch", "/russell-ranch/", "32", "$987,500", "13 of 32", "$195 a month", "$17,054"),
+        ("Mangini Ranch", "/mangini-ranch/", "16", "$767,500", "4 of 16", "Few sales had one", "$12,479"),
+        ("White Rock Springs Ranch", "/white-rock-springs-ranch/", "11", "$922,000", "3 of 11", "$120 a month", "$16,775")]
+def sold_block(hid, h2):
+    return blk(f'<h2 id="{hid}">{h2}</h2>' + stamp('MetroList sales, Nov 1, 2025 to Oct 31, 2026') +
+     tiles([("105", "Resales on MetroList in four neighborhoods, in 12 months"), ("$736,950", "Lowest neighborhood median, Regency"), ("$987,500", "Highest neighborhood median, Russell Ranch"), ("63%", "Of those sales were single-story, 66 of 105")]) +
+     table("Single-family resales by neighborhood", ["Neighborhood", "Sales", "Median price", "Single-story", "HOA dues, median", "Tax, districts and dues at the median price"],
+      [(f'<a href="{u}">{n}</a>', s + " sales", "Median " + m, ss + " single-story", ("HOA dues " + hoa) if hoa[0] == "$" else "HOA dues: few sales had one", yr + (" a year in tax, districts and dues" if hoa[0] == "$" else " a year in tax and districts") for n, u, s, m, ss, hoa, yr in SOLD], cls="s50stk") +
+     '<p>Regency is the 55 and over community, and every sale there was a single-story home. Russell Ranch had the highest median. Mangini Ranch had the lowest yearly cost, because few of its sales carried HOA dues.</p>'
+     '<p class="note">These are sales on MetroList only. A new home bought straight from a builder often never goes on MetroList, so new-home sales are mostly not counted. Neighborhoods are matched from the MetroList subdivision field and assessor map pages, so treat each line as close, not exact. The yearly figure uses one real 2026-27 county tax bill per neighborhood. <a href="/method/">See the method</a>. Source: MetroList, compiled by Scott Kirk. Deemed reliable but not guaranteed.</p>')
+assert 16+32+46+11 == 105 and round((46+13+4+3)/105*100) == 63
+QUEUE["/south-of-50/"]["sections"] += sold_block("what-sold", "What sold south of 50")
+QUEUE["/south-of-50/villages/"]["sections"] += sold_block("what-sold", "What sold, by neighborhood")
+_sq = [("What is the median home price in Folsom Ranch?", "It depends on the neighborhood. On MetroList resales from Nov 1, 2025 to Oct 31, 2026, the median was $736,950 in Regency at Folsom Ranch, $767,500 in Mangini Ranch, $922,000 in White Rock Springs Ranch and $987,500 in Russell Ranch. New homes sold directly by builders are mostly not in those figures."),
+       ("How many homes sold south of 50 in Folsom last year?", "MetroList shows 105 single-family resales in four neighborhoods from Nov 1, 2025 to Oct 31, 2026: 46 in Regency at Folsom Ranch, 32 in Russell Ranch, 16 in Mangini Ranch and 11 in White Rock Springs Ranch. Builder-direct sales of new homes are mostly not on MetroList.")]
+QUEUE["/south-of-50/"]["faqs"] += pairs(_sq)
+QUEUE["/south-of-50/villages/"]["faqs"] += pairs(_sq[:1])
 # ---- pass 6: put every section where a reader expects it
 import re as _re
 def place(path, move, after, drop=()):
@@ -1569,7 +1589,8 @@ place("/south-of-50/parks-and-trails/", ["jackrabbit-hill-park", "prospector-par
 place("/south-of-50/history/", ["moving-the-dirt"], "from-plan-to-first-house")
 place("/south-of-50/whats-built/", ["fire-station-34"], "schools-parks-and-safety")
 place("/south-of-50/schools/", ["granite-springs"], "what-opens-when")
-place("/south-of-50/villages/", ["villages-on-the-way"], "carr-trust")
+place("/south-of-50/villages/", ["villages-on-the-way", "what-sold"], "carr-trust")
+place("/south-of-50/", ["what-sold"], "what-it-costs")
 for _p in QUEUE.values():
     render(**_p)
 import shutil
