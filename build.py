@@ -508,7 +508,8 @@ built_sections = blk(
  table("Open now", ["Place", "Address", "Source"], [
   (a("https://mre.fcusd.org/", "Mangini Ranch Elementary"), "4640 Sparrow Dr", a(S["fcusd"], "FCUSD")),
   (a("https://ace.fcusd.org/", "Alder Creek Elementary"), "4545 Old Ranch Way", a(S["fcusd"], "FCUSD")),
-  ("Prospector Park, 11.8 acres", "4578 Sparrow Dr", a(S["park"], "ABC10")),
+  ("Prospector Park, 11.8 acres, open since December 2024", "4578 Sparrow Dr", a(S["park"], "ABC10")),
+  ("Mangini Ranch trails, about three miles, open since Oct 28, 2026", "Start at Prospector Park", a(S["ft_trails"], "Folsom Times")),
   ("Fire Station 34, opened Sept 26, 2024", "3255 Westwood Dr", a(S["fs34"], "City of Folsom"))], cls="s50stk") +
  '<p>Middle school students go to Folsom Middle and high school students go to Folsom High, both north of 50, until new campuses open. The school district plans a third elementary school, Rocky Ridge, for 2028. Its dates depend on home sales and funding.</p>'
  f'<p class="s50src">Source: {a(S["fcusd"], "Folsom Cordova Unified School District, Folsom Ranch page")}.</p>') + blk(
@@ -519,7 +520,10 @@ built_sections = blk(
   (a("https://slicehouse.com/folsom", "Slice House by Tony Gemignani"), "3210 E Bidwell St #100", "Feb 3, 2024"),
   (a("https://www.bentoboxrestaurants.com/", "Bento Box"), "3210 E Bidwell St #120", "2024"),
   (a(S["g1"], "Golden 1 Credit Union"), "3230 E Bidwell St #140", "Dec 20, 2024"),
-  (a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care"), "3260 E Bidwell St", "Open")], cls="s50stk") +
+  (a(S["habit"], "Habit Burger and Grill"), "3290 E Bidwell St", "July 16, 2025"),
+  ("Starbucks", "3250 E Bidwell St", "Open. Date not on file"),
+  ("Chevron with ExtraMile", "3240 E Bidwell St", "Open. Date not on file"),
+  (a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care"), "3260 E Bidwell St", "Open. Date not on file")], cls="s50stk") +
  '<p>All but the clinic are at The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway. <a href="/south-of-50/directory/">The directory</a> has every link in one place.</p>'
  f'<p>The first supermarket is still to come. Safeway is signed as the anchor of Alder Creek Marketplace, across the street, with opening planned for fall 2027. Source: {a(S["safeway"], "Connect CRE, May 2026")}.</p>') + blk(
  '<h2 id="roads">Roads</h2>'
@@ -1531,6 +1535,20 @@ _latest = blk('<h2 id="latest">What changed in 2026</h2>' + stamp(f'Checked <tim
  f'<p class="s50src">Sources: {a(S["ft_walls"], "Folsom Times")}. {a(S["bldg"], "City building report")}. {a(S["ft_trails"], "Folsom Times")}. {a(S["ft_alder"], "Folsom Times")}. {a(S["corpyard"], "City of Folsom")}. {a(S["ft_jack"], "Folsom Times")}.</p>')
 _kk = '<section class="blk"><div class="wrap narrow">\n<h2 id="how-fast">'
 assert _kk in _o["sections"]; _o["sections"] = _o["sections"].replace(_kk, _latest + _kk)
+# ---- villages: what is approved but not yet in the building report
+_v = QUEUE["/south-of-50/villages/"]
+_v["sections"] += blk('<h2 id="villages-on-the-way">Villages on the way</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ '<p>These are approved or filed, but not yet in the city building report. They are not in the counts above.</p>' +
+ table("Approved or filed, not yet building", ["Where", "Who", "Homes", "Last step on record"], [
+  ("Toll Brothers at Alder Creek. 18 villages on about 464 acres, on both sides of Oak Avenue Parkway", "Toll Brothers", "1,424 lots", "City Council approved it 4 to 1 on June 23, 2026"),
+  ("Folsom Heights, Villages 4 to 8. East of Empire Ranch Road", "Elliott Homes, applicant", "273 homes", "Planning Commission approved the design, reported Apr 29, 2026"),
+  ("Toll Brothers at Folsom Ranch, Phase 1A. South of Mangini Parkway, west of East Bidwell Street", "Toll Brothers", "49 lots", "Final map approved in March 2026"),
+  ("Alder Creek Apartments", "Spanos", "265 apartments", "Mapped. No permits as of Nov 1, 2026")], cls="s50stk") +
+ '<p>Alder Creek alone is bigger than every community but Mangini Ranch. If Elliott Homes builds at Folsom Heights, it would be a new builder name south of 50.</p>'
+ f'<p class="s50src">Sources: {a(S["ft_alder"], "Folsom Times, June 24, 2026")}. {a(S["ft_heights"], "Folsom Times, Apr 29, 2026")}. {a(S["ft_49"], "Folsom Times, Mar 12, 2026")}. {a(S["bldg"], "City building report")}. <a href="/south-of-50/whats-coming/#homes">See everything that is coming</a>.</p>')
+_rv = 'The city report lists them by phase number, not by those names.</p>'
+assert _rv in _v["sections"]
+_v["faqs"] += pairs([("How many more homes are approved in Folsom Ranch?", "The largest approval is Toll Brothers at Alder Creek, with 1,424 home lots in 18 villages, approved by the Folsom City Council on June 23, 2026. Folsom Heights Villages 4 to 8 adds 273 homes. Neither is in the city building report yet.")])
 # ---- pass 6: put every section where a reader expects it
 import re as _re
 def place(path, move, after, drop=()):
@@ -1551,6 +1569,7 @@ place("/south-of-50/parks-and-trails/", ["jackrabbit-hill-park", "prospector-par
 place("/south-of-50/history/", ["moving-the-dirt"], "from-plan-to-first-house")
 place("/south-of-50/whats-built/", ["fire-station-34"], "schools-parks-and-safety")
 place("/south-of-50/schools/", ["granite-springs"], "what-opens-when")
+place("/south-of-50/villages/", ["villages-on-the-way"], "carr-trust")
 for _p in QUEUE.values():
     render(**_p)
 import shutil
