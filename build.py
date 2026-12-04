@@ -210,6 +210,8 @@ def render(path, title, desc, crumb, eyebrow, h1, answer, facts, panel, sections
     d = os.path.join(REPO, path.strip("/"))
     os.makedirs(d, exist_ok=True)
     out = settle_2027(out)
+    # Scott, Dec 4: no "Folsom broker Scott Kirk pulled this from..." sentence in the lead. The author card carries the byline.
+    out = re.sub(r' ?Folsom broker Scott Kirk [^.<]*\.', '', out)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
     REG.append((path, crumb, faqs))
     print("wrote", path, len(out))
