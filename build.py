@@ -1696,6 +1696,19 @@ city_photo("/south-of-50/whats-built/", "fire-station-34", "fire-station-34-city
 city_photo("/south-of-50/parks-and-trails/", "prospector-park", "prospector-park-city-of-folsom.jpg", 1100, 612,
            "Prospector Park in Folsom seen from above. A playground with climbing nets and an orange shade sail sits in front. Behind it are a picnic pavilion, a lawn and a basketball court.",
            "Prospector Park from above. The playground is in front, with the picnic pavilion, lawn and basketball court behind it.", "https://www.folsom.ca.us/Home/Components/FacilityDirectory/FacilityDirectory/128/375")
+def cc_photo(path, hid, fn, w, h, alt, cap, page_url, edit="Resized"):
+    d = QUEUE[path]; s = d["sections"]
+    a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
+    fig = (f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" width="{w}" height="{h}" loading="lazy" alt="{alt}">'
+           f'<figcaption>{cap} Photo: {a(page_url, "UncleVinny, Wikimedia Commons")}, '
+           f'{a("https://creativecommons.org/licenses/by/3.0/", "CC BY 3.0")}. {edit}.</figcaption></figure>')
+    d["sections"] = s[:k] + fig + s[k:]
+cc_photo("/south-of-50/history/", "before-the-plan", "prairie-city-landmark-plaque.jpg", 1100, 828,
+         "Bronze state landmark plaque titled Prairie City. It says the mining town reached the height of its prosperity in July 1853, with fifteen stores and ten boarding houses and hotels.",
+         "The Prairie City state landmark plaque, photographed May 18, 2010.", "https://commons.wikimedia.org/wiki/File:Prairie_City_Marker,_Folsom,_CA_-_panoramio_(1).jpg")
+cc_photo("/south-of-50/roads/", "white-rock-road", "white-rock-road-2012.jpg", 1200, 630,
+         "White Rock Road in 2012. A two-lane country road with a wire fence, open grassland on both sides and power lines along the right.",
+         "White Rock Road near Prairie City Road on May 17, 2012. It was two lanes through open grass.", "https://commons.wikimedia.org/wiki/File:White_Rock_Road_south_of_Folsom,_CA_-_panoramio_(1).jpg", edit="Cropped and resized")
 # ---- pass 6: put every section where a reader expects it
 import re as _re
 def place(path, move, after, drop=()):
