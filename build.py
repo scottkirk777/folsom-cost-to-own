@@ -1526,12 +1526,12 @@ _sc["sections"] += blk('<h2 id="granite-springs">One more school site: Granite S
 # ---- pass 5: what changed lately, on the overview
 _o = QUEUE["/south-of-50/"]
 _latest = blk('<h2 id="latest">What changed in 2026</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
- tl([("Nov 4", True, "Walls are up at Alder Creek Marketplace.", 'Safeway anchors it. First tenants are expected in 2027. <a href="/south-of-50/shopping-and-dining/#alder-creek-marketplace">Shopping</a>'),
-     ("Nov 1", False, "4,962 homes and apartments finished.", 'Another 227 are under construction. <a href="/south-of-50/whats-built/">What\'s built</a>'),
-     ("Oct 28", False, "Mangini Ranch trails open.", 'About three miles of paved trail. <a href="/south-of-50/parks-and-trails/#trail-projects">Parks and trails</a>'),
-     ("June 23", False, "Toll Brothers at Alder Creek approved.", 'The City Council voted 4 to 1 for 1,424 home lots. <a href="/south-of-50/whats-coming/">What\'s coming</a>'),
-     ("May 26", False, "City corporation yard site moves ahead.", 'A 36 acre site south of the Connector. <a href="/south-of-50/whats-coming/#also-coming">What\'s coming</a>'),
-     ("Mar 10", False, "Jackrabbit Hill Park gets its name.", 'The second park. The city targets July 2028. <a href="/south-of-50/parks-and-trails/#jackrabbit-hill-park">Parks and trails</a>')]) +
+ tl([('<span style="font-size:15px">Nov&nbsp;4</span>', True, "Walls are up at Alder Creek Marketplace.", 'Safeway anchors it. First tenants are expected in 2027. <a href="/south-of-50/shopping-and-dining/#alder-creek-marketplace">Shopping</a>'),
+     ('<span style="font-size:15px">Nov&nbsp;1</span>', False, "4,962 homes and apartments finished.", 'Another 227 are under construction. <a href="/south-of-50/whats-built/">What\'s built</a>'),
+     ('<span style="font-size:15px">Oct&nbsp;28</span>', False, "Mangini Ranch trails open.", 'About three miles of paved trail. <a href="/south-of-50/parks-and-trails/#trail-projects">Parks and trails</a>'),
+     ('<span style="font-size:15px">Jun&nbsp;23</span>', False, "Toll Brothers at Alder Creek approved.", 'The City Council voted 4 to 1 for 1,424 home lots. <a href="/south-of-50/whats-coming/">What\'s coming</a>'),
+     ('<span style="font-size:15px">May&nbsp;26</span>', False, "City corporation yard site moves ahead.", 'A 36 acre site south of the Connector. <a href="/south-of-50/whats-coming/#also-coming">What\'s coming</a>'),
+     ('<span style="font-size:15px">Mar&nbsp;10</span>', False, "Jackrabbit Hill Park gets its name.", 'The second park. The city targets July 2028. <a href="/south-of-50/parks-and-trails/#jackrabbit-hill-park">Parks and trails</a>')]) +
  f'<p class="s50src">Sources: {a(S["ft_walls"], "Folsom Times")}. {a(S["bldg"], "City building report")}. {a(S["ft_trails"], "Folsom Times")}. {a(S["ft_alder"], "Folsom Times")}. {a(S["corpyard"], "City of Folsom")}. {a(S["ft_jack"], "Folsom Times")}.</p>')
 _kk = '<section class="blk"><div class="wrap narrow">\n<h2 id="how-fast">'
 assert _kk in _o["sections"]; _o["sections"] = _o["sections"].replace(_kk, _latest + _kk)
