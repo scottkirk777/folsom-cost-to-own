@@ -295,7 +295,7 @@ S.update({"dignity": "https://www.dignityhealth.org/sacramento/about-us/press-ce
  "area40wb": "https://www.waterboards.ca.gov/rwqcb5/water_issues/site_cleanup/aerojet/aerojet2026july_update.pdf",
  "undercross": "https://www.cbsnews.com/sacramento/news/folsom-highway-50-trail-undercrossing-bike-trail-gap",
  "corpyard": "https://www.folsom.ca.us/Home/Components/News/News/4570/211",
- "pasp": "https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/CityofFolsom-DEIR/N_Folsom_PASP.pdf",
+ "pasp": "https://web.archive.org/web/20250418094229/https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/CityofFolsom-DEIR/N_Folsom_PASP.pdf",
  "densitynod": "https://ceqanet.lci.ca.gov/2023070470/4", "sacrt": "https://www.sacrt.com/folsom/",
  "ucd2021": "https://health.ucdavis.edu/news/headlines/uc-davis-health-expands-care-for-patients-in-folsom/2021/10",
  "akt": "https://www.yahoo.com/news/thousands-homes-200-acre-medical-130000322.html",
@@ -317,12 +317,12 @@ S.update({"dignity": "https://www.dignityhealth.org/sacramento/about-us/press-ce
  "pcrbp": "https://ceqanet.lci.ca.gov/2008092051/41", "javan": "https://ceqanet.lci.ca.gov/2008092051/43",
  "gfb": "https://goodfellowbros.com/?p=1169",
  "lafco_min": "https://saclafco.saccounty.gov/Meetings/Documents/2012/minutes/sac_031322.pdf",
- "lafco_find": "https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/FolsomAnnex_SOI/sac_030786.pdf",
- "mse": "https://saclafco.saccounty.gov/Documents/sac_028976.pdf",
+ "lafco_find": "https://web.archive.org/web/20250417141424/https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/FolsomAnnex_SOI/sac_030786.pdf",
+ "mse": "https://web.archive.org/web/20240919203047/https://saclafco.saccounty.gov/Documents/sac_028976.pdf",
  "res8879": "https://saclafco.saccounty.gov/Documents/sac_028973.pdf",
- "vision05": "https://saclafco.saccounty.gov/Meetings/Documents/2005/october/sac_006174.pdf",
+ "vision05": "https://web.archive.org/web/20250507164225/https://saclafco.saccounty.gov/Meetings/Documents/2005/october/sac_006174.pdf",
  "soi98": "https://ceqanet.lci.ca.gov/1997042050/4", "corpyard18": "https://ceqanet.lci.ca.gov/2017112020/5", "habit": "https://www.verdictfoodservice.com/newsletters/habit-burger-grill-california-2", "sbux": "https://whatnow.com/sacramento/restaurants/starbucks-to-open-in-the-shops-at-folsom-ranch-in-2024/", "nwhm": "https://www.builderonline.com/?p=41227",
- "tmblog": "https://blog.taylormorrison.com/2018/08/folsom-ranch-grand-opening",
+ "tmblog": "https://web.archive.org/web/20250620005739/https://blog.taylormorrison.com/2018/08/folsom-ranch-grand-opening/",
  "kbesq": "https://www.businesswire.com/news/home/20240322147108/en/KB-Home-Announces-the-Grand-Opening-of-Its-Newest-Community-Within-Folsom-Ranch-a-Premier-Master-Plan-in-Folsom-California",
  "tollpres": "https://www.tollbrothers.com/blog/toll-brothers-announces-new-luxury-home-community-in-folsom-california",
  "tollmodels": "https://www.tollbrothers.com/blog/folsom-california-model-home-grand-openings", "manginitrails": "https://ceqanet.lci.ca.gov/2025060500"})
@@ -394,7 +394,7 @@ page("/south-of-50/",
   ("Homes and apartments finished", "4,962"), ("Under construction", "227"), ("Homebuilders", "13"),
   ("Elementary schools open", "2"), ("Parks open", "1 of 9 planned"), ("Fire stations open", "1 of 2 planned"),
   ("First supermarket", "Planned fall 2027")], numcols=(1,)) +
- f'<p class="note">Home counts from the {a(S["bldg"], "city building report")}. Park and fire station plans from the {a("https://folsom.prod.govaccess.org/Home/Components/News/News/3254/211?npage=4", "City of Folsom")}.</p>',
+ f'<p class="note">Home counts from the {a(S["bldg"], "city building report")}. Park and fire station plans from the {a("https://www.folsom.ca.us/Home/Components/News/News/3254/211?npage=4", "City of Folsom")}.</p>',
  hub_sections, hub_faqs, CTA_H2, CTA_P, btn2=("/south-of-50/whats-built/", "See what's built"))
 
 # ================================================================ HISTORY
@@ -596,6 +596,7 @@ dir_sections = blk(
   ("Slice House by Tony Gemignani", "Pizza. 3210 E Bidwell St #100", a("https://slicehouse.com/folsom", "slicehouse.com")),
   ("Bento Box", "Sushi and Japanese. 3210 E Bidwell St #120", a("https://www.bentoboxrestaurants.com/", "bentoboxrestaurants.com")),
   ("Golden 1 Credit Union", "Folsom Ranch branch. 3230 E Bidwell St #140", a(S["g1"], "golden1.com")),
+  ("Habit Burger and Grill", "Burgers, with a drive-thru. 3290 E Bidwell St", a("https://www.habitburger.com/", "habitburger.com")),
   ("Folsom Ranch Veterinary Hospital and Urgent Care", "Vet. 3260 E Bidwell St", a("https://folsomranchvet.com/", "folsomranchvet.com"))]) +
  '<h3>Coming: Alder Creek Marketplace</h3>'
  f'<p>The first supermarket south of 50 is planned here, across East Bidwell Street from The Shops. The developer plans to open in fall 2027 and has announced these tenants: Safeway and a Safeway fuel station, Chipotle, MOD Pizza, Jersey Mike\'s, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services. None are open yet. Source: {a(S["safeway"], "Connect CRE, May 2026")}.</p>') + blk(
@@ -660,8 +661,8 @@ S.update({
  "tollstaff": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/folsomca-meet-8dd88e3260824242a8ac2d1cac741b89/ITEM-Attachment-001-995efaa297f440e9b0c0458f7b01c850.pdf",
  "density": "https://folsom.ca.us/government/community-development/housing-services/targeted-multi-family-and-mixed-use-housing-study",
  "jpa": "https://www.connectorjpa.com/project-overview",
- "transport": "https://folsom.prod.govaccess.org/government/community-development/planning-services/folsom-plan-area/transportation-and-infrastructure",
- "parks": "https://folsom.prod.govaccess.org/Home/Components/News/News/3254/211?npage=4",
+ "transport": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/transportation-and-infrastructure",
+ "parks": "https://www.folsom.ca.us/Home/Components/News/News/3254/211?npage=4",
  "aces": "https://www.abc10.com/article/news/local/fcusd-board-approves-construction-of-alder-creek-elementary-school-folsom/103-b9d8e321-cc1f-4f68-aa87-7fefd1c25fec",
  "kfbk": "https://kfbk.iheart.com/featured/the-afternoon-news-with-kitty-o-neal/content/2020-02-11-folsom-cordova-will-break-ground-on-first-new-school-in-over-a-decade/",
  "copper": "https://www.lennar.com/new-homes/california/sacramento/folsom/copper-vue-at-russell-ranch",
