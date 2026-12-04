@@ -1684,6 +1684,18 @@ def add_aerial(path, hid, cap):
     d["sections"] = s[:k] + aerial(cap) + s[k:]
 add_aerial("/south-of-50/", "how-fast", 'South of 50 from the air in June 2022. Highway 50 runs across the top. East Bidwell Street runs down the middle. Homes were going up east of it. The land to the west was still open.')
 add_aerial("/south-of-50/history/", "the-firsts-since-then", 'Four years after the first family moved in. Highway 50 runs across the top and East Bidwell Street down the middle.')
+def city_photo(path, hid, fn, w, h, alt, cap, src):
+    d = QUEUE[path]; s = d["sections"]
+    a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
+    fig = (f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" width="{w}" height="{h}" loading="lazy" alt="{alt}">'
+           f'<figcaption>{cap} Photo: {a(src, "City of Folsom")}.</figcaption></figure>')
+    d["sections"] = s[:k] + fig + s[k:]
+city_photo("/south-of-50/whats-built/", "fire-station-34", "fire-station-34-city-of-folsom.jpg", 1200, 800,
+           "Fire Station 34 in Folsom. A one-story red building with stone at the base, three glass engine bay doors and the number 34 on the wall. A sign out front reads 3255 Westwood Drive.",
+           "Fire Station 34 at 3255 Westwood Drive.", "https://www.folsom.ca.us/Home/Components/FacilityDirectory/FacilityDirectory/126/312")
+city_photo("/south-of-50/parks-and-trails/", "prospector-park", "prospector-park-city-of-folsom.jpg", 1100, 612,
+           "Prospector Park in Folsom seen from above. A playground with climbing nets and an orange shade sail sits in front. Behind it are a picnic pavilion, a lawn and a basketball court.",
+           "Prospector Park from above. The playground is in front, with the picnic pavilion, lawn and basketball court behind it.", "https://www.folsom.ca.us/Home/Components/FacilityDirectory/FacilityDirectory/128/375")
 # ---- pass 6: put every section where a reader expects it
 import re as _re
 def place(path, move, after, drop=()):
