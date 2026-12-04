@@ -1669,6 +1669,21 @@ _sq = [("What is the median home price in Folsom Ranch?", "It depends on the nei
        ("How many homes sold south of 50 in Folsom last year?", "MetroList shows 105 single-family resales in four neighborhoods from Nov 1, 2025 to Oct 31, 2026: 46 in Regency at Folsom Ranch, 32 in Russell Ranch, 16 in Mangini Ranch and 11 in White Rock Springs Ranch. Builder-direct sales of new homes are mostly not on MetroList.")]
 QUEUE["/south-of-50/"]["faqs"] += pairs(_sq)
 QUEUE["/south-of-50/villages/"]["faqs"] += pairs(_sq[:1])
+# ---- aerial photo (USDA NAIP via USGS The National Map, acquired June 21, 2022, public domain)
+S["naip"] = "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+def aerial(cap):
+    return ('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg" width="1600" height="1280" loading="lazy" '
+            'alt="Aerial photo of Folsom south of Highway 50, taken June 21, 2022. Highway 50 runs across the upper part of the picture. '
+            'East Bidwell Street runs north to south through the middle. New streets and homes fill the land east of East Bidwell Street. '
+            'The land to the west is still open grass and oak woodland.">'
+            f'<figcaption>{cap} Photo: USDA National Agriculture Imagery Program, June 21, 2022, from the '
+            f'{a(S["naip"], "U.S. Geological Survey")}. Public domain.</figcaption></figure>')
+def add_aerial(path, hid, cap):
+    d = QUEUE[path]; s = d["sections"]
+    a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
+    d["sections"] = s[:k] + aerial(cap) + s[k:]
+add_aerial("/south-of-50/", "how-fast", 'South of 50 from the air in June 2022. Highway 50 runs across the top. East Bidwell Street runs down the middle. Homes were going up east of it. The land to the west was still open.')
+add_aerial("/south-of-50/history/", "the-firsts-since-then", 'Four years after the first family moved in. Highway 50 runs across the top and East Bidwell Street down the middle.')
 # ---- pass 6: put every section where a reader expects it
 import re as _re
 def place(path, move, after, drop=()):
