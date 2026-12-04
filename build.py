@@ -1,0 +1,1276 @@
+import re
+#!/usr/bin/env python3
+"""Builds the South of 50 section into the folsom-cost-to-own repo.
+Reuses the head CSS, tracking script, footer and org/person schema from the live
+russell-ranch page so the new pages match the site exactly."""
+import json, os, re, sys, html
+
+REPO = sys.argv[1]
+SITE = "https://folsomcosttoown.com"
+TODAY = "2026-12-03"
+TODAY_TXT = "Dec 3, 2026"
+
+src = open(os.path.join(REPO, "russell-ranch/index.html"), encoding="utf-8").read()
+i = src.find("<style"); j = src.find("</style>") + len("</style>")
+CSS = src[i:j]
+k = src.find("<script>(function(){var me=false")
+TRACK = src[k:src.find("</head>")]
+FOOT = src[src.find('<style>.fg-more'):]
+ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S).group(1))
+ORG, PERSON = ld["@graph"][0], ld["@graph"][1]
+PERSON["knowsAbout"] = PERSON["knowsAbout"] + ["Folsom Ranch", "Folsom Plan Area", "South of Highway 50 in Folsom"]
+
+EXTRA_CSS = """<style>
+.s50nav{border-bottom:1px solid var(--line);background:var(--stone)}
+.s50nav .wrap{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center}
+.s50nav b{font-size:14px;color:var(--mute);font-weight:600;margin-right:4px}
+.s50nav a{font-size:15px;font-weight:600;min-height:46px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.s50nav a:hover{text-decoration:underline}
+.s50nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--yel)}
+.s50tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 6px;max-width:none !important}
+.s50tile{background:var(--stone);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;position:relative}
+.s50tile::before{content:"";position:absolute;left:18px;top:0;width:28px;height:3px;background:var(--yel)}
+.s50tile b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.s50tile span{display:block;font-size:14px;color:var(--mute);margin-top:8px;line-height:1.35}
+.s50bars{margin:18px 0 6px;border:1px solid var(--line);border-radius:8px;padding:20px 20px 14px;background:#fff}
+.s50bar{display:grid;grid-template-columns:190px minmax(0,1fr) 120px;gap:14px;align-items:center;padding:7px 0}
+.s50bar .lab{font-size:15px;font-weight:600;line-height:1.25}
+.s50bar .trk{display:flex;height:22px;background:#ecebe6;border-radius:3px;overflow:hidden}
+.s50bar .trk i{display:block;height:100%}
+.s50bar .trk .f{background:var(--ink)}.s50bar .trk .u{background:var(--yel)}
+.s50bar .val{white-space:nowrap;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.s50bar .val b{color:var(--ink);font-size:15px}
+.s50key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.s50key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.s50tl{list-style:none;margin:20px 0 6px;padding:0;position:relative}
+.s50tl::before{content:"";position:absolute;left:83px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.s50tl li{display:grid;grid-template-columns:64px 40px minmax(0,1fr);align-items:start;padding:0 0 22px}
+.s50tl li:last-child{padding-bottom:0}
+.s50tl .yr{font-weight:700;font-size:19px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.35}
+.s50tl .dot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink);margin:6px 0 0 13px;position:relative;z-index:1}
+.s50tl li.key .dot{background:var(--yel)}
+.s50tl p{margin:0;font-size:17px;line-height:1.5}
+.s50tl p strong{display:block}
+.s50rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 8px;max-width:none !important}
+.s50rule{border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff}
+.s50let{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--yel);font-weight:700;font-size:20px;margin-bottom:12px}
+.s50rule svg{width:54px;height:54px;display:block;margin-bottom:12px}
+.s50rule h3{margin:0 0 6px !important;font-size:19px !important}
+.s50rule p{margin:0;font-size:16px;line-height:1.5}
+.s50cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 0;max-width:none !important}
+.s50dots{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}.s50dots i{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:block}.s50dots i.on{background:var(--yel)}.s50dots span{font-size:15px;color:var(--mute);margin-left:6px}
+.s50mapfig{margin:18px 0 10px;max-width:none !important}.s50mapfig img{width:100%;height:auto;display:block;border:1px solid var(--line,#e2e0d8);border-radius:14px;background:#f6f5f1}.s50mapfig figcaption{font-size:14px;color:var(--mute);margin-top:8px}.s50legend{list-style:none;counter-reset:m;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}.s50legend li{counter-increment:m;display:flex;gap:10px;align-items:baseline;font-size:16px}.s50legend li:before{content:counter(m);flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:var(--yel);font-weight:800;font-size:13px;display:grid;place-items:center;align-self:center}.s50legend li:nth-child(2):before{background:#fff}.s50legend span{color:var(--mute);font-size:14px}@media (max-width:760px){.s50legend{grid-template-columns:1fr}}
+.s50more{margin:14px 0}.s50more>summary{cursor:pointer;font-weight:700;padding:14px 16px;border:1px solid var(--line,#e2e0d8);border-radius:10px;background:#f6f5f1;list-style:none}.s50more>summary::-webkit-details-marker{display:none}.s50more>summary:after{content:' +';font-weight:800}.s50more[open]>summary:after{content:' \\2212'}
+.s50src{font-size:14px;color:var(--mute);margin-top:10px}
+.s50src a{color:inherit}
+td a,.facts a{text-underline-offset:3px}
+.s50dir td:last-child{white-space:nowrap}
+@media (max-width:900px){.s50tiles,.s50cards{grid-template-columns:repeat(2,minmax(0,1fr))}.s50rules{grid-template-columns:1fr}}
+@media (max-width:760px){
+.s50nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 20px}
+.s50nav .wrap::-webkit-scrollbar{display:none}.s50nav a{white-space:nowrap}.s50nav b{display:none}
+.s50tile b{font-size:30px}
+.s50bars{padding:14px 14px 10px}
+.s50bar{grid-template-columns:1fr auto;gap:4px 10px;padding:9px 0}
+.s50bar .trk{grid-column:1/-1;order:3;height:18px}
+.s50tl::before{left:67px}.s50tl li{grid-template-columns:52px 32px minmax(0,1fr)}
+.s50tl .yr{font-size:17px}.s50tl .dot{margin-left:9px}
+.s50dir td:last-child{white-space:normal}
+.s50stk thead{display:none}
+.s50stk tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}
+.s50stk tbody tr:last-child{border-bottom:0}
+.s50stk th,.s50stk td{display:block;border:0;padding:1px 0;text-align:left}
+.s50stk tbody th{font-size:16px}
+.s50stk td a{display:inline-flex;align-items:center;min-height:40px}
+}
+@media (max-width:480px){.s50cards{grid-template-columns:1fr}}
+</style>"""
+
+SUBNAV = [("/south-of-50/", "Overview"), ("/south-of-50/history/", "History"), ("/south-of-50/whats-built/", "What's built"),
+          ("/south-of-50/villages/", "Villages"), ("/south-of-50/whats-coming/", "What's coming"), ("/south-of-50/schools/", "Schools"),
+          ("/south-of-50/parks-and-trails/", "Parks"), ("/south-of-50/roads/", "Roads"), ("/south-of-50/shopping-and-dining/", "Shopping"),
+          ("/south-of-50/health-care/", "Health care"), ("/south-of-50/directory/", "Directory")]
+REG = []
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+def a(url, text):
+    ext = url.startswith("http")
+    return f'<a href="{esc(url)}"' + (' rel="noopener"' if ext else '') + f'>{text}</a>'
+
+def stamp(text):
+    return f'<p class="stamp">{text}</p>'
+
+def table(caption, head, rows, cls="", minw=None, numcols=()):
+    st = f' style="min-width:{minw}px"' if minw else ""
+    h = "".join(f'<th scope="col"{" class=num" if n in numcols else ""}>{c}</th>' for n, c in enumerate(head))
+    body = ""
+    for r in rows:
+        body += "<tr>" + "".join(
+            (f'<th scope="row">{c}</th>' if n == 0 else f'<td{" class=num" if n in numcols else ""}>{c}</td>')
+            for n, c in enumerate(r)) + "</tr>"
+    cl = f' class="{cls}"' if cls else ""
+    return (f'<div class="tblwrap"><table{cl}{st}><caption>{caption}</caption>'
+            + (f'<thead><tr>{h}</tr></thead>' if head else '') + f'<tbody>{body}</tbody></table></div>')
+
+def blk(inner, first=False):
+    return f'<section class="blk"{" style=border-top:0" if first else ""}><div class="wrap narrow">\n{inner}\n</div></section>'
+
+def faq_html(faqs):
+    out = '<h2 id="common-questions">Common questions</h2><div class="faq">'
+    for q, ans_html, _ in faqs:
+        out += f'<details><summary>{q}</summary><div class="a">{ans_html}</div></details>'
+    return out + "</div>"
+
+QUEUE = {}
+DROP = {"/south-of-50/water/", "/south-of-50/builders/", "/south-of-50/questions/", "/south-of-50/map/"}
+def page(path, title, desc, crumb, eyebrow, h1, answer, facts, panel, sections, faqs,
+         cta_h2, cta_p, btn1=("#contact", "Ask Scott about a house"), btn2=None):
+    if path not in DROP:
+        QUEUE[path] = dict(path=path, title=title, desc=desc, crumb=crumb, eyebrow=eyebrow, h1=h1, answer=answer, facts=facts, panel=panel, sections=sections, faqs=list(faqs), cta_h2=cta_h2, cta_p=cta_p, btn1=btn1, btn2=btn2)
+def render(path, title, desc, crumb, eyebrow, h1, answer, facts, panel, sections, faqs,
+         cta_h2, cta_p, btn1=("#contact", "Ask Scott about a house"), btn2=None):
+    url = SITE + path
+    graph = [ORG, PERSON,
+        {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
+         "inLanguage": "en-US", "dateModified": TODAY,
+         "author": {"@id": PERSON["@id"]}, "publisher": {"@id": ORG["@id"]},
+         "about": {"@type": "Place", "name": "Folsom Plan Area (Folsom Ranch), Folsom, CA"}},
+        {"@type": "BreadcrumbList", "itemListElement":
+            [{"@type": "ListItem", "position": 1, "name": "Folsom Cost to Own", "item": SITE + "/"}] +
+            ([{"@type": "ListItem", "position": 2, "name": "South of 50", "item": SITE + "/south-of-50/"}] if path != "/south-of-50/" else
+             [{"@type": "ListItem", "position": 2, "name": "South of 50", "item": url}]) +
+            ([{"@type": "ListItem", "position": 3, "name": crumb, "item": url}] if path != "/south-of-50/" else [])},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain}}
+            for q, _, plain in faqs]}]
+    sub = "".join(f'<a href="{u}"' + (' aria-current="page"' if u == path else '') + f'>{t}</a>' for u, t in SUBNAV)
+    facts_html = "".join(f"<li>{f}</li>" for f in facts)
+    b2 = f'<a class="btn btn-line" href="{btn2[0]}">{btn2[1]}</a>' if btn2 else ""
+    out = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="Folsom Cost to Own"><meta name="twitter:card" content="summary_large_image">
+{CSS}
+{EXTRA_CSS}
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>
+{TRACK}</head><body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topline"><div class="wrap"><span>Scott Kirk, Broker/Owner, <a href="https://www.wrspg.com/">Weichert, Realtors&reg; - Sierra Pacific Group</a>. 705 Gold Lake Dr., Suite 250, Folsom</span><span>Call or text Scott: <a href="tel:9168475822">916-847-5822</a> &nbsp; <a href="mailto:scott@wrspg.com">scott@wrspg.com</a></span></div></div>
+<header class="top"><div class="wrap hdr">
+<a class="brand" href="/"><img src="/logo-color-900.png" alt="Weichert, Realtors® - Sierra Pacific Group"><span>Folsom Cost to Own</span></a>
+<a class="btn btn-primary" href="tel:9168475822" style="min-height:44px;font-size:15px" aria-label="Call 916-847-5822">Call<span class="hide-sm">&nbsp;916-847-5822</span></a>
+</div><nav class="guides" aria-label="Pages"><div class="wrap navrow"><a class="navlink" href="/">Cost to own</a><a class="navlink" href="/south-of-50/" aria-current="page">South of 50</a><a class="navlink" href="/mello-roos/">Mello-Roos</a><a class="navlink" href="/hoa-dues/">HOA dues</a><a class="navlink" href="/questions/">Common questions</a><a class="navlink" href="/numbers/">By the numbers</a><a class="navlink" href="/method/">Sources and method</a></div></nav></header>
+<nav class="s50nav" aria-label="South of 50 guide"><div class="wrap"><b>South of 50 guide</b>{sub}</div></nav>
+<main id="main">
+
+<div class="wrap hero2">
+<div>
+<span class="eyebrow">{eyebrow}</span>
+<h1>{h1}</h1>
+<p class="answer2">{answer}</p>
+<ul class="facts">{facts_html}</ul>
+<p class="btnrow" style="margin-top:20px"><a class="btn btn-primary" href="{btn1[0]}">{btn1[1]}</a>{b2}</p>
+<div class="byline"><img src="/scott-kirk.jpg" alt="Scott Kirk" width="56" height="56">
+<p><strong><a href="https://www.wrspg.com/pages/about-scott-kirk" rel="author" style="color:inherit">Scott Kirk</a></strong>, Broker/Owner, Weichert, Realtors® - Sierra Pacific Group<br>CA DRE 01879787 · 705 Gold Lake Dr., Folsom
+<span class="chips"><span class="chip">Licensed in California since 2009</span><span class="chip">500+ closed transactions</span><span class="chip">City, school district and county records</span><span class="chip">Updated <time datetime="{TODAY}">{TODAY_TXT}</time></span></span></p></div>
+</div>
+<div class="panel">{panel}</div>
+</div>
+{sections}
+{blk(faq_html(faqs))}
+<section class="cta" id="contact"><div class="wrap ctagrid"><div><h2 id="ask-scott">{cta_h2}</h2><p>{cta_p}</p>
+<div class="ctame"><img src="/scott-kirk.jpg" alt="Scott Kirk" width="64" height="64" loading="lazy"><p><strong>Scott Kirk</strong>, Broker/Owner<br>CA DRE&nbsp;01879787</p></div>
+<p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-out" href="tel:9168475822">Call 916-847-5822</a><a class="btn btn-out" href="sms:9168475822">Text&nbsp;916-847-5822</a></p></div>
+<form action='https://api.web3forms.com/submit' class='lead' method='POST' name='south-of-50'><input type="hidden" name="access_key" value="15d8a1cf-91e6-41c7-a007-feb5318450eb"><input type="hidden" name="subject" value="South of 50 lead"><input type="hidden" name="from_name" value="folsomcosttoown.com"><input type="hidden" name="redirect" value="https://folsomcosttoown.com/thanks/"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"><input type="hidden" name="source" value=""><script>(function(f){{try{{var q=new URLSearchParams(location.search);var r=document.referrer?new URL(document.referrer).hostname:"direct";var s=[q.get("utm_source")||q.get("ref")||"",q.get("utm_campaign")||"",r,location.pathname].filter(Boolean).join(" | ");f.querySelectorAll('input[name=source]').forEach(function(i){{i.value=s}})}}catch(e){{}}}})(document.currentScript.parentNode)</script><p class="hp" aria-hidden="true"><label>Leave&nbsp;blank <input name="company" tabindex="-1" autocomplete="off"></label></p>
+<div><label for="s50-n">Name</label><input id="s50-n" name="name" required autocomplete="name"></div>
+<div><label for="s50-c">Phone or email</label><input id="s50-c" name="contact" required></div>
+<div class="full"><label for="s50-a">Home address, neighborhood or question</label><input id="s50-a" name="address"></div>
+<div class="full"><button class="btn btn-primary" type="submit">Send it to Scott</button><p style="color:#ddd;font-size:14px;margin:10px 0 0">Scott answers personally. No mailing list. <a href="/privacy/" style="color:#fff">Privacy&nbsp;policy</a></p></div>
+</form></div></section>
+</main>
+{FOOT}"""
+    d = os.path.join(REPO, path.strip("/"))
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
+    REG.append((path, crumb, faqs))
+    print("wrote", path, len(out))
+
+# ---------------------------------------------------------------- sources
+S = {
+ "bldg": "https://www.folsom.ca.us/home/showpublisheddocument/26837/639294795638100000",
+ "bldgfolder": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/maps-and-documents/-folder-161",
+ "hist": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/history",
+ "annex": "https://folsom.ca.us/home/showpublisheddocument/17198/638495686940300000",
+ "mw": "https://folsom.ca.us/home/showpublisheddocument/330/637463194743500000",
+ "tm": "https://newsroom.taylormorrison.com/2018-09-05-Taylor-Morrison-Debuts-First-Model-Homes-at-Highly-Anticipated-Folsom-Ranch",
+ "conn": "https://www.ranchocordovaindependent.com/2022/11/03/459141/capital-southeast-connector-ahead",
+ "cap": "https://abc10.com/article/news/local/habit-burger-grill-to-open-folsom-ranch-2024/103-411883a6-93b8-4adb-a888-eb0763cd4b56",
+ "slice": "https://www.pizzamarketplace.com/news/slice-house-by-tony-gemignani-to-host-grand-opening-at-folsom-california-location",
+ "fs34": "https://www.folsom.ca.us/Home/Components/News/News/3728/211",
+ "park": "https://abc10.com/article/news/local/prospector-park-opens-folsom/103-775f3aae-42e0-4f6e-965d-5c950150e40e",
+ "g1": "https://www.golden1.com/blog/golden-1-offers-comprehensive-financial-services-at-new-folsom-ranch-branch",
+ "ucd": "https://health.ucdavis.edu/vprp/news/headlines/a-beacon-for-our-community-uc-davis-health-unveils-folsom-medical-care-clinic/2025/08",
+ "ucdclinic": "https://health.ucdavis.edu/patients-visitors/locations/primary-care/folsom-14264-innovation-drive",
+ "safeway": "https://www.connectcre.com/stories/grocery-anchored-folsom-center-90-pre-leased-a-year-ahead-of-opening/",
+ "fcusd": "https://www.fcusd.org/departments/facilities-planning/school-attendance-boundaries/folsom-ranch",
+ "bento": "https://abc10.com/article/news/local/bento-box-opens-folsom-sushi-business-money-economy/103-4b8dfdf6-b338-404a-a2c6-b9e8d94a34cf",
+ "plan": "https://www.folsom.ca.us/home/showpublisheddocument/18518/639035560386000000",
+ "fpa": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area",
+}
+BLDG_STAMP = stamp(f'City of Folsom building report as of <time datetime="2026-11-01">Nov 1, 2026</time>, read <time datetime="{TODAY}">{TODAY_TXT}</time>')
+CTA_H2 = "Looking at a home south of 50?"
+CTA_P = "Send me the address or the neighborhood. I'll pull the tax bill, the Mello-Roos and the HOA dues and send you the yearly cost on one page. No charge."
+
+# ---------------------------------------------------------------- data
+COMM = [  # name, mapped, finished, under construction
+ ("Mangini Ranch", 2949, 2554, 55), ("Toll Brothers phases", 1130, 918, 123),
+ ("Russell Ranch", 1025, 907, 36), ("White Rock Springs Ranch", 395, 395, 0),
+ ("Enclave at Folsom Ranch", 111, 111, 0), ("Broadstone Estates", 81, 49, 13), ("Carr Trust", 28, 28, 0)]
+assert sum(c[1] for c in COMM) == 5719 and sum(c[2] for c in COMM) == 4962 and sum(c[3] for c in COMM) == 227
+
+def bars():
+    mx = max(c[1] for c in COMM)
+    out = '<figure class="s50bars" role="img" aria-label="Homes and apartments finished and under construction in each South of 50 community, as of Nov 1, 2026">'
+    for n, m, f, u in COMM:
+        w = m / mx * 100
+        out += (f'<div class="s50bar"><span class="lab">{n}</span>'
+                f'<span class="trk" style="width:{max(w,3):.1f}%"><i class="f" style="width:{f/m*100:.1f}%"></i><i class="u" style="width:{u/m*100:.1f}%"></i></span>'
+                f'<span class="val"><b>{f:,}</b> of {m:,}</span></div>')
+    out += ('<figcaption class="s50key"><span><i style="background:#1b1b1c"></i>Finished</span>'
+            '<span><i style="background:#ffe100"></i>Under construction</span>'
+            '<span><i style="background:#ecebe6"></i>Mapped, not started</span>'
+            '<span>Bar length shows the size of each community.</span></figcaption></figure>')
+    return out
+
+def tiles(items):
+    return '<div class="s50tiles">' + "".join(f'<div class="s50tile"><b>{b}</b><span>{s}</span></div>' for b, s in items) + "</div>"
+
+COST = [("Regency at Folsom Ranch", "/regency-folsom-ranch/", "$1,565"), ("Russell Ranch", "/russell-ranch/", "$2,942"),
+        ("Mangini Ranch", "/mangini-ranch/", "$3,330"), ("White Rock Springs Ranch", "/white-rock-springs-ranch/", "$4,344")]
+def cost_table():
+    return (stamp('2026-27 county tax bills, read <time datetime="2026-11-04">Nov 4, 2026</time>') +
+            table("Mello-Roos and district charges on one real 2026-27 bill", ["Neighborhood", "Sample bill, per year", ""],
+                  [(n, v, a(u, "See the bill, line by line")) for n, u, v in COST], numcols=(1,)) +
+            '<p class="note">One real Sacramento County bill per neighborhood. Mello-Roos is set by home size and type, so a bigger or smaller home can pay more or less. The base tax rate south of 50 is 1.1921%, against 1.0831% north of 50.</p>')
+
+# ================================================================ HUB
+import json, subprocess, os
+_mp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "map.py")
+if os.path.exists(_mp):
+    subprocess.run([sys.executable, _mp, os.path.join(REPO, "south-of-50", "south-of-50-map.svg")], check=True)
+MARKS = [(1, "The Shops at Folsom Ranch", "Open", "/south-of-50/shopping-and-dining/"), (2, "Alder Creek Marketplace and Safeway", "Planned for fall 2027", "/south-of-50/shopping-and-dining/#alder-creek-marketplace"),
+         (3, "UC Davis Health Folsom Medical Care Clinic", "Open", "/south-of-50/health-care/"), (4, "Alder Creek Elementary", "Open", "/south-of-50/schools/"),
+         (5, "Mangini Ranch Elementary", "Open", "/south-of-50/schools/"), (6, "Prospector Park", "Open", "/south-of-50/parks-and-trails/")]
+MAPTEXT = ('<p><strong>East of East Bidwell Street</strong> is where most of the homes are today: Mangini Ranch, Russell Ranch, White Rock Springs Ranch, Enclave and Broadstone Estates, plus both elementary schools, the park and Fire Station 34 on Westwood Drive.</p>'
+           '<p><strong>West of East Bidwell Street</strong> is mostly open on the map. The UC Davis Health clinic is here, near the freeway. Most of the land between here and Prairie City Road has no streets yet.</p>'
+           '<p class="note">The shaded shape is the city limit south of the freeway. It takes in the freeway edge and a small piece south of White Rock Road, so it is a little larger than the 3,520 acre plan area. The street lines come from OpenStreetMap, which volunteers update, so a street built in the last few months may not be drawn yet.</p>')
+S["osm"] = "https://www.openstreetmap.org/copyright"
+def mapfig(lead=""):
+    return (lead + '<figure class="s50mapfig"><a href="/south-of-50/south-of-50-map.svg"><img src="/south-of-50/south-of-50-map.svg" width="1200" height="918" loading="lazy" '
+            'alt="Map of Folsom south of Highway 50. The area runs from Highway 50 south to White Rock Road and from Prairie City Road east to the El Dorado County line. East Bidwell Street crosses it north to south. Six numbered places are listed below the map."></a>'
+            '<figcaption>Shaded: the Folsom city limit south of Highway 50. Yellow dots are open. The white dot is planned. Diamonds show about where the two proposed interchanges would go. Tap the map to open it full size.</figcaption></figure>'
+            '<ol class="s50legend">' + "".join(f'<li><a href="{u}">{n}</a><span>{st}</span></li>' for _, n, st, u in MARKS) + '</ol>'
+            f'<p class="s50src">Map drawn from {a(S["osm"], "OpenStreetMap")} data, read {TODAY_TXT}. Every dot is placed from the map data. The marker for place 2 shows the corner the center is planned for.</p>')
+
+hub_sections = blk(
+ '<h2 id="start-here">Start here</h2>'
+ '<div class="s50cards">'
+ '<a class="seg-card" href="/south-of-50/history/"><strong>History</strong><span>How voters approved it in 2004, what Measure W required, and every first since.</span></a>'
+ '<a class="seg-card" href="/south-of-50/measure-w/"><strong>Measure W and water</strong><span>The 2004 vote, the seven conditions it set, and where the water comes from.</span></a>'
+ '<a class="seg-card" href="/south-of-50/whats-built/"><strong>What\'s built</strong><span>Homes by community, who built them, and the schools, shops and services open now.</span></a>'
+ '<a class="seg-card" href="/south-of-50/whats-coming/"><strong>What\'s coming</strong><span>The supermarket, three schools, more homes and the road work, each with its stage and source.</span></a>'
+ '<a class="seg-card" href="/south-of-50/schools/"><strong>Schools</strong><span>Which schools serve the area now, and what opens when.</span></a>'
+ '<a class="seg-card" href="/south-of-50/villages/"><strong>Villages and builders</strong><span>Every village the city lists, all 13 homebuilders, lot counts and status.</span></a>'
+ '<a class="seg-card" href="/south-of-50/parks-and-trails/"><strong>Parks and trails</strong><span>The one park open, the eight planned, and more than 1,000 acres of protected open space.</span></a>'
+ '<a class="seg-card" href="/south-of-50/roads/"><strong>Roads</strong><span>The Highway 50 interchanges, the White Rock Road expressway and what is proposed.</span></a>'
+ '<a class="seg-card" href="/south-of-50/health-care/"><strong>Health care</strong><span>The UC Davis Health clinic, what Dignity Health plans, and the nearest hospital.</span></a>'
+ '<a class="seg-card" href="/south-of-50/shopping-and-dining/"><strong>Shopping and dining</strong><span>What is open at The Shops, and what is coming with Safeway in 2027.</span></a>'
+ '<a class="seg-card" href="/south-of-50/directory/"><strong>Directory</strong><span>Links to the builders, schools, shops and city records, each one opened and checked.</span></a>'
+ '<a class="seg-card" href="/mello-roos/"><strong>Cost to own</strong><span>Mello-Roos, base tax and HOA dues, from real county tax bills.</span></a>'
+ '<a class="seg-card" href="/south-of-50/sources/"><strong>Sources</strong><span>Every record this guide is built from, and the date each was checked.</span></a>'
+ '</div>', first=True) + blk(
+ '<h2 id="by-the-numbers">South of 50 by the numbers</h2>' + BLDG_STAMP +
+ tiles([("4,962", "Homes and apartments finished"), ("227", "More under construction"),
+        ("13", "Homebuilders with for-sale homes"), ("30%", "Of the land kept as natural open space, by city charter")]) +
+ '<h3>Finished and still building, by community</h3>' + bars() +
+ f'<p class="s50src">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}. Finished means the city has issued a certificate of occupancy.</p>'
+ '<p><a class="fs" href="/south-of-50/whats-built/">See who built what &rarr;</a></p>') + blk(
+ '<h2 id="what-it-costs">What it costs to own south of 50</h2>'
+ '<p>Every home south of 50 pays Mello-Roos. That is how the new roads, water lines and schools get paid for without billing the rest of Folsom. On sample 2026-27 bills, the district charges ran from $1,565 to $4,344 a year.</p>'
+ + cost_table()) + blk(
+ '<h2 id="where-it-is">Where it is</h2>' + mapfig() + MAPTEXT +
+ '<h2 id="what-to-call-it" style="margin-top:44px">South of 50, Folsom Ranch or the Folsom Plan Area?</h2>'
+ '<p>They are the same place. <strong>South of 50</strong> is what longtime Folsom residents say. <strong>Folsom Ranch</strong> is the name most builders and new residents use. <strong>Folsom Plan Area</strong> is the city\'s formal name, and the one you will see on council agendas and tax documents.</p>'
+ f'<p>The area runs from Highway 50 south to White Rock Road, and from Prairie City Road east to the El Dorado County line. The city puts it at 3,520 acres. Source: {a(S["fpa"], "City of Folsom, Folsom Plan Area")}.</p>')
+
+hub_faqs = [
+ ("What is South of 50 in Folsom?",
+  "It is the part of Folsom south of Highway 50, about 3,500 acres between Highway 50, White Rock Road, Prairie City Road and the El Dorado County line. Builders call it Folsom Ranch. The city calls it the Folsom Plan Area."),
+ ("Is Folsom Ranch the same as South of 50?",
+  "In everyday use, yes. The city's formal name for the whole area is the Folsom Plan Area. Folsom Ranch is the name most builders and residents use."),
+ ("How many homes are south of Highway 50 in Folsom?",
+  "4,962 homes and apartments were finished as of Nov 1, 2026, and 227 more were under construction, by the City of Folsom's monthly building report."),
+ ("Do homes south of 50 in Folsom pay Mello-Roos?",
+  "Yes. Every home south of 50 pays Mello-Roos. On sample 2026-27 Sacramento County bills, the district charges ran from $1,565 a year in Regency at Folsom Ranch to $4,344 in White Rock Springs Ranch. The amount depends on home size, type and phase."),
+ ("Is there a grocery store south of 50 in Folsom?",
+  "Not yet. Safeway is signed as the anchor of Alder Creek Marketplace at East Bidwell Street and Alder Creek Parkway. The developer plans to open in fall 2027."),
+ ("Are there schools south of 50 in Folsom?",
+  "Two elementary schools are open, Mangini Ranch Elementary and Alder Creek Elementary. Middle school students go to Folsom Middle and high school students go to Folsom High until new campuses open."),
+]
+hub_faqs = [(q, x, x) for q, x in hub_faqs]
+
+page("/south-of-50/",
+ "South of 50 in Folsom: History, What's Built and What It Costs",
+ "A plain guide to Folsom south of Highway 50, also called Folsom Ranch: how it started, what is built, who built it and what it costs to own, from city and county records.",
+ "South of 50", "Folsom · South of 50", "What is South of 50 in Folsom?",
+ "<strong>It is Folsom's newest part of town, about 3,500 acres south of Highway 50.</strong> Builders and residents call it Folsom Ranch. The city calls it the Folsom Plan Area. 4,962 homes and apartments were finished as of Nov 1, 2026. Folsom broker Scott Kirk keeps this guide from city, school district and county records.",
+ ["<strong>Where:</strong> between Highway 50, White Rock Road, Prairie City Road and the El Dorado County line.",
+  "<strong>When:</strong> voters cleared the way in 2004. The first family moved in during 2018.",
+  "<strong>Cost:</strong> every home pays Mello-Roos. Sample bills ran $1,565 to $4,344 a year."],
+ '<h2 id="at-a-glance">South of 50 at a glance</h2>' + BLDG_STAMP +
+ table("What is open and built today", [], [
+  ("Homes and apartments finished", "4,962"), ("Under construction", "227"), ("Homebuilders", "13"),
+  ("Elementary schools open", "2"), ("Parks open", "1 of 9 planned"), ("Fire stations open", "1 of 2 planned"),
+  ("First supermarket", "Planned fall 2027")], numcols=(1,)) +
+ f'<p class="note">Home counts from the {a(S["bldg"], "city building report")}. Park and fire station plans from the {a("https://folsom.prod.govaccess.org/Home/Components/News/News/3254/211?npage=4", "City of Folsom")}.</p>',
+ hub_sections, hub_faqs, CTA_H2, CTA_P, btn2=("/south-of-50/whats-built/", "See what's built"))
+
+# ================================================================ HISTORY
+ICON_WATER = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f4f3ef"/><path d="M32 13 C24 25 19 31 19 38 a13 13 0 0 0 26 0 C45 31 40 25 32 13z" fill="#ffe100" stroke="#1b1b1c" stroke-width="2.4" stroke-linejoin="round"/></svg>'
+ICON_PAY = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f4f3ef"/><path d="M14 34 L32 19 L50 34" fill="none" stroke="#1b1b1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="33" width="26" height="16" fill="#fff" stroke="#1b1b1c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="41" r="5" fill="#ffe100" stroke="#1b1b1c" stroke-width="2"/></svg>'
+ICON_OAK = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f4f3ef"/><path d="M32 50 V35" stroke="#1b1b1c" stroke-width="2.6" stroke-linecap="round"/><path d="M20 34 a8 8 0 0 1 2-15 a11 11 0 0 1 20 0 a8 8 0 0 1 2 15z" fill="#ffe100" stroke="#1b1b1c" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 50 H48" stroke="#1b1b1c" stroke-width="2.4" stroke-linecap="round"/></svg>'
+
+TL = [("1999", False, "The city starts studying growth south of 50.", ""),
+      ("2001", False, "The land joins Folsom's sphere of influence.", "The county boundary commission, LAFCO, set one condition. The whole area had to be planned as one piece, not built a parcel at a time."),
+      ("2004", True, "Voters pass Measure W.", "About two-thirds vote yes. The measure sets the rules for building."),
+      ("2005", False, "Planning begins.", "The City Council reviews five possible layouts on Jan 25."),
+      ("2011", False, "The council adopts the Folsom Plan Area Specific Plan.", "The plan and its environmental report set where homes, shops, schools and open space go."),
+      ("2012", True, "LAFCO approves the annexation.", "The land becomes part of the City of Folsom."),
+      ("2015", False, "$250 million goes into main roads, water and sewer.", "That is the city's count of the backbone work."),
+      ("2017", False, "The city issues the first home building permit.", ""),
+      ("2018", True, "The first home is occupied.", "Taylor Morrison opens its first model homes here, Azure and Dakota, in September.")]
+tl_html = '<ol class="s50tl">' + "".join(
+    f'<li{" class=key" if k else ""}><span class="yr">{y}</span><span class="dot" aria-hidden="true"></span><p><strong>{t}</strong>{d}</p></li>'
+    for y, k, t, d in TL) + "</ol>"
+
+FIRSTS = [("Oct 26, 2022", "White Rock Road reopens as a four-lane expressway from Prairie City Road to East Bidwell Street, part of the Capital SouthEast Connector", a(S["conn"], "Rancho Cordova Independent")),
+          ("Dec 7, 2023", "First business: Capriotti's Sandwich Shop at The Shops at Folsom Ranch", a(S["cap"], "ABC10")),
+          ("Feb 3, 2024", "Slice House by Tony Gemignani opens", a(S["slice"], "Pizza Marketplace")),
+          ("Sept 26, 2024", "Fire Station 34 opens at 3255 Westwood Drive", a(S["park"], "ABC10")),
+          ("Dec 20, 2024", "First credit union branch: Golden 1", a(S["g1"], "Golden 1")),
+          ("Sept 2, 2025", "UC Davis Health opens its Folsom Medical Care Clinic to patients", a(S["ucd"], "UC Davis Health")),
+          ("Fall 2027, planned", "First supermarket: Safeway at Alder Creek Marketplace", a(S["safeway"], "Connect CRE"))]
+
+def tl(items):
+    return '<ol class="s50tl">' + "".join(
+        f'<li{" class=key" if k else ""}><span class="yr">{y}</span><span class="dot" aria-hidden="true"></span><p><strong>{t}</strong>{d}</p></li>'
+        for y, k, t, d in items) + "</ol>"
+
+hist_sections = blk(
+ '<h2 id="the-short-version">The short version</h2>'
+ '<p>For most of Folsom\'s history, Highway 50 was the south edge of town. The land past it sat outside the city limits. In 1999 the city started asking whether Folsom should grow there, and who should control it if it did.</p>'
+ '<p>In 2001 the county boundary commission, called LAFCO, put the land in Folsom\'s sphere of influence. Three years later the question went to the voters.</p>', first=True) + blk(
+ '<h2 id="before-the-plan">Before the plan: gold, then cattle</h2>' + stamp(f'Folsom Plan Area Specific Plan and state landmark records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tl([("1850s", True, "Gold brings settlers.", "Prairie City, a mining town at what is now Prairie City Road and Highway 50, had 15 stores and 10 hotels and boarding houses in July 1853. The state landmark sits just north of the freeway."),
+     ("1856", False, "The first railroad from Sacramento reaches Folsom.", ""),
+     ("To 1860", False, "White Rock Road carries freight.", "The city plan says the road was also a Pony Express route until 1860."),
+     ("After", False, "Mining gives way to ranching.", "Settlers turned large tracts into family farms and cattle ranches. The plan says the land was used for grazing, because poor soil and little groundwater ruled out full-scale farming."),
+     ("To 2012", False, "Zoned for agriculture.", "Sacramento County zoned the land for agriculture. The plan counted 24 parcels held by 12 owners, with one house near the middle and radio towers on the highest hill.")]) +
+ f'<p class="s50src">Sources: {a("https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/CityofFolsom-DEIR/N_Folsom_PASP.pdf", "Folsom Plan Area Specific Plan, on file with Sacramento LAFCO")}. {a("https://ohp.parks.ca.gov/ListedResources/Detail/464", "California Historical Landmark 464, Prairie City")}.</p>') + blk(
+ '<h2 id="what-measure-w-required">What Measure W required</h2>' +
+ stamp(f'City of Folsom, Folsom Plan Area history page, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ '<p>Measure W went to Folsom voters in November 2004. It did more than say yes to annexation. It wrote seven conditions into the city charter, covering water, transportation, open space, schools, the development plan, public notice and how the measure is carried out. The city history page highlights three.</p>'
+ '<div class="s50rules">'
+ f'<div class="s50rule">{ICON_WATER}<h3>New water</h3><p>The city had to secure a new water supply for the area. It could not come out of the supply for homes north of 50.</p></div>'
+ f'<div class="s50rule">{ICON_PAY}<h3>Growth pays its own way</h3><p>People already living in Folsom would not pay for the new roads, schools and pipes.</p></div>'
+ f'<div class="s50rule">{ICON_OAK}<h3>30% stays open</h3><p>Thirty percent of the land had to stay natural open space, to protect oak woodland and habitat.</p></div>'
+ '</div>'
+ '<p>Those rules still shape what you see south of 50. The second one is why the area has its own Mello-Roos districts. New homes pay for the new roads, water and schools. <a href="/mello-roos/">See what Mello-Roos costs by neighborhood</a>.</p>'
+ f'<p class="s50src">Sources: {a(S["hist"], "City of Folsom, Folsom Plan Area history")} and the {a(S["mw"], "city summary of Measure W")}.</p>') + blk(
+ '<h2 id="from-plan-to-first-house">From plan to first house</h2>' +
+ stamp(f'City of Folsom records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') + tl_html +
+ f'<p class="s50src">Sources: {a(S["annex"], "City of Folsom annexation history presentation, April 2024")}. {a(S["hist"], "City of Folsom, Folsom Plan Area history")}. {a(S["tm"], "Taylor Morrison news release, Sept 5, 2018")}.</p>') + blk(
+ '<h2 id="the-firsts-since-then">The firsts since then</h2>' +
+ table("Dated firsts south of 50", ["Date", "First", "Source"], FIRSTS, cls="s50stk") +
+ '<p><a class="fs" href="/south-of-50/whats-built/">See everything that is built now &rarr;</a></p>')
+
+hist_faqs = [
+ ("When was the land south of Highway 50 annexed into Folsom?", "LAFCO approved the annexation in 2012. Voters had cleared the way in 2004 with Measure W, and the City Council adopted the plan for the area in 2011."),
+ ("What is Measure W in Folsom?", "A 2004 city charter measure. It cleared the way for Folsom to annex the land south of Highway 50 on seven conditions. They include a new water supply, no cost to existing residents for the new roads and schools, and 30% of the land kept as natural open space."),
+ ("Is Folsom Ranch the same as South of 50?", "In everyday use, yes. The city's formal name for the whole area is the Folsom Plan Area. Folsom Ranch is the name most builders and residents use."),
+ ("When did people start living south of 50 in Folsom?", "In 2018. The city issued the first home building permit in 2017 and the first home was occupied the next year."),
+ ("How many homes are south of 50 now?", "4,962 homes and apartments had a certificate of occupancy as of Nov 1, 2026, by the City of Folsom's monthly building report."),
+]
+hist_faqs = [(q, x, x) for q, x in hist_faqs]
+
+page("/south-of-50/history/",
+ "History of South of 50 in Folsom: Measure W to the First Homes",
+ "How Folsom came to build south of Highway 50: the 2004 Measure W vote, what it required, the 2012 annexation, the first homes in 2018 and every first since.",
+ "History", "South of 50 · History", "How did Folsom end up building south of Highway 50?",
+ "<strong>Folsom voters chose it in 2004.</strong> About two-thirds of them passed Measure W, which cleared the way for the city to annex the land south of Highway 50 and set the rules for building there. The first family moved in 14 years later, in 2018. Folsom broker Scott Kirk put this timeline together from city records.",
+ ["<strong>Size:</strong> about 3,500 acres between Highway 50, White Rock Road, Prairie City Road and the El Dorado County line.",
+  "<strong>Today:</strong> 4,962 homes and apartments finished as of Nov 1, 2026.",
+  "<strong>Names you will hear:</strong> South of 50, Folsom Ranch and the Folsom Plan Area. They all mean the same place."],
+ '<h2 id="key-dates">The five dates that matter</h2>' + stamp(f'City of Folsom records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("From the vote to the first front door", [], [
+  ("2004", "Voters pass Measure W"), ("2011", "City Council adopts the plan"), ("2012", "Annexation approved"),
+  ("2017", "First home building permit"), ("2018", "First home occupied")]) +
+ f'<p class="note">Source: {a(S["annex"], "City of Folsom annexation history, April 2024")}.</p>',
+ hist_sections, hist_faqs, CTA_H2, CTA_P, btn2=("#from-plan-to-first-house", "See the timeline"))
+
+# ================================================================ WHAT'S BUILT
+BUILDERS = [("Taylor Morrison", "Mangini Ranch: Azure, Dakota, Villages 6 and 7, and all of Phase 3"),
+ ("Tri Pointe Homes", "Mangini Ranch: Brookstone, Waterstone, Creekstone, Sendero and five more villages"),
+ ("Lennar", "Mangini Ranch: Oakleaf, Copperwood and Rockcress. Russell Ranch Phases 2 and 3. White Rock Springs Ranch Villages 4 to 7"),
+ ("KB Home", "Mangini Ranch Phase 2 and Enclave at Folsom Ranch"),
+ ("The New Home Company", "Russell Ranch: Golden Hills and Silver Crest"),
+ ("Meritage Homes", "Russell Ranch: Steel Canyon"), ("Anthem United Homes", "Russell Ranch: Iron Ridge"),
+ ("Richmond American Homes", "White Rock Springs Ranch and Carr Trust"),
+ ("John Mourier Construction", "White Rock Springs Ranch Village 9"),
+ ("Beazer Homes", "Mangini Ranch Phase 2, Village 3"), ("Signature Homes", "Mangini Ranch Phase 2, Village 7"),
+ ("Shawood", "Broadstone Estates"), ("Toll Brothers", "Its own eleven phases")]
+assert len(BUILDERS) == 13
+
+built_sections = blk(
+ '<h2 id="homes-by-community">Homes by community</h2>' + BLDG_STAMP +
+ tiles([("4,962", "Homes and apartments finished"), ("227", "Under construction"), ("5,719", "Lots and units mapped so far"), ("87%", "Of mapped homes finished")]) +
+ bars() +
+ table("Lots and units by community, as of Nov 1, 2026", ["Community", "Mapped", "Finished", "Under construction"],
+       [(n, f"{m:,}", f"{f:,}", f"{u:,}") for n, m, f, u in COMM] + [("<strong>Total</strong>", "<strong>5,719</strong>", "<strong>4,962</strong>", "<strong>227</strong>")],
+       numcols=(1, 2, 3)) +
+ f'<p class="note">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}. "Finished" means the city has issued a certificate of occupancy. Mangini Ranch includes 265 planned apartments with no permits yet. The city posts a new report each month in its {a(S["bldgfolder"], "building activity folder")}.</p>', first=True) + blk(
+ '<h2 id="who-built-what">Who built what</h2>' + BLDG_STAMP +
+ '<p>Thirteen homebuilders have built for-sale homes south of 50. Lennar, Toll Brothers and Tri Pointe Homes have the most lots.</p>'
+ '<p><a class="fs" href="/south-of-50/villages/#builders">See all 13 builders &rarr;</a></p><p><a class="fs" href="/south-of-50/villages/">See every village &rarr;</a></p>'
+ '<p>Apartments: Mangini Place, 152 affordable units by St. Anton Communities. Atwell at Folsom Ranch, 278 units by Van Daele Homes.</p>'
+ f'<p class="s50src">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}.</p>') + blk(
+ '<h2 id="still-building">Still building</h2>' + BLDG_STAMP +
+ '<p>Most villages are done. As of Nov 1, 2026 the city showed homes under construction in five places.</p>' +
+ table("Homes under construction", ["Where", "Builder", "Homes"], [
+  ("Toll Brothers phases", "Toll Brothers", "123 homes"), ("Russell Ranch Phase 2, Village 5", "Lennar", "36 homes"),
+  ("Mangini Ranch Phase 2, Villages 5 and 6", "KB Home", "33 homes"), ("Sendero, Mangini Ranch", "Tri Pointe Homes", "21 homes"),
+  ("Broadstone Estates", "Shawood", "13 homes")], cls="s50stk") +
+ '<p class="note">These add to 226. The city total of 227 includes one more home in Mangini Ranch Phase 1C.</p>') + blk(
+ '<h2 id="schools-parks-and-safety">Schools, parks and safety</h2>' +
+ table("Open now", ["Place", "Address", "Source"], [
+  (a("https://mre.fcusd.org/", "Mangini Ranch Elementary"), "4640 Sparrow Dr", a(S["fcusd"], "FCUSD")),
+  (a("https://ace.fcusd.org/", "Alder Creek Elementary"), "4545 Old Ranch Way", a(S["fcusd"], "FCUSD")),
+  ("Prospector Park, 11.8 acres", "4578 Sparrow Dr", a(S["park"], "ABC10")),
+  ("Fire Station 34, opened Sept 26, 2024", "3255 Westwood Dr", a(S["fs34"], "City of Folsom"))], cls="s50stk") +
+ '<p>Middle school students go to Folsom Middle and high school students go to Folsom High, both north of 50, until new campuses open. The school district plans a third elementary school, Rocky Ridge, for 2028. Its dates depend on home sales and funding.</p>'
+ f'<p class="s50src">Source: {a(S["fcusd"], "Folsom Cordova Unified School District, Folsom Ranch page")}.</p>') + blk(
+ '<h2 id="health-care-shops-and-services">Health care, shops and services</h2>' +
+ table("Open now", ["Place", "Address", "Opened"], [
+  (a(S["ucdclinic"], "UC Davis Health Folsom Medical Care Clinic"), "14264 Innovation Dr", "Sept 2, 2025"),
+  (a("https://capriottis.com/locations/ca/folsom/bidwell-folsom-26234909", "Capriotti's Sandwich Shop"), "3230 E Bidwell St", "Dec 7, 2023"),
+  (a("https://slicehouse.com/folsom", "Slice House by Tony Gemignani"), "3210 E Bidwell St #100", "Feb 3, 2024"),
+  (a("https://www.bentoboxrestaurants.com/", "Bento Box"), "3210 E Bidwell St #120", "2024"),
+  (a(S["g1"], "Golden 1 Credit Union"), "3230 E Bidwell St #140", "Dec 20, 2024"),
+  (a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care"), "3260 E Bidwell St", "Open")], cls="s50stk") +
+ '<p>All but the clinic are at The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway. <a href="/south-of-50/directory/">The directory</a> has every link in one place.</p>'
+ f'<p>The first supermarket is still to come. Safeway is signed as the anchor of Alder Creek Marketplace, across the street, with opening planned for fall 2027. Source: {a(S["safeway"], "Connect CRE, May 2026")}.</p>') + blk(
+ '<h2 id="roads">Roads</h2>'
+ f'<p>White Rock Road, the south edge of the area, was rebuilt as a four-lane expressway from Prairie City Road to East Bidwell Street. It opened Oct 26, 2022 as part of the Capital SouthEast Connector. Source: {a(S["conn"], "Rancho Cordova Independent")}.</p>'
+ f'<p>Inside the area, the city counts a $250 million investment in the main roads, water and sewer, dated 2015. Source: {a(S["annex"], "City of Folsom, April 2024")}.</p>') + blk(
+ '<h2 id="what-it-costs-to-own-here">What it costs to own here</h2>'
+ '<p>Every home south of 50 pays Mello-Roos. On sample 2026-27 bills, the district charges ran from $1,565 to $4,344 a year. <a href="/south-of-50/#what-it-costs">See the sample bill for each neighborhood</a>.</p>')
+
+built_faqs = [
+ ("How many homes are south of Highway 50 in Folsom?", "4,962 homes and apartments were finished as of Nov 1, 2026, and 227 more were under construction, by the City of Folsom's monthly building report."),
+ ("Which builders build in Folsom Ranch?", "Thirteen have built for-sale homes: Taylor Morrison, Tri Pointe Homes, Lennar, KB Home, The New Home Company, Meritage Homes, Anthem United Homes, Richmond American Homes, John Mourier Construction, Beazer Homes, Signature Homes, Shawood and Toll Brothers."),
+ ("What are the neighborhoods south of 50 in Folsom?", "The city tracks seven: Mangini Ranch, Russell Ranch, White Rock Springs Ranch, Enclave at Folsom Ranch, Broadstone Estates, Carr Trust and the Toll Brothers phases. Each has smaller villages inside it."),
+ ("Is there a grocery store south of 50 in Folsom?", "Not yet. Safeway is signed as the anchor of Alder Creek Marketplace, with opening planned for fall 2027."),
+ ("Are there schools south of 50 in Folsom?", "Two elementary schools are open, Mangini Ranch Elementary and Alder Creek Elementary. A third elementary, a middle school and a high school are planned."),
+]
+built_faqs = [(q, x, x) for q, x in built_faqs]
+
+page("/south-of-50/whats-built/",
+ "What's Built South of 50 in Folsom: Homes, Builders, Schools and Shops",
+ "4,962 homes and apartments are finished south of Highway 50 in Folsom as of Nov 1, 2026. Homes by community, the 13 builders, schools, parks, shops and services.",
+ "What's built", "South of 50 · What's built", "What has been built south of Highway 50 in Folsom?",
+ "<strong>4,962 homes and apartments are finished.</strong> That is the city's count as of Nov 1, 2026, with 227 more under construction. Thirteen homebuilders have built here since the first permit in 2017. Folsom broker Scott Kirk read these numbers from the City of Folsom's monthly building report.",
+ ["<strong>Mapped so far:</strong> 5,719 lots and units, so about 87% are finished.",
+  "<strong>Open now:</strong> two elementary schools, a fire station, a park, a UC Davis Health clinic and one shopping center.",
+  "<strong>Still to come:</strong> the first supermarket, planned for fall 2027, and three more schools."],
+ '<h2 id="the-count">The count, by community</h2>' + BLDG_STAMP +
+ table("Homes and apartments finished", [], [(n, f"{f:,}") for n, m, f, u in COMM] + [("<strong>Total</strong>", "<strong>4,962</strong>")], numcols=(1,)) +
+ f'<p class="note">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}.</p>',
+ built_sections, built_faqs, CTA_H2, CTA_P, btn2=("#who-built-what", "See who built what"))
+
+# ================================================================ DIRECTORY
+def dtable(cap, rows):
+    return table(cap, ["Name", "What and where", "Link"], rows, cls="s50dir s50stk")
+
+dir_sections = blk(
+ '<h2 id="homes-selling-now">New homes selling now</h2>' +
+ dtable("Builder communities with their own page", [
+  ("Preserve at Folsom Ranch", "Toll Brothers. Sales office at 4005 Boulder Creek Way", a("https://www.tollbrothers.com/luxury-homes-for-sale/California/Preserve-at-Folsom-Ranch", "Toll Brothers")),
+  ("Regency at Folsom Ranch", "Toll Brothers, 55 and over. Sales office at 3561 Olive Orchard Dr", a("https://www.tollbrothers.com/luxury-homes-for-sale/California/Regency-at-Folsom-Ranch", "Toll Brothers")),
+  ("Esquire at Folsom Ranch", "KB Home. Sales office at 4576 Blacktail Way", a("https://www.kbhome.com/new-homes-sacramento/esquire-at-folsom-ranch", "KB Home")),
+  ("Sendero at Folsom Ranch", "Tri Pointe Homes, condos. Sales office at 14545 Southpointe Dr", a("https://www.tripointehomes.com/ca/sacramento/sendero-at-folsom-ranch", "Tri Pointe Homes")),
+  ("Folsom by Shawood", "Shawood, in Broadstone Estates. 4641 Dehone Cir", a("https://shawood.com/community/folsom/", "Shawood")),
+  ("The Trails at Broadstone Estates", "Woodside Homes. Sales office at 4613 Dewey Oak Dr", a("https://www.woodsidehomes.com/findmyhome/northern-california/folsom/the-trails", "Woodside Homes")),
+  ("Copper Vue at Russell Ranch", "Lennar, gated townhomes. Listed as coming soon", a("https://www.lennar.com/new-homes/california/sacramento/folsom/copper-vue-at-russell-ranch", "Lennar"))]) +
+ '<p class="note">Builders change what is for sale week to week. Check the builder page for today\'s homes and prices. For the cost to own in each area, see <a href="/regency-folsom-ranch/">Regency</a>, <a href="/russell-ranch/">Russell Ranch</a>, <a href="/mangini-ranch/">Mangini Ranch</a> and <a href="/white-rock-springs-ranch/">White Rock Springs Ranch</a>.</p>', first=True) + blk(
+ '<h2 id="apartments">Apartments</h2>' +
+ dtable("Apartment communities", [
+  ("Atwell at Folsom Ranch", "278 apartments. 14481 Southpointe Dr", a("https://atwellatfolsomranch.com/", "atwellatfolsomranch.com")),
+  ("Mangini Place", "152 affordable apartments. 14776 Mangini Pkwy", a("https://www.manginiplace.com/", "manginiplace.com"))])) + blk(
+ '<h2 id="schools">Schools</h2>' +
+ dtable("Public schools serving South of 50", [
+  ("Mangini Ranch Elementary", "Open. 4640 Sparrow Dr", a("https://mre.fcusd.org/", "mre.fcusd.org")),
+  ("Alder Creek Elementary", "Open. 4545 Old Ranch Way", a("https://ace.fcusd.org/", "ace.fcusd.org")),
+  ("Rocky Ridge Elementary", "Scheduled for 2028. 3316 Rock Springs Ranch Dr", a(S["fcusd"], "FCUSD")),
+  ("Buffalo Creek High School", "Tentative, Phase 1 in 2031", a(S["fcusd"], "FCUSD")),
+  ("Prairie City Middle School", "Tentative, Phase 1 in 2033", a(S["fcusd"], "FCUSD"))]) +
+ '<p class="note">The school district says the planned dates depend on home sales, buildout and funding.</p>') + blk(
+ '<h2 id="eat-shop-and-bank">Eat, shop and bank</h2>' +
+ dtable("The Shops at Folsom Ranch, East Bidwell St at Alder Creek Pkwy", [
+  ("Capriotti's Sandwich Shop", "Sandwiches. 3230 E Bidwell St", a("https://capriottis.com/locations/ca/folsom/bidwell-folsom-26234909", "capriottis.com")),
+  ("Slice House by Tony Gemignani", "Pizza. 3210 E Bidwell St #100", a("https://slicehouse.com/folsom", "slicehouse.com")),
+  ("Bento Box", "Sushi and Japanese. 3210 E Bidwell St #120", a("https://www.bentoboxrestaurants.com/", "bentoboxrestaurants.com")),
+  ("Golden 1 Credit Union", "Folsom Ranch branch. 3230 E Bidwell St #140", a(S["g1"], "golden1.com")),
+  ("Folsom Ranch Veterinary Hospital and Urgent Care", "Vet. 3260 E Bidwell St", a("https://folsomranchvet.com/", "folsomranchvet.com"))]) +
+ '<h3>Coming: Alder Creek Marketplace</h3>'
+ f'<p>The first supermarket south of 50 is planned here, across East Bidwell Street from The Shops. The developer plans to open in fall 2027 and has announced these tenants: Safeway and a Safeway fuel station, Chipotle, MOD Pizza, Jersey Mike\'s, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services. None are open yet. Source: {a(S["safeway"], "Connect CRE, May 2026")}.</p>') + blk(
+ '<h2 id="health-care">Health care</h2>' +
+ dtable("Open now", [
+  ("UC Davis Health Folsom Medical Care Clinic", "Primary and specialty care. 14264 Innovation Dr", a(S["ucdclinic"], "health.ucdavis.edu"))])) + blk(
+ '<h2 id="parks-fire-and-city">Parks, fire and city services</h2>' +
+ dtable("City places", [
+  ("Prospector Park", "11.8 acres, the first of nine planned parks. 4578 Sparrow Dr", a(S["park"], "ABC10 story")),
+  ("Fire Station 34", "Opened Sept 26, 2024. 3255 Westwood Dr", a(S["fs34"], "City of Folsom")),
+  ("Police records counter", "At Fire Station 34. Tuesday to Thursday, 8 a.m. to noon", a("https://www.folsom.ca.us/Home/Components/News/News/4122/211", "City of Folsom"))])) + blk(
+ '<h2 id="community">Community</h2>' +
+ dtable("Churches and groups", [
+  ("Beacon Church", "Meets at 4640 Sparrow Dr", a("https://www.beaconfolsom.com/", "beaconfolsom.com"))])) + blk(
+ '<h2 id="city-records">City and district records</h2>'
+ '<p>These are the records this guide is built from. They are the best place to check anything for yourself.</p>' +
+ dtable("Public records", [
+  ("Folsom Plan Area", "The city's home page for South of 50", a(S["fpa"], "City of Folsom")),
+  ("Monthly building reports", "Homes permitted and finished, by village and builder", a(S["bldgfolder"], "City of Folsom")),
+  ("Plan area history", "Measure W and the planning timeline", a(S["hist"], "City of Folsom")),
+  ("Schools for Folsom Ranch", "Which schools serve the area now, and what is planned", a(S["fcusd"], "FCUSD")),
+  ("Capital SouthEast Connector", "The White Rock Road expressway", a("https://www.connectorjpa.com/project-overview", "Connector JPA"))]))
+
+_n = dir_sections.count('<tr') - dir_sections.count('<thead')
+_secs = re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', dir_sections)
+dir_sections = dir_sections.replace('<h2 id="homes-selling-now">', '<h2 id="whats-listed">What is listed</h2>' + tiles([(str(dir_sections.count('rel="noopener"')), "Outside links, each one opened and checked"), (str(len(_secs)), "Sections"), ("0", "Home-based businesses. They are left out"), (TODAY_TXT, "Last checked")]) +
+  '<div class="s50cards">' + "".join(f'<a class="seg-card" href="#{i}"><strong>{t}</strong><span>Jump to this list.</span></a>' for i, t in _secs) + '</div></div></section><section class="blk"><div class="wrap narrow">\n<h2 id="homes-selling-now">', 1)
+dir_faqs = [
+ ("What restaurants are south of 50 in Folsom?", "Capriotti's Sandwich Shop, Slice House by Tony Gemignani and Bento Box are open at The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway. More are announced for Alder Creek Marketplace, planned to open in fall 2027."),
+ ("Which builders are selling new homes south of 50 in Folsom?", "Toll Brothers, KB Home, Tri Pointe Homes, Shawood, Woodside Homes and Lennar all have community pages for homes south of 50. Builders change what is for sale often, so check each builder's page."),
+ ("Is there a hospital or clinic south of 50 in Folsom?", "The UC Davis Health Folsom Medical Care Clinic opened to patients on Sept 2, 2025 at 14264 Innovation Drive. It offers primary and specialty care."),
+ ("How is this directory checked?", "Every link was opened on the date shown at the top of the page. A place is listed only when it has a public storefront or an official page. Home-based businesses are not listed."),
+]
+dir_faqs = [(q, x, x) for q, x in dir_faqs]
+
+page("/south-of-50/directory/",
+ "South of 50 Folsom Directory: Builders, Schools, Shops and City Links",
+ "Checked links for Folsom south of Highway 50: new home builders, apartments, schools, restaurants, health care, parks and the city records behind them.",
+ "Directory", "South of 50 · Directory", "Where do I find everything south of 50 in Folsom?",
+ f"<strong>Here, in one list.</strong> Builders, apartments, schools, places to eat, health care, parks and the city records, each with a link to its own page. Folsom broker Scott Kirk keeps the list. Every link was opened and checked on {TODAY_TXT}.",
+ ["<strong>Listed:</strong> places with a public storefront or an official page.",
+  "<strong>Not listed:</strong> home-based businesses, and anything not confirmed open.",
+  "<strong>Missing something?</strong> Tell Scott and it gets checked and added."],
+ '<h2 id="jump">Jump to</h2>'
+ '<ul class="srcs">' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in [
+  ("homes-selling-now", "New homes selling now"), ("apartments", "Apartments"), ("schools", "Schools"),
+  ("eat-shop-and-bank", "Eat, shop and bank"), ("health-care", "Health care"),
+  ("parks-fire-and-city", "Parks, fire and city services"), ("city-records", "City and district records")]) + '</ul>',
+ dir_sections, dir_faqs, "Know a place that should be here?",
+ "Send me the name and I'll check it and add it. And if you are looking at a home south of 50, send the address. I'll pull the tax bill, the Mello-Roos and the HOA dues. No charge.",
+ btn1=("#contact", "Suggest a place"), btn2=("/south-of-50/whats-built/", "See what's built"))
+
+
+# ================================================================ shared for new pages
+S.update({
+ "council": "https://www.folsom.ca.us/government/city-council-and-commissions/council-meetings-agendas-and-minutes",
+ "semi": "https://www.folsom.ca.us/home/showpublisheddocument/20730/638803242484000000",
+ "tollnoe": "https://ceqanet.lci.ca.gov/2008092051/44",
+ "tollstaff": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/folsomca-meet-8dd88e3260824242a8ac2d1cac741b89/ITEM-Attachment-001-995efaa297f440e9b0c0458f7b01c850.pdf",
+ "density": "https://folsom.ca.us/government/community-development/housing-services/targeted-multi-family-and-mixed-use-housing-study",
+ "jpa": "https://www.connectorjpa.com/project-overview",
+ "transport": "https://folsom.prod.govaccess.org/government/community-development/planning-services/folsom-plan-area/transportation-and-infrastructure",
+ "parks": "https://folsom.prod.govaccess.org/Home/Components/News/News/3254/211?npage=4",
+ "aces": "https://www.abc10.com/article/news/local/fcusd-board-approves-construction-of-alder-creek-elementary-school-folsom/103-b9d8e321-cc1f-4f68-aa87-7fefd1c25fec",
+ "kfbk": "https://kfbk.iheart.com/featured/the-afternoon-news-with-kitty-o-neal/content/2020-02-11-folsom-cordova-will-break-ground-on-first-new-school-in-over-a-decade/",
+ "copper": "https://www.lennar.com/new-homes/california/sacramento/folsom/copper-vue-at-russell-ranch",
+ "lafco": "https://folsom.ca.us/home/showpublisheddocument/322/637463192090100000",
+})
+def pairs(lst):
+    return [(q, x, x) for q, x in lst]
+
+# ================================================================ MEASURE W
+MW = [("A", "Water supply", "The city must secure a water supply for the area. It cannot reduce the supply for existing users north of Highway 50, and north-side residents cannot be charged for it."),
+      ("B", "Transportation", "The city must adopt a funding and phasing plan for roads and other transportation work, timed to growth. North-side residents may not pay fees for the new improvements that serve the area."),
+      ("C", "Open space", "Thirty percent of the area stays natural open space, to preserve oak woodlands and sensitive habitat. Active parks, yards, golf courses and parking lots do not count toward the 30 percent."),
+      ("D", "Schools", "A plan goes to the Folsom Cordova Unified School District to fund and build the schools the area needs, so north-side residents do not pay for them and existing schools are not overcrowded."),
+      ("E", "Development plan", "The city adopts a General Plan Amendment as the blueprint for the area, and only after a certified Environmental Impact Report."),
+      ("F", "Public notice", "Full public hearings before the Planning Commission and the City Council, with notice mailed to every registered voter."),
+      ("G", "Implementation", "City plans and ordinances get amended to match, as state law requires. The plans under A through E take precedence over other plans for the area.")]
+mw_cards = '<div class="s50rules">' + "".join(
+    f'<div class="s50rule"><span class="s50let" aria-hidden="true">{l}</span><h3>{t}</h3><p>{d}</p></div>' for l, t, d in MW) + "</div>"
+mw_sections = blk(
+ '<h2 id="the-seven-conditions">The seven conditions</h2>' +
+ stamp(f'City of Folsom summary of Measure W, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ '<p>Measure W did not approve a single house. It said what the city had to do before the county boundary commission, LAFCO, could approve annexing the land. Here are the seven conditions.</p>' +
+ mw_cards +
+ f'<p class="s50src">Source: {a(S["mw"], "City of Folsom, Measure W 2004 summary")}. This is a plain-language summary. Read the city document for the exact wording.</p>', first=True) + blk(
+ '<h2 id="what-it-means-for-a-homeowner">What it means if you own a home there</h2>'
+ '<p><strong>You pay for your own roads, water and schools.</strong> Conditions A, B and D say the rest of Folsom cannot be billed for the new area. That is why homes south of 50 carry Mello-Roos districts. On sample 2026-27 bills, those charges ran from $1,565 to $4,344 a year.</p>'
+ '<p><strong>The open hills are meant to stay.</strong> Condition C sets aside 30 percent of the land as natural open space. Parks and yards do not count toward it, so the open space is on top of the parks.</p>'
+ '<p><strong>The plan is public.</strong> Conditions E and F required an environmental report and full hearings before anything was adopted. The plan the City Council adopted in 2011 is the Folsom Plan Area Specific Plan.</p>'
+ '<p><a class="fs" href="/south-of-50/#what-it-costs">See the sample tax bill for each neighborhood &rarr;</a></p>') + blk(
+ '<h2 id="how-the-vote-went">How the vote went</h2>' +
+ tiles([("2004", "The year Folsom voters decided"), ("69%", "Voted yes, by the city's Measure W summary"), ("7", "Conditions written into the city charter"), ("30%", "Of the land kept as natural open space")]) +
+ f'<p>The city\'s own records give two figures for the yes vote. The {a(S["mw"], "Measure W summary")} says 69 percent. A {a(S["lafco"], "2011 city presentation to LAFCO")} says 68 percent. Either way, about two of every three voters said yes.</p>'
+ '<p>After the vote, the city spent seven years on the plan. The council adopted it in 2011, and LAFCO approved the annexation in 2012. <a href="/south-of-50/history/">See the full timeline</a>.</p>')
+mw_faqs = pairs([
+ ("What is Measure W in Folsom?", "Measure W is a 2004 amendment to the Folsom city charter. It set seven conditions the city had to meet before the land south of Highway 50 could be annexed, covering water, transportation, open space, schools, the development plan, public notice and implementation."),
+ ("Did Measure W pass?", "Yes. Folsom voters passed it in 2004. The city's Measure W summary puts the yes vote at 69 percent, and a 2011 city presentation says 68 percent."),
+ ("Why do homes south of 50 in Folsom pay Mello-Roos?", "Measure W says residents north of Highway 50 cannot be charged for the new area's water supply, transportation improvements or schools. The new neighborhoods pay for them through Mello-Roos districts. Sample 2026-27 bills ran from $1,565 to $4,344 a year."),
+ ("How much open space does Measure W require south of 50?", "Thirty percent of the area must stay natural open space to preserve oak woodlands and sensitive habitat. Active parks, yards, golf courses and parking lots do not count toward the 30 percent."),
+])
+page("/south-of-50/measure-w/",
+ "Measure W in Folsom: The 2004 Vote and Its Seven Conditions",
+ "What Folsom's Measure W required before building south of Highway 50: water, roads, 30% open space, schools and more, and why those homes pay Mello-Roos.",
+ "Measure W", "South of 50 · Measure W", "What did Measure W require south of 50 in Folsom?",
+ "<strong>Seven things, written into the city charter in 2004.</strong> The big three for a homeowner: a new water supply, no bill to the rest of Folsom for the new roads and schools, and 30 percent of the land kept as natural open space. Folsom broker Scott Kirk summarized the conditions from the city's own Measure W document.",
+ ["<strong>Passed:</strong> 2004, by about two of every three voters.",
+  "<strong>Why it matters to buyers:</strong> it is the reason homes south of 50 pay Mello-Roos.",
+  "<strong>What it covers:</strong> the land between Highway 50, White Rock Road, Prairie City Road and the El Dorado County line."],
+ '<h2 id="at-a-glance">Measure W at a glance</h2>' + stamp(f'City of Folsom records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("The seven conditions", [], [(f"{l}. {t}", "") for l, t, d in MW][:0] + [(l, t) for l, t, d in MW]) +
+ f'<p class="note">Source: {a(S["mw"], "City of Folsom, Measure W 2004 summary")}.</p>',
+ mw_sections, mw_faqs, CTA_H2, CTA_P, btn2=("#the-seven-conditions", "Read the seven conditions"))
+
+# ================================================================ SCHOOLS
+sch_sections = blk(
+ '<h2 id="open-now">Open now</h2>' + stamp(f'Folsom Cordova Unified School District, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tiles([("2", "Elementary schools open south of 50"), ("2028", "Third elementary school, scheduled"), ("2031", "High school, Phase 1. Tentative"), ("2033", "Middle school, Phase 1. Tentative")]) +
+ table("Schools serving South of 50 today", ["School", "Grades and address", "Notes"], [
+  (a("https://mre.fcusd.org/", "Mangini Ranch Elementary"), "Elementary. 4640 Sparrow Dr", "The district broke ground on Feb 12, 2020. It was the district's first new school in over a decade."),
+  (a("https://ace.fcusd.org/", "Alder Creek Elementary"), "Elementary. 4545 Old Ranch Way", "Two stories, about 71,000 square feet, planned for 764 students."),
+  ("Folsom Middle School", "Middle school. North of 50", "Serves the area until capacity is reached."),
+  ("Folsom High School", "High school. North of 50", "Serves the area until the new high school opens.")], cls="s50stk") +
+ '<p>If an elementary school fills up, the district says overflow students are bused to another district elementary school with room.</p>'
+ f'<p class="s50src">Sources: {a(S["fcusd"], "FCUSD, Folsom Ranch page")}. {a(S["aces"], "ABC10 on Alder Creek Elementary")}. {a(S["kfbk"], "KFBK on the Mangini Ranch groundbreaking")}.</p>', first=True) + blk(
+ '<h2 id="what-opens-when">What opens when</h2>' + stamp(f'FCUSD tentative dates, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tl([("Now", True, "Mangini Ranch Elementary and Alder Creek Elementary are open.", ""),
+     ("2028", False, "Rocky Ridge Elementary.", "The third elementary school, at 3316 Rock Springs Ranch Drive. The district lists it as scheduled to open in 2028."),
+     ("2031", False, "Buffalo Creek High School, Phase 1.", "Tentative."),
+     ("2033", False, "Prairie City Middle School, Phase 1.", "Tentative. In December 2025 the City Council took up moving the middle school site next to the high school site.")]) +
+ '<p class="note">The district says every planned date depends on home sales, buildout and funding. Treat them as targets, not promises.</p>'
+ f'<p class="s50src">Sources: {a(S["fcusd"], "FCUSD, Folsom Ranch page")}. {a(S["council"], "City of Folsom council presentations, Dec 9, 2025, Resolution 11512")}.</p>') + blk(
+ '<h2 id="who-pays-for-the-schools">Who pays for the new schools</h2>'
+ '<p>Measure W, the 2004 charter measure, required a plan to fund and build the schools the new area needs. It says residents north of Highway 50 are not to pay for them, and existing schools are not to be overcrowded. <a href="/south-of-50/measure-w/">Read what Measure W required</a>.</p>'
+ '<p>For a buyer, that shows up on the tax bill. <a href="/mello-roos/">See Mello-Roos by neighborhood</a>.</p>') + blk(
+ '<h2 id="before-you-buy">Before you buy for a school</h2>'
+ '<p>School assignments can change as new schools open and others fill. Do not rely on a listing or a builder flyer. Check the address with the district before you write an offer.</p>'
+ f'<p>{a("https://www.fcusd.org/", "Folsom Cordova Unified School District")} sets the boundaries. Its {a(S["fcusd"], "Folsom Ranch page")} is the place to start.</p>')
+sch_faqs = pairs([
+ ("What schools serve Folsom Ranch?", "Mangini Ranch Elementary and Alder Creek Elementary are open south of Highway 50. Middle school students go to Folsom Middle School and high school students go to Folsom High School, both north of 50, until new campuses open."),
+ ("Is there a high school south of 50 in Folsom?", "Not yet. The Folsom Cordova Unified School District lists Buffalo Creek High School, Phase 1, with a tentative opening of 2031. Until then, students attend Folsom High School."),
+ ("When will the new middle school open in Folsom Ranch?", "The school district lists Prairie City Middle School, Phase 1, with a tentative opening of 2033. The date depends on home sales, buildout and funding."),
+ ("What happens if a Folsom Ranch elementary school is full?", "The school district says overflow students are bused to another elementary school in the district that has room."),
+ ("When does Rocky Ridge Elementary open?", "The school district lists Rocky Ridge Elementary, at 3316 Rock Springs Ranch Drive, as scheduled to open in 2028. The date depends on home sales, buildout and funding."),
+])
+page("/south-of-50/schools/",
+ "Schools South of 50 in Folsom: What's Open and What Opens When",
+ "Mangini Ranch and Alder Creek elementary schools are open south of Highway 50 in Folsom. A third elementary, a high school and a middle school are planned for 2028 to 2033.",
+ "Schools", "South of 50 · Schools", "Which schools serve South of 50 in Folsom?",
+ "<strong>Two elementary schools are open: Mangini Ranch and Alder Creek.</strong> Middle school students go to Folsom Middle and high school students go to Folsom High, both north of 50, until new campuses open. Folsom broker Scott Kirk pulled this from the Folsom Cordova Unified School District.",
+ ["<strong>Next to open:</strong> Rocky Ridge Elementary, scheduled for 2028.",
+  "<strong>High school:</strong> Buffalo Creek High School, Phase 1, tentative for 2031.",
+  "<strong>Middle school:</strong> Prairie City Middle School, Phase 1, tentative for 2033."],
+ '<h2 id="at-a-glance">Schools at a glance</h2>' + stamp(f'Folsom Cordova Unified School District, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("Open and planned", [], [("Mangini Ranch Elementary", "Open"), ("Alder Creek Elementary", "Open"), ("Rocky Ridge Elementary", "2028"),
+  ("Buffalo Creek High School", "2031, tentative"), ("Prairie City Middle School", "2033, tentative")], numcols=(1,)) +
+ f'<p class="note">Source: {a(S["fcusd"], "FCUSD, Folsom Ranch page")}. Planned dates depend on home sales, buildout and funding.</p>',
+ sch_sections, sch_faqs, "Buying for a school south of 50?",
+ "Send me the address. I'll tell you which schools the district lists for it today, and pull the tax bill, the Mello-Roos and the HOA dues. No charge.",
+ btn2=("#what-opens-when", "See what opens when"))
+
+# ================================================================ WHAT'S COMING
+def ctable(cap, rows):
+    return table(cap, ["What", "Stage", "Source"], rows, cls="s50stk")
+C = lambda t: a(S["council"], t)
+coming_sections = blk(
+ '<h2 id="dated-openings">The dated openings</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tiles([("227", "Homes under construction on Nov 1, 2026"), ("Fall 2027", "Safeway, the first supermarket. Planned"), ("2028", "Third elementary school. Scheduled"), ("8", "Parks still to come")]) +
+ tl([("2027", True, "The first supermarket.", "Safeway, anchoring Alder Creek Marketplace at East Bidwell Street and Alder Creek Parkway. The developer plans to open in fall 2027."),
+     ("2028", False, "Rocky Ridge Elementary.", "The third elementary school, at 3316 Rock Springs Ranch Drive."),
+     ("2031", False, "Buffalo Creek High School, Phase 1.", "Tentative, by the school district."),
+     ("2033", False, "Prairie City Middle School, Phase 1.", "Tentative, by the school district.")]) +
+ '<p class="note">Developers and the school district set these dates, and they can move. Each row on this page shows its stage and where it came from.</p>'
+ f'<p class="s50src">Sources: {a(S["safeway"], "Connect CRE, May 26, 2026")}. {a(S["fcusd"], "FCUSD, Folsom Ranch page")}.</p>', first=True) + blk(
+ '<h2 id="homes">More homes</h2>' +
+ ctable("Homes approved or on the way", [
+  ("Toll Brothers at Alder Creek. 1,424 home lots in 18 villages, on about 464 acres west of East Bidwell Street", "The City Council heard it June 23, 2026. The city filed its notice of exemption the next day", a(S["tollnoe"], "State CEQA record") ),
+  ("Copper Vue at Russell Ranch. Gated townhomes by Lennar", "Listed by the builder as coming soon", a(S["copper"], "Lennar")),
+  ("Alder Creek Apartments. 265 apartments", "Mapped. No building permits as of Nov 1, 2026", a(S["bldg"], "City building report")),
+  ("Veranda at Folsom Heights. Detached townhomes", "Small-lot map went to the City Council Sept 23, 2025, as Resolution 11461", C("City council records")),
+  ("Town Center North", "Large-lot map approved by the City Council Jan 28, 2025", C("City council records")),
+  ("Hillsborough, Area 40", "Large-lot map before the City Council Dec 10, 2024, and listed by the city as approved", a(S["semi"], "City update, Mar 2025"))]) +
+ f'<p>The city also raised how much housing the plan allows. On Aug 27, 2024 the City Council approved changes that allow more homes in the Town Center and other targeted spots. Source: {a(S["density"], "City of Folsom housing study page")}.</p>'
+ '<p>227 homes were already under construction as of Nov 1, 2026. <a href="/south-of-50/whats-built/#still-building">See where</a>.</p>') + blk(
+ '<h2 id="shops-and-services">Shops and services</h2>' +
+ ctable("Retail and health care on the way", [
+  ("Alder Creek Marketplace. Anchored by Safeway with a fuel station, on a 15 acre site", "90% leased as of May 2026. Opening planned for fall 2027", a(S["safeway"], "Connect CRE")),
+  ("Folsom Ranch Medical Center, Dignity Health", "Site work under way in early 2025, with a new phasing plan approved", a(S["semi"], "City update, Mar 2025")),
+  ("UC Davis Health Folsom Center for Health", "First building open. The health system says more facilities are planned on the campus", a(S["ucd"], "UC Davis Health")),
+  ("Folsom Ranch Sports Complex, The Mettle Shop", "Pre-application meetings with the city", a(S["semi"], "City update, Mar 2025"))]) +
+ '<p>Announced for Alder Creek Marketplace besides Safeway: Chipotle, MOD Pizza, Jersey Mike\'s, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services.</p>') + blk(
+ '<h2 id="schools-and-parks">Schools and parks</h2>' +
+ ctable("Public places on the way", [
+  ("Rocky Ridge Elementary", "Scheduled to open in 2028", a(S["fcusd"], "FCUSD")),
+  ("Buffalo Creek High School, Phase 1", "Tentative, 2031", a(S["fcusd"], "FCUSD")),
+  ("Prairie City Middle School, Phase 1", "Tentative, 2033. A move of the site next to the high school site went to the City Council Dec 9, 2025", C("City council records")),
+  ("Jackrabbit Hill Park, the area's Neighborhood Park 1", "The name went to the City Council Mar 10, 2026 and the master plan May 26, 2026", C("City council records")),
+  ("Community Park West", "Alternative sites taken up by the City Council in April 2026", C("City council records")),
+  ("Eight more parks and a second fire station", "Planned. Prospector Park is the first of nine parks, and Fire Station 34 the first of two stations", a(S["parks"], "City of Folsom"))]) +
+ '<p><a class="fs" href="/south-of-50/schools/">See the schools page &rarr;</a></p>') + blk(
+ '<h2 id="roads">Roads</h2>' +
+ ctable("Road work on the way", [
+  ("White Rock Road expressway, Phase 2. East Bidwell Street to Latrobe Road, 2.5 miles", "Active project, budgeted at $40 million", a(S["jpa"], "Connector JPA")),
+  ("New Highway 50 interchanges at Empire Ranch Road and Oak Avenue Parkway", "Planned by the city", a(S["transport"], "City of Folsom"))]) +
+ '<p class="note">Road projects depend on funding. The city and the Connector agency post updates as money is secured.</p>')
+coming_faqs = pairs([
+ ("When is the Safeway opening in Folsom Ranch?", "The developer of Alder Creek Marketplace plans to open in fall 2027. Safeway is the anchor, with a fuel station. The center is at East Bidwell Street and Alder Creek Parkway."),
+ ("What is being built south of 50 in Folsom?", "As of Nov 1, 2026, 227 homes were under construction. Alder Creek Marketplace, with the first supermarket, is planned to open in fall 2027. A third elementary school is scheduled for 2028."),
+ ("How many more homes are coming to Folsom Ranch?", "The largest project on the way is Toll Brothers at Alder Creek, with 1,424 home lots on about 464 acres. The city has mapped 5,719 lots and units so far."),
+ ("Will there be a new freeway interchange for Folsom Ranch?", "The city's plan lists new Highway 50 interchanges at Empire Ranch Road and Oak Avenue Parkway. They depend on funding, and no opening date is set."),
+])
+page("/south-of-50/whats-coming/",
+ "What's Coming South of 50 in Folsom: Safeway, Schools, Homes and Roads",
+ "What is planned south of Highway 50 in Folsom: the first supermarket in fall 2027, three more schools, 1,424 Toll Brothers home lots, parks and road work, each with its source.",
+ "What's coming", "South of 50 · What's coming", "What is going to be built south of 50 in Folsom?",
+ "<strong>The first supermarket, three more schools and more than 1,400 new home lots.</strong> Safeway is planned for fall 2027. A third elementary school is scheduled for 2028, with a high school and a middle school to follow. Folsom broker Scott Kirk tracks each project by its city or district record.",
+ ["<strong>Soonest:</strong> Safeway at Alder Creek Marketplace, planned for fall 2027.",
+  "<strong>Biggest:</strong> Toll Brothers at Alder Creek, 1,424 home lots on about 464 acres.",
+  "<strong>Still unfunded or undated:</strong> two new Highway 50 interchanges."],
+ '<h2 id="at-a-glance">What\'s coming at a glance</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("Planned, with the date on record", [], [("Safeway and Alder Creek Marketplace", "Fall 2027"), ("Rocky Ridge Elementary", "2028"),
+  ("Buffalo Creek High School", "2031, tentative"), ("Prairie City Middle School", "2033, tentative"),
+  ("Toll Brothers at Alder Creek", "1,424 lots"), ("Homes under construction now", "227")], numcols=(1,)) +
+ '<p class="note">Dates come from the developer or the school district and can move.</p>',
+ coming_sections, coming_faqs, "Want to know what is planned near one house?",
+ "Send me the address. I'll tell you what is approved or planned around it, and pull the tax bill, the Mello-Roos and the HOA dues. No charge.",
+ btn2=("#dated-openings", "See the dated openings"))
+
+
+# ================================================================ more sources
+S.update({
+ "open": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/open-space-trails-and-parks",
+ "water": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/water",
+ "kaiser": "https://healthy.kaiserpermanente.org/northern-california/facilities/folsom-medical-offices-100365",
+ "acm_abc": "https://abc10.com/article/news/local/folsom-orangevale/folsom-ranch-alder-creek-marketplace-shopping/103-44ae1f6a-6964-496e-bc4f-8e9c215ae658",
+ "southpointe": "https://www.rosevilletoday.com/news/folsom/southpointe-at-folsom-ranch-tenants/",
+})
+def steps(items):
+    return '<div class="s50rules">' + "".join(
+        f'<div class="s50rule"><span class="s50let" aria-hidden="true">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in items) + "</div>"
+
+# ================================================================ PARKS AND TRAILS
+dots = '<div class="s50dots" role="img" aria-label="One of nine planned parks is open">' + '<i class="on"></i>' + '<i></i>' * 8 + '<span>1 of 9 planned parks open</span></div>'
+parks_sections = blk(
+ '<h2 id="the-plan">The plan, in four numbers</h2>' + stamp(f'City of Folsom, open space, trails and parks page, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tiles([("1,000+", "Acres of permanently protected open space"), ("30+", "Miles of bike paths and trails planned"), ("130+", "Acres of public parks planned"), ("9", "Parks planned. One is open")]) +
+ '<p>The open space is not leftover land. Measure W required that 30 percent of the area stay natural, and yards, golf courses and active parks do not count toward it. The city says the protected land includes woodlands, Alder Creek, streams, wetlands, ponds and hillsides.</p>'
+ '<p>The plan calls for two large community parks and a set of smaller neighborhood parks, placed near schools and within a half mile of homes.</p>'
+ f'<p class="s50src">Sources: {a(S["open"], "City of Folsom, open space, trails and parks")}. {a(S["mw"], "City of Folsom, Measure W summary")}.</p>', first=True) + blk(
+ '<h2 id="parks">Parks, one by one</h2>' + dots +
+ table("Parks south of 50", ["Park", "Status", "Source"], [
+  ("Prospector Park. 11.8 acres at 4578 Sparrow Dr, next to Mangini Ranch Elementary", "Open. The first park south of 50", a(S["park"], "ABC10")),
+  ("Jackrabbit Hill Park, the area's Neighborhood Park 1", "In design. The name went to the City Council Mar 10, 2026 and the master plan May 26, 2026", a(S["council"], "City council records")),
+  ("Community Park West", "Site being settled. Alternative sites went to the City Council in April 2026", a(S["council"], "City council records")),
+  ("Six more parks", "Planned. The city says Prospector Park is the first of nine", a(S["parks"], "City of Folsom"))], cls="s50stk")) + blk(
+ '<h2 id="trails">Trails</h2>' + stamp('City of Folsom update for Oct 2024 to Mar 2025') +
+ table("Trail work the city has reported", ["Trail", "Length", "Status in the city update"], [
+  ("Regency at Folsom Ranch trail, Phase 1", "0.49 miles", "Completed in 2025"),
+  ("Regency at Folsom Ranch trail, Phases 2, 4 and 5", "1.48 miles", "Out to bid in April 2025"),
+  ("Mangini Ranch Phase 1 trails", "2.3 miles", "City project. Construction set for summer 2025, with completion estimated for summer 2026")], cls="s50stk") +
+ f'<p class="note">This is the newest trail report the city has posted. The Mangini Ranch completion date is the city\'s estimate from March 2025. Source: {a(S["semi"], "City of Folsom, Folsom Plan Area update")}.</p>'
+ '<p>The Capital SouthEast Connector along White Rock Road also includes a parallel bike and walking trail. <a href="/south-of-50/roads/">See the roads page</a>.</p>')
+parks_faqs = pairs([
+ ("What parks are south of 50 in Folsom?", "Prospector Park is open at 4578 Sparrow Drive, next to Mangini Ranch Elementary. It is 11.8 acres and is the first of nine parks planned for the area. Jackrabbit Hill Park is in design."),
+ ("How much open space is in Folsom Ranch?", "The city says more than 30 percent of the Folsom Plan Area, over 1,000 acres, is permanently protected open space. Measure W, passed in 2004, required it."),
+ ("Are there trails south of 50 in Folsom?", "Yes, and more are planned. The city's plan calls for more than 30 miles of bike paths and trails. The city reported the first Regency at Folsom Ranch trail phase finished in 2025 and 2.3 miles of Mangini Ranch trails under way."),
+ ("How many parks are planned for Folsom Ranch?", "Nine, by the City of Folsom, with more than 130 acres of public parks in all. Two are large community parks and the rest are neighborhood parks."),
+])
+page("/south-of-50/parks-and-trails/",
+ "Parks and Trails South of 50 in Folsom: What's Open and Planned",
+ "Prospector Park is open south of Highway 50 in Folsom and eight more parks are planned, with over 1,000 acres of protected open space and 30 miles of trails.",
+ "Parks and trails", "South of 50 · Parks and trails", "What parks and trails are south of 50 in Folsom?",
+ "<strong>One park is open and eight more are planned.</strong> Prospector Park opened first, next to Mangini Ranch Elementary. More than 30 percent of the area, over 1,000 acres, is permanently protected open space, with more than 30 miles of paths and trails in the plan. Folsom broker Scott Kirk pulled this from City of Folsom records.",
+ ["<strong>Open now:</strong> Prospector Park, 11.8 acres, at 4578 Sparrow Dr.",
+  "<strong>Next:</strong> Jackrabbit Hill Park, in design.",
+  "<strong>Open space:</strong> required by Measure W, and separate from the parks."],
+ '<h2 id="at-a-glance">Parks at a glance</h2>' + stamp(f'City of Folsom records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("Open and planned", [], [("Parks open", "1"), ("Parks planned", "9"), ("Public park land planned", "130+ acres"),
+  ("Protected open space", "1,000+ acres"), ("Paths and trails planned", "30+ miles")], numcols=(1,)) +
+ f'<p class="note">Source: {a(S["open"], "City of Folsom")}.</p>',
+ parks_sections, parks_faqs, CTA_H2, CTA_P, btn2=("#parks", "See the parks"))
+
+# ================================================================ ROADS
+roads_sections = blk(
+ '<h2 id="highway-50-access">Getting on and off Highway 50</h2>' + stamp(f'City of Folsom, transportation and infrastructure page, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tiles([("2", "Highway 50 interchanges serve the area today"), ("2", "More are proposed"), ("34", "Miles in the full Capital SouthEast Connector"), ("11", "Connector miles delivered so far")]) +
+ table("Highway 50 interchanges for South of 50", ["Interchange", "Status"], [
+  ("East Bidwell Street", "Existing"), ("Prairie City Road", "Existing"),
+  ("Empire Ranch Road", "Proposed"), ("Oak Avenue Parkway", "Proposed")]) +
+ f'<p class="note">The city says two existing and two proposed interchanges will serve the area, and names Empire Ranch and Oak Avenue Parkway as the proposed ones. Neither has an opening date. Source: {a(S["transport"], "City of Folsom")}.</p>', first=True) + blk(
+ '<h2 id="white-rock-road">White Rock Road and the Capital SouthEast Connector</h2>'
+ '<p>White Rock Road is the south edge of the area. It is being rebuilt, piece by piece, as part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills.</p>' +
+ tl([("2015", False, "Highway 50 interchange at Silva Valley Parkway.", "The east end of the Connector, in El Dorado Hills."),
+     ("2022", True, "White Rock Road, Prairie City Road to East Bidwell Street.", "Rebuilt as a four-lane expressway. The ribbon cutting was Oct 26, 2022. The Connector agency lists the phase as completed in 2023."),
+     ("2023", False, "Scott Road realignment.", "Ties Scott Road into the new expressway."),
+     ("2030", False, "White Rock Road, East Bidwell Street to Latrobe Road.", "The next phase. 2.5 miles, budgeted at $40 million. The agency says it still needs construction funding and anticipates it by 2030.")]) +
+ f'<p class="s50src">Sources: {a(S["jpa"], "Capital SouthEast Connector JPA, project overview")}. {a(S["conn"], "Rancho Cordova Independent, Nov 3, 2022")}.</p>') + blk(
+ '<h2 id="inside-the-area">Getting around inside the area</h2>'
+ '<p><strong>Alder Creek Parkway</strong> runs most of the length of the area, alongside Highway 50. The city planned it as a dedicated transit corridor, so local trips have a way across that is not the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.</p>'
+ '<p>The plan calls the streets here complete streets, built for people walking and riding as well as driving. East Bidwell Street is the main way north across the freeway.</p>'
+ f'<p class="s50src">Sources: {a(S["transport"], "City of Folsom, transportation and infrastructure")}.</p>') + blk(
+ '<h2 id="who-pays">Who pays for the roads</h2>'
+ '<p>The landowners and the new neighborhoods do. Measure W says residents north of Highway 50 may not be charged fees for the new transportation work that serves the area. The city says Plan Area landowners are funding the improvements.</p>'
+ '<p>For a homeowner, that is part of what Mello-Roos covers. <a href="/mello-roos/">See Mello-Roos by neighborhood</a>, or <a href="/south-of-50/measure-w/">read what Measure W required</a>.</p>')
+roads_faqs = pairs([
+ ("Which Highway 50 exits serve Folsom Ranch?", "Two interchanges serve the area today, East Bidwell Street and Prairie City Road. The city has proposed two more, at Empire Ranch Road and Oak Avenue Parkway. Neither has an opening date."),
+ ("Is White Rock Road in Folsom finished?", "The stretch from Prairie City Road to East Bidwell Street was rebuilt as a four-lane expressway, with a ribbon cutting on Oct 26, 2022. The next phase, East Bidwell Street to Latrobe Road, is 2.5 miles, budgeted at $40 million, and still needs construction funding."),
+ ("What is the Capital SouthEast Connector?", "A 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills. In Folsom it runs along White Rock Road, the south edge of the area. The Connector agency says 11 miles have been delivered."),
+ ("Will there be a new Highway 50 interchange at Empire Ranch Road?", "The City of Folsom lists a new interchange at Empire Ranch Road as proposed, along with one at Oak Avenue Parkway. No opening date is set."),
+ ("Is there public transit south of 50 in Folsom?", "The plan includes a dedicated transit corridor on Alder Creek Parkway, meant to link to regional light rail, plus local bus routes. Check with the city or SacRT for what runs today."),
+])
+page("/south-of-50/roads/",
+ "Roads South of 50 in Folsom: Highway 50 Exits and White Rock Road",
+ "How you get in and out of Folsom south of Highway 50: the two interchanges open now, the two proposed, and the White Rock Road expressway, from city and Connector records.",
+ "Roads", "South of 50 · Roads", "How do you get in and out of South of 50 in Folsom?",
+ "<strong>Two Highway 50 interchanges serve it today: East Bidwell Street and Prairie City Road.</strong> Two more are proposed, at Empire Ranch Road and Oak Avenue Parkway. Along the south edge, White Rock Road is now a four-lane expressway from Prairie City Road to East Bidwell Street. Folsom broker Scott Kirk pulled this from city and Connector agency records.",
+ ["<strong>Open now:</strong> the East Bidwell Street and Prairie City Road interchanges.",
+  "<strong>Proposed:</strong> interchanges at Empire Ranch Road and Oak Avenue Parkway. No dates.",
+  "<strong>Next road project:</strong> White Rock Road from East Bidwell Street to Latrobe Road."],
+ '<h2 id="at-a-glance">Roads at a glance</h2>' + stamp(f'City and Connector agency records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("In and out of South of 50", [], [("East Bidwell St at Hwy 50", "Open"), ("Prairie City Rd at Hwy 50", "Open"),
+  ("Empire Ranch Rd at Hwy 50", "Proposed"), ("Oak Avenue Pkwy at Hwy 50", "Proposed"),
+  ("White Rock Rd expressway, Phase 1", "Open"), ("White Rock Rd expressway, Phase 2", "By 2030, needs funding")], numcols=(1,)) +
+ f'<p class="note">Sources: {a(S["transport"], "City of Folsom")} and the {a(S["jpa"], "Connector JPA")}.</p>',
+ roads_sections, roads_faqs, CTA_H2, CTA_P, btn2=("#white-rock-road", "See the White Rock Road timeline"))
+
+# ================================================================ WATER
+water_sections = blk(
+ '<h2 id="how-it-works">How the supply works</h2>' + stamp(f'City of Folsom, Folsom Plan Area water page, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ steps([("1", "The city holds the rights", "Folsom has rights to water stored in Folsom Reservoir. The city says those rights go largely unused in a typical year."),
+        ("2", "The city uses less than it did", "Conservation and repairs to the water system cut the city's water use. A state mandate called for a 20 percent cut in urban use by 2020."),
+        ("3", "The saved water serves South of 50", "Water the city saved, which would otherwise flow down the American River for others to use, is the supply for the new area.")]) +
+ f'<p class="s50src">Source: {a(S["water"], "City of Folsom, Folsom Plan Area water")}.</p>', first=True) + blk(
+ '<h2 id="who-paid">Who paid for it</h2>' +
+ tiles([("$8 million", "About what Plan Area landowners put into the city's water system program"), ("$0", "Cost to existing water customers for that program, by the city"), ("20%", "State-mandated cut in urban water use by 2020"), ("2004", "The year Measure W required a new supply")]) +
+ '<p>The city says Plan Area landowners funded about $8 million for its Water System Optimization Review Program. That program paid for conservation work, leak and loss detection and repairs to the water system, at no cost to existing water customers.</p>'
+ '<p>That follows Measure W. Its first condition says the city must secure a water supply for the area without reducing the supply for existing users north of Highway 50, and without charging them for it. <a href="/south-of-50/measure-w/">Read what Measure W required</a>.</p>') + blk(
+ '<h2 id="was-it-challenged">Was the plan tested in court?</h2>'
+ '<p>Yes. The city says it went to Sacramento Superior Court to validate the water supply plan and agreement. The court found the agreement lawful, valid and enforceable, and consistent with Measure W.</p>'
+ f'<p class="note">The city\'s page does not give water volumes, and it does not say whether rates for existing customers change. For those, see the city\'s Urban Water Management Plan or ask the Utilities Department. Source: {a(S["water"], "City of Folsom")}.</p>') + blk(
+ '<h2 id="on-your-bill">What shows up on a homeowner\'s bill</h2>'
+ '<p>Homes south of 50 pay the area-wide district called CFD 18, which covers all of Folsom Ranch. On sample 2026-27 bills it ran from $854.58 to $1,152.06 a year. <a href="/mello-roos/">See every district, line by line</a>.</p>')
+water_faqs = pairs([
+ ("Where does Folsom Ranch get its water?", "From the City of Folsom's rights to water stored in Folsom Reservoir. The city says conservation and system repairs cut its water use, and the saved water is the supply for the area south of Highway 50."),
+ ("Does Folsom have enough water for the homes south of 50?", "The city's position is yes. Its water supply plan for the area was validated in Sacramento Superior Court, which found the agreement lawful, valid and enforceable and consistent with Measure W."),
+ ("Did existing Folsom residents pay for the water south of 50?", "The city says no. Plan Area landowners funded about $8 million for the city's Water System Optimization Review Program, at no cost to existing water customers. Measure W bars charging north-side residents for the new supply."),
+ ("What did Measure W say about water?", "Its first condition requires the city to secure a water supply for the area south of Highway 50 without reducing supplies for existing users north of 50 and without charging them for it."),
+])
+page("/south-of-50/water/",
+ "Water South of 50 in Folsom: Where It Comes From and Who Paid",
+ "The water for Folsom south of Highway 50 comes from the city's rights in Folsom Reservoir, freed up by conservation. Landowners paid about $8 million, the city says.",
+ "Water", "South of 50 · Water", "Where does the water for South of 50 in Folsom come from?",
+ "<strong>From the city's own rights to water stored in Folsom Reservoir.</strong> The city says conservation and system repairs cut its water use, and the water saved is the supply for the new area. Measure W required a supply that would not reduce water for homes north of 50. Folsom broker Scott Kirk summarized this from the city's water page.",
+ ["<strong>Who paid:</strong> Plan Area landowners, about $8 million, by the city.",
+  "<strong>Court check:</strong> the supply agreement was validated in Sacramento Superior Court.",
+  "<strong>On your bill:</strong> CFD 18, the area-wide district."],
+ '<h2 id="at-a-glance">Water at a glance</h2>' + stamp(f'City of Folsom, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("The short answers", [], [("Source", "Folsom Reservoir rights"), ("How it was freed up", "Conservation and repairs"),
+  ("Landowner funding", "About $8 million"), ("Cost to existing customers", "None, by the city"), ("Court ruling", "Valid and enforceable")], numcols=(1,)) +
+ f'<p class="note">Source: {a(S["water"], "City of Folsom, Folsom Plan Area water")}.</p>',
+ water_sections, water_faqs, CTA_H2, CTA_P, btn2=("#how-it-works", "See how it works"))
+
+# ================================================================ HEALTH CARE
+health_sections = blk(
+ '<h2 id="uc-davis-health">UC Davis Health Folsom Medical Care Clinic</h2>' + stamp(f'UC Davis Health, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tiles([("114,000", "Square feet, on three stories"), ("$182M", "Cost of the building"), ("16", "Infusion bays for cancer treatment"), ("Sept 2, 2025", "First day for patients")]) +
+ tl([("Aug 15, 2025", False, "Ribbon cutting.", ""), ("Sept 2, 2025", True, "First patients.", "Three older UC Davis Health offices in Folsom moved in."), ("Later", False, "More buildings on the campus.", "UC Davis Health says more are planned. No dates.")]) +
+ '<p>The clinic is at 14264 Innovation Drive, near Highway 50 and East Bidwell Street. It is the first building on the UC Davis Health Folsom Center for Health campus, and it brought three older UC Davis Health offices in Folsom under one roof.</p>'
+ '<p>UC Davis Health lists primary care, pediatrics and family medicine, cardiology, neurology, hematology and oncology, sports medicine, cancer infusion, lab work and imaging, including MRI, CT and bone density scans.</p>'
+ f'<p>Gastroenterology, dermatology and pulmonology stayed at the older office at 271 Turn Pike Drive, north of 50. {a(S["ucdclinic"], "See the clinic page for hours and appointments")}.</p>'
+ f'<p class="s50src">Source: {a(S["ucd"], "UC Davis Health, Aug 2025")}.</p>', first=True) + blk(
+ '<h2 id="what-is-planned">What is planned</h2>' +
+ table("Health care on the way", ["What", "Stage", "Source"], [
+  ("More buildings on the UC Davis Health campus", "Planned. UC Davis Health says more facilities are coming but gives no dates", a(S["ucd"], "UC Davis Health")),
+  ("Folsom Ranch Medical Center, Dignity Health", "Site work was under way in early 2025, and the city approved a new phasing plan", a(S["semi"], "City update, Mar 2025")),
+  ("Transit link between the medical campuses and light rail", "Study. Caltrans awarded a planning grant for service to the Iron Point light rail station", a(S["semi"], "City update, Mar 2025"))], cls="s50stk")) + blk(
+ '<h2 id="north-of-50">Just north of 50</h2>'
+ '<p>The city\'s hospital, Dignity Health Mercy Hospital of Folsom, is at 1650 Creekside Drive, north of Highway 50. So are the Kaiser Permanente Folsom Medical Offices at 2155 Iron Point Road, which list urgent care and a pharmacy.</p>'
+ f'<p class="s50src">Sources: {a("https://www.dignityhealth.org/sacramento/locations/mercy-hospital-of-folsom", "Dignity Health, Mercy Hospital of Folsom")}. {a(S["kaiser"], "Kaiser Permanente, Folsom Medical Offices")}.</p>') + blk(
+ '<h2 id="pets">For pets</h2>'
+ f'<p>{a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care")} is at 3260 East Bidwell Street, at The Shops at Folsom Ranch.</p>')
+health_faqs = pairs([
+ ("Is there a hospital south of 50 in Folsom?", "Not a full hospital yet. The UC Davis Health Folsom Medical Care Clinic is open at 14264 Innovation Drive, and Dignity Health has a medical center planned. Folsom's hospital, Mercy Hospital of Folsom, is north of Highway 50."),
+ ("When did the UC Davis clinic in Folsom Ranch open?", "It opened to patients on Sept 2, 2025, after a ribbon cutting on Aug 15, 2025. The three-story, 114,000 square foot building cost $182 million."),
+ ("What services does the UC Davis Folsom clinic offer?", "UC Davis Health lists primary care, pediatrics and family medicine, cardiology, neurology, hematology and oncology, sports medicine, cancer infusion with 16 bays, lab work and imaging including MRI and CT."),
+ ("Is Dignity Health building in Folsom Ranch?", "Yes. The City of Folsom's update for early 2025 showed site work under way for the Folsom Ranch Medical Center and a new phasing plan approved. No opening date is posted."),
+])
+page("/south-of-50/health-care/",
+ "Health Care South of 50 in Folsom: UC Davis Clinic and What's Planned",
+ "The UC Davis Health Folsom Medical Care Clinic opened south of Highway 50 on Sept 2, 2025. What it offers, what Dignity Health plans, and the hospital north of 50.",
+ "Health care", "South of 50 · Health care", "What health care is south of 50 in Folsom?",
+ "<strong>The UC Davis Health Folsom Medical Care Clinic, open since Sept 2, 2025.</strong> It is a three-story, 114,000 square foot building at 14264 Innovation Drive with primary care, specialists, imaging and cancer infusion. Dignity Health has a medical center planned nearby. Folsom broker Scott Kirk pulled this from UC Davis Health and city records.",
+ ["<strong>Open:</strong> UC Davis Health clinic, 14264 Innovation Dr.",
+  "<strong>Planned:</strong> Folsom Ranch Medical Center by Dignity Health, and more UC Davis buildings.",
+  "<strong>Hospital:</strong> Mercy Hospital of Folsom, north of 50."],
+ '<h2 id="at-a-glance">Health care at a glance</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("Open and planned", [], [("UC Davis Health clinic", "Open"), ("More UC Davis buildings", "Planned"),
+  ("Dignity Health medical center", "Planned"), ("Full hospital south of 50", "None yet"), ("Veterinary hospital", "Open")], numcols=(1,)) +
+ f'<p class="note">Sources: {a(S["ucd"], "UC Davis Health")} and the {a(S["semi"], "City of Folsom")}.</p>',
+ health_sections, health_faqs, CTA_H2, CTA_P, btn2=("#uc-davis-health", "See the clinic details"))
+
+# ================================================================ SHOPPING AND DINING
+shop_sections = blk(
+ '<h2 id="the-shops">Open now: The Shops at Folsom Ranch</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ '<p>The Shops at Folsom Ranch is on East Bidwell Street at Alder Creek Parkway, just off Highway 50.</p>' +
+ table("At The Shops at Folsom Ranch", ["Place", "What and where", "Opened"], [
+  (a("https://capriottis.com/locations/ca/folsom/bidwell-folsom-26234909", "Capriotti's Sandwich Shop"), "Sandwiches. 3230 E Bidwell St", "Dec 7, 2023. The first business to open at The Shops"),
+  (a("https://slicehouse.com/folsom", "Slice House by Tony Gemignani"), "Pizza. 3210 E Bidwell St #100", "Feb 3, 2024"),
+  (a("https://www.bentoboxrestaurants.com/", "Bento Box"), "Sushi and Japanese. 3210 E Bidwell St #120", "Open"),
+  (a(S["g1"], "Golden 1 Credit Union"), "Credit union branch. 3230 E Bidwell St #140", "Dec 20, 2024"),
+  (a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care"), "Vet. 3260 E Bidwell St", "Open")], cls="s50stk") +
+ tl([("Dec 7, 2023", True, "Capriotti\'s opens.", "The first business at The Shops."), ("Feb 3, 2024", False, "Slice House opens.", ""), ("Dec 20, 2024", False, "Golden 1 opens its branch.", ""), ("Fall 2027", False, "Safeway, planned.", "The first supermarket, across the street.")]) +
+ f'<p class="s50src">Sources: {a(S["cap"], "ABC10")}. {a(S["slice"], "Pizza Marketplace")}. {a(S["bento"], "ABC10 on Bento Box")}. {a(S["g1"], "Golden 1")}.</p>', first=True) + blk(
+ '<h2 id="alder-creek-marketplace">Coming in 2027: Alder Creek Marketplace and Safeway</h2>' +
+ tiles([("Fall 2027", "Planned opening"), ("15", "Acres. 12.1 are buildable"), ("55,000", "Square feet in the grocery store, per the 2024 approval"), ("90%", "Leased as of May 2026")]) +
+ '<p>This is the first supermarket south of 50. The center is at the southwest corner of East Bidwell Street and Alder Creek Parkway, across from The Shops, by the same developer.</p>'
+ '<p>Tenants the developer has announced: Safeway and a Safeway fuel station, Chipotle, MOD Pizza, Jersey Mike\'s, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services. None are open yet.</p>'
+ f'<p class="s50src">Sources: {a(S["safeway"], "Connect CRE, May 26, 2026")}. {a(S["acm_abc"], "ABC10 on the center approval")}.</p>') + blk(
+ '<h2 id="southpointe">Also planned: Southpointe at Folsom Ranch</h2>'
+ f'<p>Southpointe is an office, medical and retail project on a 10-acre site near East Bidwell Street and White Rock Road, at the south end of the area. The developer announced Circle K as one of its first tenants. No shops there were confirmed open when this page was checked. Source: {a(S["southpointe"], "Roseville Today")}.</p>') + blk(
+ '<h2 id="until-then">Until the supermarket opens</h2>'
+ '<p>Groceries and most everyday shopping are a short drive north across Highway 50, along East Bidwell Street and Iron Point Road.</p>'
+ '<p><a class="fs" href="/south-of-50/directory/">See every link in the directory &rarr;</a></p>')
+shop_faqs = pairs([
+ ("What restaurants are south of 50 in Folsom?", "Capriotti's Sandwich Shop, Slice House by Tony Gemignani and Bento Box are open at The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway. Chipotle, MOD Pizza, Jersey Mike's and Paris Baguette are announced for Alder Creek Marketplace in 2027."),
+ ("Is there a grocery store in Folsom Ranch?", "Not yet. Safeway is signed to anchor Alder Creek Marketplace, with a fuel station. The developer plans to open in fall 2027."),
+ ("What was the first business to open at The Shops at Folsom Ranch?", "Capriotti's Sandwich Shop, which opened Dec 7, 2023."),
+ ("Where is Alder Creek Marketplace?", "At the southwest corner of East Bidwell Street and Alder Creek Parkway in Folsom Ranch, just south of Highway 50. It sits on a 15 acre site and was 90 percent leased as of May 2026."),
+ ("Is there a bank south of 50 in Folsom?", "Golden 1 Credit Union opened its Folsom Ranch branch on Dec 20, 2024 at 3230 East Bidwell Street #140. SAFE Credit Union and BMO are announced for Alder Creek Marketplace."),
+])
+page("/south-of-50/shopping-and-dining/",
+ "Shopping and Dining South of 50 in Folsom: What's Open, What's Coming",
+ "Capriotti's, Slice House, Bento Box and Golden 1 are open at The Shops at Folsom Ranch. Safeway anchors Alder Creek Marketplace, planned for fall 2027.",
+ "Shopping and dining", "South of 50 · Shopping and dining", "Where can you eat and shop south of 50 in Folsom?",
+ "<strong>At The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway.</strong> Capriotti's, Slice House and Bento Box are open there, with a Golden 1 branch and a vet. The first supermarket, Safeway, is planned across the street for fall 2027. Folsom broker Scott Kirk keeps this list and checks each place.",
+ ["<strong>Open now:</strong> three restaurants, a credit union and a vet.",
+  "<strong>Coming:</strong> Safeway and ten more tenants at Alder Creek Marketplace, fall 2027.",
+  "<strong>Not listed:</strong> anything not confirmed open."],
+ '<h2 id="at-a-glance">Shopping at a glance</h2>' + stamp(f'Checked <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("Open and coming", [], [("The Shops at Folsom Ranch", "Open"), ("Alder Creek Marketplace", "Fall 2027"),
+  ("Safeway", "Fall 2027"), ("Southpointe at Folsom Ranch", "Planned")], numcols=(1,)) +
+ f'<p class="note">Sources: {a(S["cap"], "ABC10")} and {a(S["safeway"], "Connect CRE")}.</p>',
+ shop_sections, shop_faqs, "Know a place that should be here?",
+ "Send me the name and I'll check it and add it. And if you are looking at a home south of 50, send the address. I'll pull the tax bill, the Mello-Roos and the HOA dues. No charge.",
+ btn1=("#contact", "Suggest a place"), btn2=("#alder-creek-marketplace", "See what's coming"))
+
+
+
+# ================================================================ MAP (drawn from OpenStreetMap data by map.py)
+map_sections = blk('<h2 id="the-map">The map</h2>' + mapfig(), first=True) + blk(
+ '<h2 id="the-edges">The four edges</h2>' + stamp(f'City of Folsom, Folsom Plan Area page, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tiles([("North", "Highway 50"), ("South", "White Rock Road"), ("West", "Prairie City Road"), ("East", "The El Dorado County line")]) +
+ '<p>The city puts the Folsom Plan Area at 3,520 acres. East Bidwell Street is the main road through it, running from Highway 50 south to White Rock Road.</p>'
+ '<p>The shaded shape on the map is the city limit south of the freeway. It takes in the freeway edge and a small piece south of White Rock Road near Prairie City Road, so it is a little larger than the plan area the city describes.</p>'
+ f'<p class="s50src">Source: {a(S["fpa"], "City of Folsom, Folsom Plan Area")}.</p>') + blk(
+ '<h2 id="what-is-where">What is where</h2>'
+ '<p><strong>East of East Bidwell Street</strong> is where most of the homes are today: Mangini Ranch, Russell Ranch, White Rock Springs Ranch, Enclave and Broadstone Estates, plus both elementary schools, the park and the fire station.</p>'
+ '<p><strong>At East Bidwell Street and Alder Creek Parkway</strong> are The Shops at Folsom Ranch and the corner planned for Safeway.</p>'
+ '<p><strong>West of East Bidwell Street</strong> is mostly open on the map. The UC Davis Health clinic is here, near the freeway. Most of the land between here and Prairie City Road has no streets yet.</p>'
+ '<p class="note">The street lines come from OpenStreetMap, which volunteers update. A street built in the last few months may not be drawn yet. For home counts, use the <a href="/south-of-50/villages/">city building report</a>.</p>')
+map_faqs = pairs([
+ ("Where is Folsom Ranch?", "Folsom Ranch is the part of Folsom south of Highway 50. It runs from Highway 50 south to White Rock Road, and from Prairie City Road east to the El Dorado County line. East Bidwell Street runs through the middle."),
+ ("What are the boundaries of the Folsom Plan Area?", "Highway 50 on the north, White Rock Road on the south, Prairie City Road on the west and the El Dorado County line on the east. The City of Folsom puts it at 3,520 acres."),
+ ("Which exit do you take for Folsom Ranch?", "East Bidwell Street is the main one. It runs from Highway 50 south through the area to White Rock Road. Prairie City Road is the exit at the west edge."),
+ ("Where is the Safeway going in Folsom Ranch?", "At the southwest corner of East Bidwell Street and Alder Creek Parkway, across from The Shops at Folsom Ranch. The developer plans to open in fall 2027."),
+])
+page("/south-of-50/map/",
+ "Map of South of 50 in Folsom: Boundaries, Roads and What's Open",
+ "A map of Folsom south of Highway 50, drawn from OpenStreetMap data: the boundaries, main roads, built streets, schools, the park, the clinic and the Safeway site.",
+ "Map", "South of 50 · Map", "Where is South of 50 in Folsom?",
+ "<strong>Between Highway 50 and White Rock Road, from Prairie City Road east to the El Dorado County line.</strong> East Bidwell Street runs through the middle, and most of the homes built so far are east of it. Folsom broker Scott Kirk had this map drawn from OpenStreetMap data and checked the places on it against city records.",
+ ["<strong>Main road in:</strong> East Bidwell Street, off Highway 50.",
+  "<strong>Built so far:</strong> mostly the east half.",
+  "<strong>Size:</strong> 3,520 acres, by the city."],
+ '<h2 id="at-a-glance">On the map</h2>' +
+ table("Seven numbered places", [], [(f"{k}. {n}", st.replace("Planned for fall 2027", "Fall 2027")) for k, n, st, u in MARKS], numcols=(1,)) +
+ f'<p class="note">Map data from {a(S["osm"], "OpenStreetMap")}.</p>',
+ map_sections, map_faqs, CTA_H2, CTA_P, btn2=("#the-map", "See the map"))
+
+# ================================================================ VILLAGES AND BUILDERS (city building report)
+# area, village, builder, lots (list), done (True = every lot finished), kind
+VILL = [
+ ("Mangini Ranch", "Phase 1", "Azure (Village 1)", "Taylor Morrison", 108, True, "h"), ("Mangini Ranch", "Phase 1", "Dakota (Village 2)", "Taylor Morrison", 98, True, "h"),
+ ("Mangini Ranch", "Phase 1", "Village 6", "Taylor Morrison", 116, True, "h"), ("Mangini Ranch", "Phase 1", "Village 7", "Taylor Morrison", 108, True, "h"),
+ ("Mangini Ranch", "Phase 1", "Brookstone (Village 3)", "Tri Pointe Homes", 49, True, "h"), ("Mangini Ranch", "Phase 1", "Brookstone (Village 5)", "Tri Pointe Homes", 87, True, "h"),
+ ("Mangini Ranch", "Phase 1", "Waterstone (Village 4)", "Tri Pointe Homes", 86, True, "h"), ("Mangini Ranch", "Phase 1", "Creekstone (Village 10)", "Tri Pointe Homes", 71, True, "h"),
+ ("Mangini Ranch", "Phase 1", "Oakleaf (Village 8)", "Lennar", 78, True, "h"), ("Mangini Ranch", "Phase 1", "Copperwood (Village 9)", "Lennar", 103, True, "h"),
+ ("Mangini Ranch", "Phase 1", "Mangini Place Apartments", "St. Anton Communities", 152, True, "a"),
+ ("Mangini Ranch", "Phase 1C", "Village 1", "Tri Pointe Homes", 100, True, "h"), ("Mangini Ranch", "Phase 1C", "Village 2", "Tri Pointe Homes", 41, True, "h"),
+ ("Mangini Ranch", "Phase 1C", "Village 3", "Tri Pointe Homes", 35, True, "h"), ("Mangini Ranch", "Phase 1C", "Village 4", "Lennar", 115, False, "h"),
+ ("Mangini Ranch", "Phase 1E", "Apartments", "Van Daele Homes", 278, True, "a"), ("Mangini Ranch", "Phase 1E", "Sendero", "Tri Pointe Homes", 136, False, "h"),
+ ("Mangini Ranch", "Phase 2", "Village 1", "Tri Pointe Homes", 88, True, "h"), ("Mangini Ranch", "Phase 2", "Village 2", "Tri Pointe Homes", 74, True, "h"),
+ ("Mangini Ranch", "Phase 2", "Village 3", "Beazer Homes", 53, True, "h"), ("Mangini Ranch", "Phase 2", "Village 4", "KB Home", 73, True, "h"),
+ ("Mangini Ranch", "Phase 2", "Villages 5 and 6", "KB Home", 153, False, "h"), ("Mangini Ranch", "Phase 2", "Village 7", "Signature Homes", 68, True, "h"),
+ ("Mangini Ranch", "Phase 2", "Village 8", "KB Home", 36, True, "h"), ("Mangini Ranch", "Phase 2", "Rockcress (Village 10)", "Lennar", 118, True, "h"),
+ ("Mangini Ranch", "Phase 2", "Alder Creek Apartments", "Spanos", 265, None, "a"),
+ ("Mangini Ranch", "Phase 3", "Village 1", "Taylor Morrison", 102, "p3", "h"), ("Mangini Ranch", "Phase 3", "Village 2", "Taylor Morrison", 80, "p3", "h"),
+ ("Mangini Ranch", "Phase 3", "Village 3", "Taylor Morrison", 36, "p3", "h"), ("Mangini Ranch", "Phase 3", "Village 4", "Taylor Morrison", 42, "p3", "h"),
+ ("Russell Ranch", "Phase 1", "Golden Hills (Village 1)", "The New Home Company", 52, True, "h"), ("Russell Ranch", "Phase 1", "Golden Hills (Village 2)", "The New Home Company", 25, True, "h"),
+ ("Russell Ranch", "Phase 1", "Silver Crest (Village 3)", "The New Home Company", 26, True, "h"), ("Russell Ranch", "Phase 1", "Silver Crest (Village 5)", "The New Home Company", 41, True, "h"),
+ ("Russell Ranch", "Phase 1", "Silver Crest (Village 7)", "The New Home Company", 41, True, "h"), ("Russell Ranch", "Phase 1", "Steel Canyon (Village 4)", "Meritage Homes", 114, True, "h"),
+ ("Russell Ranch", "Phase 1", "Iron Ridge (Village 6)", "Anthem United Homes", 43, True, "h"), ("Russell Ranch", "Phase 1", "Iron Ridge (Village 8)", "Anthem United Homes", 52, True, "h"),
+ ("Russell Ranch", "Phase 2", "Village 1", "Lennar", 33, True, "h"), ("Russell Ranch", "Phase 2", "Village 2", "Lennar", 79, True, "h"),
+ ("Russell Ranch", "Phase 2", "Village 3", "Lennar", 63, True, "h"), ("Russell Ranch", "Phase 2", "Village 4", "Lennar", 96, True, "h"),
+ ("Russell Ranch", "Phase 2", "Village 5", "Lennar", 118, False, "h"),
+ ("Russell Ranch", "Phase 3", "Phase 3A", "Lennar", 132, True, "h"), ("Russell Ranch", "Phase 3", "Phase 3B", "Lennar", 110, True, "h"),
+ ("White Rock Springs Ranch", "", "Village 1", "Richmond American Homes", 93, True, "h"), ("White Rock Springs Ranch", "", "Village 2", "Richmond American Homes", 29, True, "h"),
+ ("White Rock Springs Ranch", "", "Village 3", "Richmond American Homes", 52, True, "h"), ("White Rock Springs Ranch", "", "Village 4", "Lennar", 50, True, "h"),
+ ("White Rock Springs Ranch", "", "Village 5", "Lennar", 21, True, "h"), ("White Rock Springs Ranch", "", "Village 6", "Lennar", 24, True, "h"),
+ ("White Rock Springs Ranch", "", "Village 7", "Lennar", 40, True, "h"), ("White Rock Springs Ranch", "", "Village 8", "Richmond American Homes", 42, True, "h"),
+ ("White Rock Springs Ranch", "", "Village 9", "John Mourier Construction", 44, True, "h"),
+ ("Toll Brothers phases", "", "Phases 1A to 3B, eleven phases", "Toll Brothers", 1130, False, "h"),
+ ("Enclave at Folsom Ranch", "", "One village", "KB Home", 111, True, "h"),
+ ("Broadstone Estates", "", "One village", "Shawood", 81, False, "h"),
+ ("Carr Trust", "", "One village", "Richmond American Homes", 28, True, "h")]
+for n, m, f, u in COMM:
+    assert sum(v[4] for v in VILL if v[0] == n) == m, n
+def vstat(d):
+    return {True: "Finished", False: "Still building", None: "No permits yet", "p3": "All but one home finished across Phase 3"}[d]
+NV = len(VILL); NVDONE = sum(1 for v in VILL if v[5] is True)
+AREA_LINK = {"Mangini Ranch": "/mangini-ranch/", "Russell Ranch": "/russell-ranch/", "White Rock Springs Ranch": "/white-rock-springs-ranch/", "Toll Brothers phases": "/regency-folsom-ranch/"}
+AREA_ID = lambda n: n.lower().replace(" ", "-")
+vill_sections = blk(
+ '<h2 id="by-community">Seven communities, side by side</h2>' + BLDG_STAMP +
+ tiles([(str(NV), "Villages and apartment sites the city lists. Toll Brothers counts once"), (str(NVDONE), "Of them fully finished"), ("5,719", "Lots and units mapped"), ("4,962", "Finished")]) + bars() +
+ f'<p class="s50src">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}. Finished means the city has issued a certificate of occupancy.</p>', first=True)
+for n, m, f, u in COMM:
+    rows = [(f"{v[1]}. {v[2]}" if v[1] else v[2], v[3], f"{v[4]:,} " + ("units" if v[6] == "a" else "lots"), vstat(v[5])) for v in VILL if v[0] == n]
+    more = f' <a class="fs" href="{AREA_LINK[n]}">See the cost to own here &rarr;</a>' if n in AREA_LINK else ""
+    extra = ""
+    if n == "Toll Brothers phases": extra = '<p>Toll Brothers sells these phases as Regency at Folsom Ranch, for buyers 55 and over, and Preserve at Folsom Ranch. The city report lists them by phase number, not by those names.</p>'
+    if n == "Broadstone Estates": extra = '<p>The city report lists Shawood as the builder for all 81 lots. Woodside Homes also sells homes here, as The Trails at Broadstone Estates.</p>'
+    vill_sections += blk(f'<h2 id="{AREA_ID(n)}">{n}</h2><p><strong>{m:,}</strong> lots and units mapped. <strong>{f:,}</strong> finished. <strong>{u:,}</strong> under construction.{more}</p>' + extra +
+        (lambda t: f'<details class="s50more"><summary>Show all {len(rows)} villages in {n}</summary>{t}</details>' if len(rows) > 9 else t)(
+        table(f"{n}: villages in the city building report", ["Village", "Builder", "Lots or units", "Status"], rows, cls="s50stk", numcols=(2,))))
+vill_sections += blk(
+ '<h2 id="names">Why the names do not always match</h2>'
+ '<p>The city tracks land by phase and village number. Builders sell under their own names, and a name can change when a new builder takes over or a new phase opens. So a sales office name may not appear in the city report.</p>'
+ '<p>If you have an address, that settles it. Send it over and I will tell you the village, the builder and the tax bill.</p>')
+vill_faqs = pairs([
+ ("How many villages are in Folsom Ranch?", f"The City of Folsom building report for Nov 1, 2026 lists {NV} villages and apartment sites south of Highway 50, in seven communities. That counts the eleven Toll Brothers phases as one. {NVDONE} of the {NV} are fully finished."),
+ ("What are the neighborhoods south of 50 in Folsom?", "The city building report groups them into seven communities: Mangini Ranch, the Toll Brothers phases, Russell Ranch, White Rock Springs Ranch, Enclave at Folsom Ranch, Broadstone Estates and Carr Trust."),
+ ("Which is the biggest community south of 50 in Folsom?", "Mangini Ranch. The city had 2,949 lots and units mapped there as of Nov 1, 2026, with 2,554 finished. The Toll Brothers phases are next at 1,130."),
+ ("Which villages in Folsom Ranch are still being built?", "As of Nov 1, 2026, homes were under construction in the Toll Brothers phases, Mangini Ranch (Sendero and KB Home Villages 5 and 6), Russell Ranch Phase 2 Village 5 and Broadstone Estates. White Rock Springs Ranch, Enclave and Carr Trust are finished."),
+])
+page("/south-of-50/villages/",
+ "Every Village South of 50 in Folsom, by Community and Builder",
+ "Every village, phase and apartment site south of Highway 50 in Folsom, with its builder, lot count and status, from the City of Folsom building report of Nov 1, 2026.",
+ "Villages", "South of 50 · Villages", "What are the villages south of 50 in Folsom?",
+ f"<strong>The city lists {NV} villages and apartment sites, in seven communities.</strong> That counts the eleven Toll Brothers phases as one. Mangini Ranch is the largest, then the Toll Brothers phases, then Russell Ranch. {NVDONE} are fully finished. Folsom broker Scott Kirk built this list from the City of Folsom building report as of Nov 1, 2026.",
+ ["<strong>Largest:</strong> Mangini Ranch, with 2,949 lots and units mapped.",
+  "<strong>Finished:</strong> White Rock Springs Ranch, Enclave at Folsom Ranch and Carr Trust.",
+  "<strong>Still building:</strong> Toll Brothers, Mangini Ranch, Russell Ranch and Broadstone Estates."],
+ '<h2 id="at-a-glance">Jump to a community</h2>' + BLDG_STAMP +
+ table("Lots and units mapped", [], [(f'<a href="#{AREA_ID(n)}">{n}</a>', f"{m:,}") for n, m, f, u in COMM], numcols=(1,)) +
+ f'<p class="note">Source: {a(S["bldg"], "City of Folsom building report")}.</p>',
+ vill_sections, vill_faqs, CTA_H2, CTA_P, btn2=("#by-community", "See all seven communities"))
+
+# ---------------------------------------------------------------- BUILDERS
+BLINK = {"Toll Brothers": ("https://www.tollbrothers.com/luxury-homes-for-sale/California/Preserve-at-Folsom-Ranch", "Preserve at Folsom Ranch"),
+         "KB Home": ("https://www.kbhome.com/new-homes-sacramento/esquire-at-folsom-ranch", "Esquire at Folsom Ranch"),
+         "Tri Pointe Homes": ("https://www.tripointehomes.com/ca/sacramento/sendero-at-folsom-ranch", "Sendero at Folsom Ranch"),
+         "Shawood": ("https://shawood.com/community/folsom/", "Folsom by Shawood"),
+         "Lennar": ("https://www.lennar.com/new-homes/california/sacramento/folsom/copper-vue-at-russell-ranch", "Copper Vue at Russell Ranch")}
+BT = {}
+for v in VILL:
+    if v[6] == "h": BT[v[3]] = BT.get(v[3], 0) + v[4]
+assert len(BT) == 13 and set(BT) == {b for b, _ in BUILDERS}, sorted(BT)
+BSORT = sorted(BT.items(), key=lambda x: -x[1]); BTOT = sum(BT.values())
+assert BTOT == 5719 - 152 - 278 - 265
+def bbars():
+    mx = BSORT[0][1]
+    out = '<figure class="s50bars" role="img" aria-label="For-sale lots mapped to each homebuilder south of 50 in Folsom, as of Nov 1, 2026">'
+    for n, c in BSORT:
+        out += (f'<div class="s50bar"><span class="lab">{n}</span><span class="trk" style="width:{max(c/mx*100,2):.1f}%"><i class="f" style="width:100%"></i></span>'
+                f'<span class="val"><b>{c:,}</b> lots</span></div>')
+    return out + '<figcaption class="s50key"><span>For-sale lots the city report maps to each builder. Finished and unfinished lots are both counted. Apartments are left out.</span></figcaption></figure>'
+WHERE = dict(BUILDERS)
+bld_sections = blk(
+ '<h2 id="by-size">Builders by lots</h2>' + BLDG_STAMP +
+ tiles([("13", "Homebuilders with for-sale villages"), (f"{BTOT:,}", "For-sale lots mapped to them"), (BSORT[0][0], f"The most lots, at {BSORT[0][1]:,}"), ("3", "Apartment developers, listed separately")]) + bbars() +
+ f'<p class="s50src">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}. Lot counts are added up from the village rows in that report.</p>', first=True) + blk(
+ '<h2 id="who-built-where">Who built where</h2>' +
+ table("Homebuilders south of 50", ["Builder", "Where", "Lots"],
+   [(n, WHERE[n], f"{c:,} lots") for n, c in BSORT], cls="s50stk", numcols=(2,)) +
+ '<h3>Builder pages open now</h3>' +
+ table("Builders with a community page that was open on " + TODAY_TXT, ["Builder", "Community page"], [(n, a(*BLINK[n])) for n, c in BSORT if n in BLINK], cls="s50stk") +
+ '<p class="note">Builders change what is for sale week to week. A builder not in the second table may still have homes for sale. <a href="/south-of-50/directory/#homes-selling-now">See the directory</a> for every community page.</p>') + blk(
+ '<h2 id="apartments">Apartment developers</h2>' +
+ table("Apartments in the city building report", ["Developer", "Project", "Units", "Status"], [
+  ("Van Daele Homes", "Mangini Ranch Phase 1E apartments", "278", "Finished"),
+  ("St. Anton Communities", "Mangini Place Apartments", "152", "Finished"),
+  ("Spanos", "Alder Creek Apartments", "265", "No permits yet")], cls="s50stk", numcols=(2,)) +
+ '<p>Woodside Homes also sells in Broadstone Estates, as The Trails. The city report lists all 81 lots there under Shawood, so Woodside is not counted above.</p>'
+ '<p><a class="fs" href="/south-of-50/villages/">See every village, one by one &rarr;</a></p>')
+bld_faqs = pairs([
+ ("Who are the builders in Folsom Ranch?", "Thirteen homebuilders have for-sale villages in the city building report: Toll Brothers, Lennar, Tri Pointe Homes, Taylor Morrison, KB Home, Richmond American Homes, The New Home Company, Meritage Homes, Anthem United Homes, Shawood, Signature Homes, Beazer Homes and John Mourier Construction."),
+ ("Which builder has built the most homes south of 50 in Folsom?", f"By lots in the city building report for Nov 1, 2026, {BSORT[0][0]} has the most at {BSORT[0][1]:,}, then {BSORT[1][0]} at {BSORT[1][1]:,} and {BSORT[2][0]} at {BSORT[2][1]:,}. That counts finished and unfinished lots."),
+ ("Does Toll Brothers build in Folsom?", "Yes. Toll Brothers has eleven phases south of Highway 50 with 1,130 lots mapped. As of Nov 1, 2026, 918 homes were finished and 123 were under construction. It sells them as Regency at Folsom Ranch and Preserve at Folsom Ranch."),
+ ("Who built Russell Ranch in Folsom?", "The New Home Company built Golden Hills and Silver Crest, Meritage Homes built Steel Canyon and Anthem United Homes built Iron Ridge. Lennar built Phases 2 and 3."),
+])
+page("/south-of-50/builders/",
+ "Home Builders South of 50 in Folsom: All 13, and Where They Built",
+ "The 13 homebuilders south of Highway 50 in Folsom, with the villages each one built and its lot count, from the City of Folsom building report of Nov 1, 2026.",
+ "Builders", "South of 50 · Builders", "Who builds homes south of 50 in Folsom?",
+ f"<strong>Thirteen homebuilders, led by {BSORT[0][0]}, {BSORT[1][0]} and {BSORT[2][0]}.</strong> Together the city maps {BTOT:,} for-sale lots to them. Three more developers built or plan the apartments. Folsom broker Scott Kirk added this up from the City of Folsom building report as of Nov 1, 2026.",
+ [f"<strong>Most lots:</strong> {BSORT[0][0]}, {BSORT[0][1]:,}.",
+  "<strong>Still building:</strong> Toll Brothers, Tri Pointe Homes, KB Home, Lennar and Shawood.",
+  "<strong>Not ranked here:</strong> quality or price. This page counts lots."],
+ '<h2 id="at-a-glance">Top five by lots</h2>' + BLDG_STAMP +
+ table("For-sale lots in the city report", [], [(n, f"{c:,}") for n, c in BSORT[:5]], numcols=(1,)) +
+ f'<p class="note">Source: {a(S["bldg"], "City of Folsom building report")}.</p>',
+ bld_sections, bld_faqs, CTA_H2, CTA_P, btn2=("#who-built-where", "See who built where"))
+
+# ================================================================ SOURCES
+SRC = [("City of Folsom", [
+  ("Monthly building report, 10-2026, as of Nov 1, 2026", "Homes mapped, finished and under construction, by village and builder", S["bldg"]),
+  ("Folsom Plan Area home page", "Size, boundaries and neighborhoods", S["fpa"]),
+  ("Folsom Plan Area history", "The planning timeline and Measure W", S["hist"]),
+  ("Measure W 2004 summary", "The seven conditions and the vote", S["mw"]),
+  ("Annexation history presentation, April 2024", "Dates from 1999 to 2018 and the $250 million infrastructure figure", S["annex"]),
+  ("2011 presentation to LAFCO", "The second vote figure for Measure W", S["lafco"]),
+  ("Open space, trails and parks", "Acres of open space and parks, miles of trails", S["open"]),
+  ("Water", "Where the supply comes from and who paid", S["water"]),
+  ("Transportation and infrastructure", "Interchanges, the transit corridor and the Connector", S["transport"]),
+  ("Folsom Plan Area update, Oct 2024 to Mar 2025", "Trails, Dignity Health, large-lot maps", S["semi"]),
+  ("City Council presentations", "Dated council items on parks, maps and the school site", S["council"]),
+  ("Fire Station 34 news", "Opening and the police records counter", S["fs34"]),
+  ("Prospector Park and Fire Station 34 groundbreaking news", "Nine parks and two fire stations planned", S["parks"]),
+  ("Housing study page", "The Aug 27, 2024 density changes", S["density"])]),
+ ("Schools", [
+  ("Folsom Cordova Unified School District, Folsom Ranch page", "Schools serving the area and tentative opening dates", S["fcusd"])]),
+ ("Other agencies", [
+  ("Capital SouthEast Connector JPA, project overview", "White Rock Road phases, budget and status", S["jpa"]),
+  ("State CEQA record, Toll Brothers Alder Creek", "The June 24, 2026 notice of exemption", S["tollnoe"]),
+  ("UC Davis Health", "The Folsom Medical Care Clinic", S["ucd"]),
+  ("Kaiser Permanente", "Folsom Medical Offices, north of 50", S["kaiser"])]),
+ ("News and company announcements", [
+  ("ABC10", "Capriotti's opening, Prospector Park, Alder Creek Elementary, Bento Box, Alder Creek Marketplace approval", S["cap"]),
+  ("Connect CRE, May 26, 2026", "Alder Creek Marketplace tenants and opening", S["safeway"]),
+  ("Pizza Marketplace", "Slice House opening date", S["slice"]),
+  ("Golden 1 Credit Union", "Folsom Ranch branch opening", S["g1"]),
+  ("Taylor Morrison news release, Sept 5, 2018", "First model homes", S["tm"]),
+  ("Rancho Cordova Independent, Nov 3, 2022", "White Rock Road ribbon cutting", S["conn"]),
+  ("KFBK", "Mangini Ranch Elementary groundbreaking", S["kfbk"]),
+  ("Roseville Today", "Southpointe at Folsom Ranch", S["southpointe"])]),
+ ("Sacramento County and MetroList", [
+  ("2026-27 Sacramento County tax bills", "Mello-Roos and district charges on sample bills. See the bill register", "/method/#bill-register")])]
+src_sections = ""
+SRC_TILES = tiles([(str(sum(len(r) for _, r in SRC)), "Records behind this guide"), (str(len(SRC[0][1])), "From the City of Folsom"), ("Nov 1, 2026", "Date of the building report used"), (str(len(SRC)), "Kinds of source, from city records to news stories")])
+for n, (grp, rows) in enumerate(SRC):
+    src_sections += blk(f'<h2 id="src-{n}">{grp}</h2>' + (SRC_TILES if n == 0 else "") + table(f"{grp}: records used in this guide", ["Record", "Used for", "Link"],
+        [(r, u, a(l, "Open")) for r, u, l in rows], cls="s50dir s50stk"), first=(n == 0))
+src_sections += blk(
+ '<h2 id="how-this-guide-is-kept">How this guide is kept</h2>'
+ '<ol class="steps"><li><strong>Every fact has a record behind it.</strong> A city page, a school district page, a county tax bill or a named news story. The source is shown next to the fact.</li>'
+ '<li><strong>Every date is shown.</strong> Each table carries the date the record was read.</li>'
+ '<li><strong>When the records disagree, the page says so.</strong> The Measure W vote is one example. The city gives 69 percent in one place and 68 percent in another.</li>'
+ '<li><strong>Plans are labeled as plans.</strong> A date from a developer or the school district is a target. The page says who set it.</li>'
+ '<li><strong>Home-based businesses are not listed.</strong> A place is listed when it has a public storefront or an official page.</li></ol>'
+ '<p>See something wrong or out of date? <a href="#contact">Tell Scott</a> and it gets checked.</p>')
+src_faqs = pairs([
+ ("Where does the South of 50 guide get its numbers?", "Home counts come from the City of Folsom's monthly building report. Tax figures come from real Sacramento County tax bills. School dates come from the Folsom Cordova Unified School District. Each page shows its source and the date it was read."),
+ ("How often is the South of 50 guide updated?", "The city posts a new building report each month, and the guide is checked against it. Planned projects are rechecked against city council and school district records."),
+ ("Who writes the South of 50 guide?", "Scott Kirk, Broker/Owner of Weichert, Realtors - Sierra Pacific Group in Folsom, CA DRE 01879787."),
+])
+page("/south-of-50/sources/",
+ "Sources for the South of 50 Folsom Guide",
+ "Every record behind the South of 50 guide: City of Folsom building reports, Measure W, school district pages, county tax bills and named news stories, with dates.",
+ "Sources", "South of 50 · Sources", "Where does this guide get its facts?",
+ f"<strong>From public records, each one named and dated.</strong> City of Folsom reports, the school district, the Connector agency, Sacramento County tax bills and a short list of news stories. Folsom broker Scott Kirk keeps the guide. The records below were read on {TODAY_TXT}.",
+ ["<strong>Home counts:</strong> the city's monthly building report.",
+  "<strong>Costs:</strong> real 2026-27 county tax bills.",
+  "<strong>Plans:</strong> city council and school district records, labeled as plans."],
+ '<h2 id="at-a-glance">Sources at a glance</h2>' +
+ table("Records by type", [], [(g, str(len(r))) for g, r in SRC], numcols=(1,)) +
+ '<p class="note">The cost pages have their own <a href="/method/">sources and method</a> page.</p>',
+ src_sections, src_faqs, "See something that needs fixing?",
+ "Tell me what you saw and where. I'll check it against the record and fix the page. And if you are looking at a home south of 50, send the address.",
+ btn1=("#contact", "Report a fix"), btn2=("/south-of-50/", "Back to the overview"))
+
+# ================================================================ QUESTIONS (built last, from every page)
+SKIPQ = {"Is there a grocery store in Folsom Ranch?", "Which builders build in Folsom Ranch?", "How many homes are south of 50 now?", "Is there a hospital or clinic south of 50 in Folsom?", "Will there be a new freeway interchange for Folsom Ranch?", "How is this directory checked?", "What schools serve Folsom Ranch?"}
+seen = set(); q_sections = ""; allq = []; first = True
+for path, crumb, faqs in REG:
+    if path in ("/south-of-50/sources/",): continue
+    fresh = [(q, h, p) for q, h, p in faqs if q not in seen and q not in SKIPQ]
+    for q, _, _ in fresh: seen.add(q)
+    if not fresh: continue
+    allq += fresh
+    label = "The basics" if path == "/south-of-50/" else crumb
+    q_sections += blk(f'<h2 id="q-{path.strip("/").split("/")[-1]}">{label}</h2><div class="faq">' + "".join(
+        f'<details><summary>{q}</summary><div class="a">{h}</div></details>' for q, h, _ in fresh) +
+        f'</div><p><a class="fs" href="{path}">More on {label.lower() if label != "The basics" else "South of 50"} &rarr;</a></p>', first=first)
+    first = False
+NQ = len(allq)
+q_sections = blk('<h2 id="q-numbers">The questions, counted</h2>' + tiles([(str(NQ), "Questions answered"), (str(q_sections.count('<h2 id="q-')), "Topics covered"), ("Nov 1, 2026", "Date of the home counts"), (TODAY_TXT, "Last checked")]), first=True) + q_sections.replace(' style=border-top:0', '', 1)
+# the questions page shows its questions in the sections above, so page() gets a short closing set
+page("/south-of-50/questions/",
+ "South of 50 Folsom: Common Questions, Answered",
+ "Short answers to the common questions about Folsom south of Highway 50: Mello-Roos, schools, Safeway, parks, roads, water and how many homes are built.",
+ "Questions", "South of 50 · Common questions", "What do people ask about South of 50 in Folsom?",
+ f"<strong>{NQ} questions, each answered in a line or two.</strong> They cover the cost to own, schools, the supermarket, parks, roads, water and how much is built. Folsom broker Scott Kirk answers them from city, school district and county records, and each answer links to the page with the source.",
+ ["<strong>Cost:</strong> do homes south of 50 pay Mello-Roos? Yes. Sample bills ran $1,565 to $4,344 a year.",
+  "<strong>Groceries:</strong> is there a grocery store? Not yet. Safeway is planned for fall 2027.",
+  "<strong>Schools:</strong> which schools? Two elementary schools are open. More are planned."],
+ '<h2 id="jump">Jump to a topic</h2><ul class="srcs">' + "".join(
+   f'<li><a href="#q-{p.strip("/").split("/")[-1]}">{"The basics" if p == "/south-of-50/" else c}</a></li>' for p, c, f in REG if p != "/south-of-50/sources/") + '</ul>',
+ q_sections, pairs([("Have a question that is not here?", "Send it to Scott Kirk at 916-847-5822 or use the form on this page. He answers personally, and good questions get added to the guide.")]),
+ "Have a question that is not here?", "Send it to me. I answer personally, and good questions get added to this page. If it is about one house, send the address and I'll pull the tax bill too.",
+ btn1=("#contact", "Ask Scott a question"), btn2=("/south-of-50/", "Back to the overview"))
+
+
+# ================================================================ MERGE THIN PAGES, THEN RENDER
+def _join(x): return x.replace(' style=border-top:0', '')
+_w = _join(water_sections).replace('<h2 id="how-it-works">How the supply works</h2>', '<h2 id="water">Water: how the supply works</h2>')
+_w = re.sub(r' <a href="/south-of-50/measure-w/">Read what Measure W required</a>\.', '', _w)
+QUEUE["/south-of-50/measure-w/"]["sections"] += _w
+QUEUE["/south-of-50/measure-w/"]["faqs"] += [f for f in water_faqs if f[0] != "What did Measure W say about water?"]
+QUEUE["/south-of-50/measure-w/"]["title"] = "Measure W in Folsom: The Seven Conditions and the Water Supply"
+_b = _join(bld_sections).replace('<h2 id="by-size">Builders by lots</h2>', '<h2 id="builders">The 13 builders, by lots</h2>')
+_b = _b.replace('<p><a class="fs" href="/south-of-50/villages/">See every village, one by one &rarr;</a></p>', '')
+_v = QUEUE["/south-of-50/villages/"]
+_names = '<section class="blk"><div class="wrap narrow">\n<h2 id="names">'
+assert _names in _v["sections"]
+_v["sections"] = _v["sections"].replace(_names, _b + _names)
+_v["faqs"] += bld_faqs
+_v["title"] = "Villages and Builders South of 50 in Folsom, From the City Report"
+_v["crumb"] = "Villages and builders"; _v["eyebrow"] = "South of 50 · Villages and builders"
+_v["h1"] = "What are the villages south of 50 in Folsom, and who built them?"
+QUEUE["/south-of-50/"]["faqs"] += [f for f in map_faqs if f[0] in ("What are the boundaries of the Folsom Plan Area?", "Which exit do you take for Folsom Ranch?")]
+for _p in QUEUE.values():
+    render(**_p)
+import shutil
+for _d in DROP:
+    shutil.rmtree(os.path.join(REPO, _d.strip("/")), ignore_errors=True)
