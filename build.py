@@ -313,7 +313,7 @@ S.update({"dignity": "https://www.dignityhealth.org/sacramento/about-us/press-ce
  "ft_49": "https://folsomtimes.com/city-approves-final-map-for-49-home-subdivision-in-folsom-ranch/",
  "ft_sports": "https://folsomtimes.com/application-submitted-for-21-acre-folsom-ranch-sports-complex/",
  "pcrbp": "https://ceqanet.lci.ca.gov/2008092051/41", "javan": "https://ceqanet.lci.ca.gov/2008092051/43",
- "gfb": "https://goodfellowbros.com/?p=1169", "nwhm": "https://www.builderonline.com/?p=41227",
+ "gfb": "https://goodfellowbros.com/?p=1169", "habit": "https://www.verdictfoodservice.com/newsletters/habit-burger-grill-california-2", "sbux": "https://whatnow.com/sacramento/restaurants/starbucks-to-open-in-the-shops-at-folsom-ranch-in-2024/", "nwhm": "https://www.builderonline.com/?p=41227",
  "tmblog": "https://blog.taylormorrison.com/2018/08/folsom-ranch-grand-opening",
  "kbesq": "https://www.businesswire.com/news/home/20240322147108/en/KB-Home-Announces-the-Grand-Opening-of-Its-Newest-Community-Within-Folsom-Ranch-a-Premier-Master-Plan-in-Folsom-California",
  "tollpres": "https://www.tollbrothers.com/blog/toll-brothers-announces-new-luxury-home-community-in-folsom-california",
@@ -856,7 +856,7 @@ parks_sections = blk(
 parks_faqs = pairs([
  ("What parks are south of 50 in Folsom?", "Prospector Park is open at 4578 Sparrow Drive, next to Mangini Ranch Elementary. It is 11.8 acres and is the first of nine parks planned for the area. Jackrabbit Hill Park is in design."),
  ("How much open space is in Folsom Ranch?", "The city says more than 30 percent of the Folsom Plan Area, over 1,000 acres, is permanently protected open space. Measure W, passed in 2004, required it."),
- ("Are there trails south of 50 in Folsom?", "Yes, and more are planned. The city's plan calls for more than 30 miles of bike paths and trails. The city reported the first Regency at Folsom Ranch trail phase finished in 2025 and 2.3 miles of Mangini Ranch trails under way."),
+ ("Are there trails south of 50 in Folsom?", "Yes, and more are planned. The city's plan calls for more than 30 miles of bike paths and trails. About three miles opened in Mangini Ranch on Oct 28, 2026, with public access at Prospector Park. By the end of 2023 the city had counted eight miles of paved trail south of 50."),
  ("How many parks are planned for Folsom Ranch?", "Nine, by the City of Folsom, with more than 130 acres of public parks in all. Two are large community parks and the rest are neighborhood parks."),
 ])
 page("/south-of-50/parks-and-trails/",
@@ -1002,10 +1002,10 @@ shop_sections = blk(
   (a("https://www.bentoboxrestaurants.com/", "Bento Box"), "Sushi and Japanese. 3210 E Bidwell St #120", "Open"),
   (a(S["g1"], "Golden 1 Credit Union"), "Credit union branch. 3230 E Bidwell St #140", "Dec 20, 2024"),
   ("Starbucks", "Coffee. 3250 E Bidwell St", "Open"),
-  ("Habit Burger and Grill", "Burgers, with a drive-thru. 3290 E Bidwell St", "Open"),
+  ("Habit Burger and Grill", "Burgers, with a drive-thru. 3290 E Bidwell St", "Open since July 16, 2025"),
   ("Chevron with ExtraMile", "Gas and convenience store. 3240 E Bidwell St", "Open"),
   (a("https://folsomranchvet.com/", "Folsom Ranch Veterinary Hospital and Urgent Care"), "Vet. 3260 E Bidwell St", "Open")], cls="s50stk") +
- tl([("Dec 7, 2023", True, "Capriotti\'s opens.", "The first business at The Shops."), ("Feb 3, 2024", False, "Slice House opens.", ""), ("Dec 20, 2024", False, "Golden 1 opens its branch.", ""), ("Fall 2027", False, "Safeway, planned.", "The first supermarket, across the street.")]) +
+ tl([("Dec 7, 2023", True, "Capriotti\'s opens.", "The first business at The Shops."), ("Feb 3, 2024", False, "Slice House opens.", ""), ("Dec 20, 2024", False, "Golden 1 opens its branch.", ""), ("July 16, 2025", False, "Habit Burger opens.", "With a drive-thru, at 3290 East Bidwell Street."), ("Fall 2027", False, "Safeway, planned.", "The first supermarket, across the street.")]) +
  f'<p class="s50src">Sources: {a(S["cap"], "ABC10")}. {a(S["slice"], "Pizza Marketplace")}. {a(S["bento"], "ABC10 on Bento Box")}. {a(S["g1"], "Golden 1")}.</p>', first=True) + blk(
  '<h2 id="alder-creek-marketplace">Coming in 2027: Alder Creek Marketplace and Safeway</h2>' +
  tiles([("Fall 2027", "Planned opening"), ("15", "Acres. 12.1 are buildable"), ("55,000", "Square feet in the grocery store, per the 2024 approval"), ("90%", "Leased as of May 2026")]) +
@@ -1269,6 +1269,8 @@ SRC = [("City of Folsom", [
   ("Folsom Times, Oct 29, 2025", "Design contract and cost estimate for Jackrabbit Hill Park", S["ft_np1"]),
   ("Folsom Times, May 5, 2025", "Folsom Ranch Sports Complex application", S["ft_sports"]),
   ("Goodfellow Bros.", "Phase one grading and utilities, completed 2018", S["gfb"]),
+  ("Verdict Food Service, July 10, 2025", "Habit Burger opening date and address", S["habit"]),
+  ("What Now Sacramento, Oct 26, 2023", "Starbucks plans at The Shops", S["sbux"]),
   ("Builder, on The New Home Company", "Russell Ranch master developer and first three neighborhoods", S["nwhm"]),
   ("Taylor Morrison blog, 2018", "Azure and Dakota sizes and opening prices", S["tmblog"]),
   ("KB Home, Mar 22, 2024", "Esquire at Folsom Ranch opening", S["kbesq"]),
@@ -1399,8 +1401,8 @@ _m["sections"] += blk('<h2 id="folsom-heights-water">One exception: Folsom Heigh
 _m["faqs"] += pairs([("Who provides water in Folsom Heights?", "The El Dorado Irrigation District, not the City of Folsom. Folsom Heights is 190 acres at the east edge of the area south of Highway 50, and the district says it will serve 530 homes and commercial units there.")])
 
 _s = QUEUE["/south-of-50/shopping-and-dining/"]
-_s["sections"] = _s["sections"].replace('<p class="s50src">Sources: ' + a(S["cap"], "ABC10"), '<p class="note">Starbucks, Habit Burger and Chevron were confirmed open from their current business listings on ' + TODAY_TXT + '. Their opening dates are not on file.</p><p class="s50src">Sources: ' + a(S["cap"], "ABC10"), 1)
-assert "confirmed open from their current business listings" in _s["sections"]
+_s["sections"] = _s["sections"].replace('<p class="s50src">Sources: ' + a(S["cap"], "ABC10"), '<p class="note">Habit Burger opened July 16, 2025, per the trade press. Starbucks was announced in 2023 as a 2,200 square foot store with a drive-thru. Starbucks and Chevron show as open on their current business listings, checked ' + TODAY_TXT + '. I found no opening date on file for either.</p><p class="s50src">Sources: ' + a(S["habit"], "Verdict Food Service, July 10, 2025") + '. ' + a(S["sbux"], "What Now Sacramento, Oct 2023") + '. ' + a(S["cap"], "ABC10"), 1)
+assert "Habit Burger opened July 16, 2025" in _s["sections"]
 
 # ---- research pass 2: town center, transit, plan totals
 _c["sections"] += blk('<h2 id="town-center">The Town Center</h2>'
