@@ -313,7 +313,13 @@ S.update({"dignity": "https://www.dignityhealth.org/sacramento/about-us/press-ce
  "ft_49": "https://folsomtimes.com/city-approves-final-map-for-49-home-subdivision-in-folsom-ranch/",
  "ft_sports": "https://folsomtimes.com/application-submitted-for-21-acre-folsom-ranch-sports-complex/",
  "pcrbp": "https://ceqanet.lci.ca.gov/2008092051/41", "javan": "https://ceqanet.lci.ca.gov/2008092051/43",
- "gfb": "https://goodfellowbros.com/?p=1169", "habit": "https://www.verdictfoodservice.com/newsletters/habit-burger-grill-california-2", "sbux": "https://whatnow.com/sacramento/restaurants/starbucks-to-open-in-the-shops-at-folsom-ranch-in-2024/", "nwhm": "https://www.builderonline.com/?p=41227",
+ "gfb": "https://goodfellowbros.com/?p=1169",
+ "lafco_min": "https://saclafco.saccounty.gov/Meetings/Documents/2012/minutes/sac_031322.pdf",
+ "lafco_find": "https://saclafco.saccounty.gov/SphereofInfluenceInformation/Documents/FolsomAnnex_SOI/sac_030786.pdf",
+ "mse": "https://saclafco.saccounty.gov/Documents/sac_028976.pdf",
+ "res8879": "https://saclafco.saccounty.gov/Documents/sac_028973.pdf",
+ "vision05": "https://saclafco.saccounty.gov/Meetings/Documents/2005/october/sac_006174.pdf",
+ "soi98": "https://ceqanet.lci.ca.gov/1997042050/4", "corpyard18": "https://ceqanet.lci.ca.gov/2017112020/5", "habit": "https://www.verdictfoodservice.com/newsletters/habit-burger-grill-california-2", "sbux": "https://whatnow.com/sacramento/restaurants/starbucks-to-open-in-the-shops-at-folsom-ranch-in-2024/", "nwhm": "https://www.builderonline.com/?p=41227",
  "tmblog": "https://blog.taylormorrison.com/2018/08/folsom-ranch-grand-opening",
  "kbesq": "https://www.businesswire.com/news/home/20240322147108/en/KB-Home-Announces-the-Grand-Opening-of-Its-Newest-Community-Within-Folsom-Ranch-a-Premier-Master-Plan-in-Folsom-California",
  "tollpres": "https://www.tollbrothers.com/blog/toll-brothers-announces-new-luxury-home-community-in-folsom-california",
@@ -330,6 +336,7 @@ hub_sections = blk(
  '<div class="s50cards">'
  '<a class="seg-card" href="/south-of-50/history/"><strong>History</strong><span>How voters approved it in 2004, what Measure W required, and every first since.</span></a>'
  '<a class="seg-card" href="/south-of-50/measure-w/"><strong>Measure W and water</strong><span>The 2004 vote, the seven conditions it set, and where the water comes from.</span></a>'
+ '<a class="seg-card" href="/south-of-50/annexation/"><strong>Annexation</strong><span>How the land became part of Folsom, step by step, from 1998 to the 2012 vote.</span></a>'
  '<a class="seg-card" href="/south-of-50/whats-built/"><strong>What\'s built</strong><span>Homes by community, who built them, and the schools, shops and services open now.</span></a>'
  '<a class="seg-card" href="/south-of-50/whats-coming/"><strong>What\'s coming</strong><span>The supermarket, three schools, more homes and the road work, each with its stage and source.</span></a>'
  '<a class="seg-card" href="/south-of-50/schools/"><strong>Schools</strong><span>Which schools serve the area now, and what opens when.</span></a>'
@@ -466,7 +473,7 @@ page("/south-of-50/history/",
   "<strong>Names you will hear:</strong> South of 50, Folsom Ranch and the Folsom Plan Area. They all mean the same place."],
  '<h2 id="key-dates">The five dates that matter</h2>' + stamp(f'City of Folsom records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
  table("From the vote to the first front door", [], [
-  ("2004", "Voters pass Measure W"), ("2011", "City Council adopts the plan"), ("2012", "Annexation approved"),
+  ("2004", "Voters pass Measure W"), ("2011", "City Council adopts the plan"), ("2012", '<a href="/south-of-50/annexation/">Annexation approved</a>'),
   ("2017", "First home building permit"), ("2018", "First home occupied")]) +
  f'<p class="note">Source: {a(S["annex"], "City of Folsom annexation history, April 2024")}.</p>',
  hist_sections, hist_faqs, CTA_H2, CTA_P, btn2=("#from-plan-to-first-house", "See the timeline"))
@@ -835,6 +842,90 @@ S.update({
 def steps(items):
     return '<div class="s50rules">' + "".join(
         f'<div class="s50rule"><span class="s50let" aria-hidden="true">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in items) + "</div>"
+
+# ================================================================ ANNEXATION
+ann_sections = blk(
+ '<h2 id="how-it-works">How land joins a city</h2>'
+ '<p>A city cannot just take in land. In California a county commission called LAFCO decides. It takes two votes, years apart.</p>' +
+ steps([("1", "Sphere of influence", "LAFCO first says the land is where the city is expected to grow. Nothing changes on the ground. The county still runs it."),
+        ("2", "A plan and an environmental report", "The city has to show what would be built and how it would be served with water, roads, sewer, fire and schools."),
+        ("3", "Annexation", "LAFCO votes again. If it says yes, the land moves inside the city limits and the city takes over.")]) +
+ '<p>South of 50 took almost 11 years to get from the first vote to the second. Folsom voters added a step of their own in between. That was Measure W. <a href="/south-of-50/measure-w/">See what it required</a>.</p>', first=True) + blk(
+ '<h2 id="timeline">The record, date by date</h2>' + stamp(f'LAFCO, city and state records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ tl([("1988", False, "Folsom adopts a general plan.", "It guided the city for 30 years. Highway 50 was the south edge."),
+     ("1998", False, "The study begins.", "A state filing dated May 19, 1998 shows LAFCO studying a 3,584 acre addition to Folsom\'s sphere of influence, south of the freeway."),
+     ("2000", False, "The city and the county sign an agreement.", "A memorandum of understanding on the sphere proposal, dated Nov 14, 2000."),
+     ("2001", True, "LAFCO approves the sphere of influence.", "June 6, 2001, by Resolutions 1193 to 1196. The land is now where Folsom is expected to grow. It is still county land."),
+     ("2003", False, "Residents weigh in.", "Community visioning workshops run from fall 2003 to early 2004."),
+     ("2004", True, "Voters pass Measure W.", "Nov 2, 2004. It writes conditions into the city charter that must be met before annexation."),
+     ("2005", False, "The council picks a direction.", "Five layouts on Jan 25. On June 28 the council directs staff to pursue annexation. The city presents the vision to LAFCO on Oct 5."),
+     ("2007", False, "The land use plan goes public.", "A joint council and Planning Commission workshop on June 12 and an open house on June 28."),
+     ("2008", False, "Environmental review starts.", "Notice filed Sept 12. A public scoping meeting is held at the Folsom library on Sept 25."),
+     ("2010", False, "The draft report comes out.", "Public comment runs June 28 to Sept 10."),
+     ("2011", True, "The council adopts the plan.", "June 14: final environmental report certified and the general plan amended. June 28: specific plan adopted and about 3,510 acres prezoned. July 12: first development agreement. July 26: the council takes up the request to apply to LAFCO."),
+     ("2012", True, "LAFCO approves the annexation.", "Jan 18, 2012. The vote was unanimous, with seven commissioners present. The land is now inside the City of Folsom.")]) +
+ f'<p class="s50src">Sources: {a(S["lafco_min"], "Sacramento LAFCO minutes, Jan 18, 2012")}. {a(S["lafco_find"], "LAFCO findings, Jan 2012")}. {a(S["mse"], "Master Services Element, Aug 2011")}. {a(S["res8879"], "City staff report, July 2011")}. {a(S["vision05"], "City presentation to LAFCO, Oct 2005")}. {a(S["soi98"], "State CEQA record, 1998")}. {a(S["annex"], "City annexation history, April 2024")}.</p>') + blk(
+ '<h2 id="conditions">What LAFCO asked for in 2001</h2>'
+ '<p>The sphere vote came with homework. LAFCO\'s own findings list five plans the city had to finish before it could annex.</p>' +
+ table("Plans LAFCO required", [], [("Transit master plan", "How buses and transit would serve the area"), ("Air quality mitigation plan", "How to cut emissions once people live there"),
+  ("Bikeway master plan", "Where the bike routes go"), ("Public facilities finance plan", "Who pays for roads, water, sewer and public buildings"), ("Master services element", "How the city would serve it")], cls="s50stk") +
+ '<p>The city told LAFCO in 2005 that the 2001 approval also came with an agreement covering a water supply, 30 percent open space, habitat, services, public participation, planning the area as one piece, and good-faith talks with the county over future tax revenue.</p>'
+ '<p>Three of those ideas later showed up in Measure W: new water, open space and growth paying its own way. LAFCO found in 2012 that the city had met the 2001 conditions.</p>'
+ f'<p class="s50src">Sources: {a(S["lafco_find"], "LAFCO findings, Jan 2012")}. {a(S["vision05"], "City presentation to LAFCO, Oct 2005")}.</p>') + blk(
+ '<h2 id="what-changed">What changed the day it was annexed</h2>'
+ '<p>Annexation moved more than a line on a map. LAFCO\'s findings describe a swap of who serves the land.</p>' +
+ table("Before and after", ["Service", "Before", "After"], [
+  ("Local government", "Sacramento County", "City of Folsom"),
+  ("Fire", "Sacramento Metropolitan Fire District", "City of Folsom"),
+  ("Parks", "A county park service area for Wilton and Cosumnes", "City of Folsom"),
+  ("Sewer", "Outside the regional sanitation district", "Inside it, for most of the area"),
+  ("Zoning", "County agriculture", "The Folsom Plan Area Specific Plan")], cls="s50stk") +
+ '<p>One corner is different. The findings put roughly 170 to 190 acres at the east edge in the El Dorado Irrigation District service area for water and sewer. That is Folsom Heights. <a href="/south-of-50/measure-w/#folsom-heights-water">See how its water works</a>.</p>'
+ f'<p class="note">The findings describe these changes as proposed. LAFCO approved the annexation on Jan 18, 2012. I have not read the recorded certificate, so I cannot give the exact day the change took legal effect. Source: {a(S["lafco_find"], "LAFCO findings, Jan 2012")}.</p>') + blk(
+ '<h2 id="acres">Why the acre count keeps changing</h2>'
+ '<p>You will see five different sizes for the same land. None is wrong. Each record measured something a little different.</p>' +
+ table("Acres, by record", ["Acres", "Where it comes from"], [
+  ("3,584", "The 1998 sphere of influence study"),
+  ("About 3,600", "The city\'s 2005 presentation to LAFCO"),
+  ("3,510.4", "The land prezoned in 2011, and the specific plan"),
+  ("3,676 and 3,678", "Two versions of the 2011 legal description"),
+  ("3,520", "The City of Folsom\'s page today")], cls="s50stk", numcols=()) +
+ f'<p class="note">The plan counts the land being planned. A legal description runs to the edges of the freeway and road rights of way, so it comes out larger. Sources: {a(S["soi98"], "State CEQA record")}. {a(S["vision05"], "City presentation, 2005")}. {a(S["res8879"], "City staff report, 2011")}. {a(S["fpa"], "City of Folsom")}.</p>') + blk(
+ '<h2 id="the-money">What it was expected to cost</h2>' +
+ tiles([("$1.34B", "Capital cost estimate in the June 2010 finance plan"), ("$1.24B", "Revised estimate, May 2011"), ("$250M", "Spent on main roads, water and sewer by 2015, by the city\'s count"), ("19 to 30", "Years to build out, depending on the record")]) +
+ '<p>Measure W said people already living in Folsom would not pay for it. That is why the area has its own Mello-Roos districts and fees. <a href="/south-of-50/#what-it-costs">See what that costs a homeowner</a>.</p>'
+ '<p>About 1,530 acres were under farmland contracts that lower property taxes in exchange for keeping land in agriculture. Notices to end them were filed in 2004 and 2006, with the contracts running out in 2014 and 2016.</p>'
+ f'<p class="s50src">Sources: {a(S["mse"], "Master Services Element, Aug 2011")}. {a(S["annex"], "City annexation history, April 2024")}. {a(S["lafco_find"], "LAFCO findings, Jan 2012")}.</p>') + blk(
+ '<h2 id="since">Annexed since: the corporation yard</h2>'
+ '<p>The city limit moved once more. On Aug 1, 2018, LAFCO acted on a second, much smaller annexation: 58 acres near Prairie City Road and White Rock Road, for a future city corporation yard. The state filing says no other use would be allowed there.</p>'
+ '<p>That is why the city limit dips south of White Rock Road on the map. <a href="/south-of-50/whats-coming/#also-coming">See where the yard stands now</a>.</p>'
+ f'<p class="s50src">Source: {a(S["corpyard18"], "State CEQA record, Aug 2018")}.</p>') + blk(
+ '<h2 id="folsom-before">How Folsom grew before this</h2>' +
+ tl([("To 1970", False, "East and north.", "After the city incorporated, the limits grew east and north of the Historic District on both sides of the American River, and southwest to Highway 50."),
+     ("1970 to 1988", False, "Toward El Dorado County.", "East to the county line and southeast to Highway 50. This is when Empire Ranch and Broadstone came in."),
+     ("1999 to 2012", True, "South of 50.", "The annexation on this page."),
+     ("2018", False, "The corporation yard site.", "South of White Rock Road.")]) +
+ f'<p class="s50src">Source: {a(S["annex"], "City of Folsom annexation history, April 2024")}.</p>'
+ '<p><a href="/south-of-50/history/">Read the full history, from the Gold Rush to the first homes &rarr;</a></p>')
+ann_faqs = pairs([
+ ("When was the land south of Highway 50 annexed to Folsom?", "The Sacramento Local Agency Formation Commission approved the annexation on Jan 18, 2012, by a unanimous vote. The land had been in Folsom\'s sphere of influence since June 6, 2001."),
+ ("Who approved the Folsom annexation south of 50?", "Sacramento LAFCO, the county commission that decides city boundaries. Folsom voters set conditions first with Measure W in 2004, and the Folsom City Council adopted the plan in June 2011."),
+ ("How many acres did Folsom annex south of Highway 50?", "About 3,510 acres were prezoned for the plan in 2011. Other records give 3,584, about 3,600, and 3,520, because each one measured slightly different edges."),
+ ("What is a sphere of influence?", "It is the area a county boundary commission says a city is expected to grow into. Land in a sphere is still run by the county until it is annexed. Folsom\'s sphere was extended south of Highway 50 on June 6, 2001."),
+ ("Was the land south of 50 in Folsom before 2012?", "No. It was unincorporated Sacramento County land, zoned for agriculture. It joined the City of Folsom after LAFCO approved the annexation on Jan 18, 2012."),
+ ("How long did the Folsom annexation take?", "About 14 years from the first study on record in 1998 to the LAFCO vote in 2012, and almost 11 years from the sphere of influence vote to the annexation vote.")])
+page("/south-of-50/annexation/",
+ "How Folsom Annexed the Land South of Highway 50: 1998 to 2012",
+ "The record of how the land south of Highway 50 became part of Folsom: the 2001 sphere of influence, Measure W, the 2011 plan and the Jan 18, 2012 LAFCO vote.",
+ "Annexation", "South of 50 · Annexation", "How did the land south of 50 become part of Folsom?",
+ "<strong>A county commission voted it in on Jan 18, 2012.</strong> The vote was unanimous. It capped a process that started with a study in 1998, a first approval in 2001 and a public vote in 2004. Before that day the land was unincorporated Sacramento County. Folsom broker Scott Kirk put this record together from LAFCO, city and state filings.",
+ ["<strong>First step:</strong> June 6, 2001, when the land joined Folsom\'s sphere of influence.",
+  "<strong>Voters:</strong> Nov 2, 2004, Measure W set the conditions.",
+  "<strong>Final step:</strong> Jan 18, 2012, annexation approved."],
+ '<h2 id="at-a-glance">The annexation at a glance</h2>' + stamp(f'LAFCO and city records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
+ table("Four votes", [], [("June 6, 2001", "LAFCO, sphere of influence"), ("Nov 2, 2004", "Folsom voters, Measure W"), ("June 28, 2011", "City Council, the plan"), ("Jan 18, 2012", "LAFCO, annexation")]) +
+ f'<p class="note">Source: {a(S["lafco_min"], "Sacramento LAFCO minutes")} and {a(S["mse"], "the Master Services Element")}.</p>',
+ ann_sections, ann_faqs, CTA_H2, CTA_P, btn2=("#timeline", "See the record"))
 
 # ================================================================ PARKS AND TRAILS
 dots = '<div class="s50dots" role="img" aria-label="One of nine planned parks is open">' + '<i class="on"></i>' + '<i></i>' * 8 + '<span>1 of 9 planned parks open</span></div>'
@@ -1245,6 +1336,13 @@ SRC = [("City of Folsom", [
   ("State CEQA record, Aug 2024", "Room for up to 1,882 more homes in the plan area", S["densitynod"]),
   ("Folsom Plan Area Specific Plan, LAFCO copy", "Early history, plan totals, the Town Center", S["pasp"]),
   ("Central Valley Water Board, July 2026", "Aerojet Area 40 cleanup status", S["area40wb"]),
+  ("Sacramento LAFCO minutes, Jan 18, 2012", "The unanimous vote to approve the annexation", S["lafco_min"]),
+  ("Sacramento LAFCO findings, Jan 2012", "Sphere conditions, environmental review dates, districts joined and left", S["lafco_find"]),
+  ("Master Services Element for the Folsom Plan Area, Aug 2011", "The 2000 agreement with the county, the June 6, 2001 sphere vote, workshops and cost estimates", S["mse"]),
+  ("City of Folsom staff report, July 2011", "Council actions of June and July 2011 and the request to apply for annexation", S["res8879"]),
+  ("City of Folsom presentation to LAFCO, Oct 5, 2005", "Conditions tied to the sphere and the June 2005 council direction", S["vision05"]),
+  ("State CEQA record, May 1998", "The sphere of influence study, 3,584 acres", S["soi98"]),
+  ("State CEQA record, Aug 2018", "Corporation yard annexation, 58 acres", S["corpyard18"]),
   ("State CEQA record, Feb 2026", "Prairie City Road Business Park", S["pcrbp"]),
   ("State CEQA record, Mar 2026", "Javanifard and Zarghami residential project", S["javan"])]),
  ("News and company announcements", [
