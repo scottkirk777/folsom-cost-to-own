@@ -1726,12 +1726,105 @@ def place(path, move, after, drop=()):
         if i == after: out += moved
     assert len(out) == len(bs) - len(drop)
     d["sections"] = ''.join(out)
+# ---- interactive layer: every fact stays in the page text, the script only shows and hides
+import math as _m
+_MW, _ME, _MS, _MN = -121.166, -121.074, 38.6055, 38.6605
+_KX = 1200 / (_ME - _MW); _KY = _KX / _m.cos(_m.radians((_MS + _MN) / 2)); _PH = round((_MN - _MS) * _KY)
+def _pct(lon, lat): return round((lon - _MW) * _KX / 12, 1), round((_MN - lat) * _KY / _PH * 100, 1)
+_RATE = 1.19206901
+# name, key, lon, lat, finished, total, building, note, resale (label, sales, median, single, hoa/mo, districts/yr, page) or None
+_VIL = [
+ ("Mangini Ranch", "mangini", -121.1060, 38.6270, 2554, 2949, "The largest community. Both elementary schools, Prospector Park and most of the apartments are here.", ("Mangini Ranch", 16, 767500, "4 of 16", 0, 3330.36, "/mangini-ranch/")),
+ ("Toll Brothers at Folsom Ranch", "toll", -121.1260, 38.6225, 918, 1130, "West of East Bidwell Street. It includes Regency, the 55 and over community.", ("Regency at Folsom Ranch", 46, 736950, "46 of 46", 286, 1565.08, "/regency-folsom-ranch/")),
+ ("Russell Ranch", "russell", -121.0960, 38.6360, 907, 1025, "On the east side, off Empire Ranch Road.", ("Russell Ranch", 32, 987500, "13 of 32", 195, 2941.60, "/russell-ranch/")),
+ ("White Rock Springs Ranch", "wrsr", -121.0906, 38.6306, 395, 395, "At the east end of Mangini Parkway. Every home the city lists here is finished.", ("White Rock Springs Ranch", 11, 922000, "3 of 11", 120, 4344.10, "/white-rock-springs-ranch/")),
+ ("Broadstone Estates", "broadstone", -121.1057, 38.6417, 49, 81, "On the north side, near the freeway.", None),
+ ("Enclave at Folsom Ranch", "enclave", None, None, 111, 111, "Every home the city lists here is finished.", None),
+ ("Carr Trust", "carr", None, None, 28, 28, "Every home the city lists here is finished.", None)]
+def _money(v): return "$" + format(round(v), ",")
+def _vcard(n, k, lon, lat, fin, tot, note, rs):
+    h = f'<article class="s50vc" id="v-{k}" data-v="{k}"><h3>{n}</h3><p>{note}</p><dl><dt>Homes and apartments finished</dt><dd>{fin:,} of {tot:,}</dd>'
+    if rs:
+        lab, sales, med, ss, hoa, dist, pg = rs
+        yr = round(med * _RATE / 100) + round(dist) + hoa * 12
+        h += (f'<dt>Resales in 12 months, {lab}</dt><dd>{sales}</dd><dt>Median resale price</dt><dd>{_money(med)}</dd><dt>Single-story</dt><dd>{ss}</dd>'
+              f'<dt>HOA dues, median</dt><dd>{"$%d a month" % hoa if hoa else "Few sales had one"}</dd><dt>Mello-Roos and district charges</dt><dd>${dist:,.2f} a year</dd>'
+              f'<dt>Tax, districts and dues at the median</dt><dd>{_money(yr)} a year</dd>')
+    h += '</dl><p class="s50vl">'
+    if rs: h += f'<a class="fs" href="{rs[6]}">{rs[0]} costs &rarr;</a> '
+    h += '<a class="fs" href="/south-of-50/villages/">Builders and lots &rarr;</a></p></article>'
+    return h
+_dots = ''.join('<button type="button" class="s50dot" data-v="%s" style="left:%s%%;top:%s%%" aria-controls="v-%s"><span>%s</span></button>' % ((k,) + _pct(lon, lat) + (k, n))
+                for n, k, lon, lat, *_ in _VIL if lon)
+_pick = ''.join(f'<button type="button" data-v="{k}">{n}</button>' for n, k, *_ in _VIL)
+_INTER_CSS = ('<style>.s50ex{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;max-width:none !important;margin-top:8px}'
+ '.s50exmap{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f6f5f1}.s50exmap img{display:block;width:100%;height:auto}'
+ '.s50dot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}'
+ '.s50dot::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}'
+ '.s50dot.on::before{background:var(--yel);border-color:var(--ink);inset:8px}.s50dot span{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;font:700 12px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;background:rgba(255,255,255,.92);padding:2px 6px;border-radius:4px;color:var(--ink);pointer-events:none}'
+ '.s50dot:focus-visible{outline:3px solid var(--yel);outline-offset:2px}'
+ '.s50pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.s50pick button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink)}.s50pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}'
+ '.s50vc{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;margin:0 0 12px}.s50vc h3{margin:0 0 6px !important;font-size:22px !important}.s50vc p{margin:0 0 10px;font-size:16px}'
+ '.s50vc dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:0 0 6px;font-size:15px}.s50vc dt{color:var(--mute)}.s50vc dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}'
+ '.s50vl{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 !important}.js .s50vc{display:none}.js .s50vc.on{display:block}'
+ '.s50calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;max-width:900px !important;border:1px solid var(--line);border-radius:12px;padding:24px;background:#fff;margin-top:10px}'
+ '.s50calc label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}.s50calc select,.s50calc input{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid #bbb;border-radius:8px;background:#fff;margin:0 0 16px;min-height:48px}'
+ '.s50calc .ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:5px 0;border-bottom:1px solid var(--line)}.s50calc .ln b{font-variant-numeric:tabular-nums}'
+ '.s50calc .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:28px;padding-top:12px;font-variant-numeric:tabular-nums}.s50calc .tot small{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}.s50calc .tot span{white-space:nowrap}'
+ '.s50ba{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:none !important;margin:18px 0 0;background:#ddd;touch-action:pan-y}.s50ba img{display:block;width:100%;height:auto}'
+ '.s50ba .old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}.s50ba .old img{height:100%;object-fit:cover}'
+ '.s50ba .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}'
+ '.s50ba .bar::after{content:"\\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--yel);border:3px solid var(--ink);display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--ink)}'
+ '.s50ba .tag{position:absolute;top:12px;font:700 14px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--ink);color:#fff;padding:7px 10px;border-radius:4px;pointer-events:none}.s50ba .tag.l{left:12px}.s50ba .tag.r{right:12px}'
+ '.s50ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}'
+ '@media (max-width:900px){.s50ex,.s50calc{grid-template-columns:1fr;gap:16px}.s50dot span{display:none}.s50calc{padding:16px}.s50calc .tot{flex-direction:column;gap:2px;font-size:26px}.s50dot::before{inset:13px}.s50dot.on::before{inset:10px}}</style>')
+_explore = blk(_INTER_CSS + '<h2 id="explore">Tap a community</h2>' + stamp('City of Folsom building report as of Nov 1, 2026. MetroList sales, Nov 1, 2025 to Oct 31, 2026') +
+ '<p>Tap a dot on the map, or a name below it. Each card shows how much is built and, where there were resales, what homes sold for and what they cost to own.</p>'
+ '<div class="s50ex"><div><div class="s50exmap"><img src="/south-of-50/south-of-50-map.svg" width="1200" height="918" alt="Map of Folsom south of Highway 50 with a dot on five communities: Mangini Ranch, Toll Brothers at Folsom Ranch, Russell Ranch, White Rock Springs Ranch and Broadstone Estates.">' + _dots + '</div>'
+ '<div class="s50pick" role="group" aria-label="Communities">' + _pick + '</div></div>'
+ '<div>' + ''.join(_vcard(n, k, lon, lat, fin, tot, note, rs) for n, k, lon, lat, fin, tot, note, rs in _VIL) + '</div></div>'
+ f'<p class="note">Community dots are placed by street from {a(S["osm"], "OpenStreetMap")} data, so they are close, not exact. Enclave and Carr Trust are not placed on the map. Home counts come from the {a(S["bldg"], "city building report")}. The yearly cost uses one real 2026-27 county tax bill per neighborhood. <a href="/method/">See the method</a>.</p>')
+_opts = ''.join(f'<option value="{rs[1+1]}|{rs[5]}|{rs[4]}">{rs[0]}</option>' for *_, rs in _VIL if rs)
+_calc = blk('<h2 id="cost-calculator">What would it cost me to own here?</h2>' + stamp('2026-27 Sacramento County tax bills and MetroList sales') +
+ '<p>Pick a neighborhood and type a price. The tool adds up the three yearly costs that come on top of the mortgage: property tax, Mello-Roos and district charges, and HOA dues.</p>'
+ '<div class="s50calc"><div><label for="s50n">Neighborhood</label><select id="s50n">' + _opts + '</select>'
+ '<label for="s50p">Home price</label><input id="s50p" type="text" inputmode="numeric" autocomplete="off" value="$767,500">'
+ '<p class="note" style="margin:0">The price starts at the median resale price for the neighborhood. Change it to the home you are looking at.</p></div>'
+ '<div aria-live="polite"><div class="ln"><span>Property tax, 1.1921% of the price</span><b id="s50o1">$9,149</b></div>'
+ '<div class="ln"><span>Mello-Roos and district charges</span><b id="s50o2">$3,330</b></div>'
+ '<div class="ln"><span>HOA dues</span><b id="s50o3">$0</b></div>'
+ '<div class="tot"><span id="s50oy">$12,479 <small>a year</small></span><span id="s50om">$1,040 <small>a month</small></span></div></div></div>'
+ '<p class="note">This is an estimate. The tax rate is the 2026-27 rate on bills south of 50. Mello-Roos and district charges come from one real bill per neighborhood and change with home size, type and phase. HOA dues are the median of the sales that had them. A new purchase can also bring a one-time supplemental tax bill. Consult your CPA for your own situation. <a href="/method/">See the method</a> and the <a href="/mello-roos/">Mello-Roos page</a>.</p>')
+_slider = ('<figure class="s50ba" id="s50ba" style="--p:50%"><img src="/south-of-50/south-of-50-aerial-2022.jpg" width="1600" height="1280" loading="lazy" alt="Aerial photo of Folsom south of Highway 50 on June 21, 2022. New streets and homes fill the land east of East Bidwell Street.">'
+ '<div class="old"><img src="/south-of-50/south-of-50-aerial-2012.jpg" width="1600" height="1280" loading="lazy" alt="Aerial photo of the same land on June 28, 2012. South of Highway 50 it is open grass and oak woodland with no streets."></div>'
+ '<span class="bar" aria-hidden="true"></span><span class="tag l">2012</span><span class="tag r">2022</span>'
+ '<input type="range" min="0" max="100" value="50" aria-label="Slide to compare 2012 with 2022"></figure>'
+ f'<p class="s50src">Drag across the photo. Left is June 28, 2012. Right is June 21, 2022. Highway 50 runs across the top and East Bidwell Street down the middle. Photos: USDA National Agriculture Imagery Program, public domain, from the {a(S["naip"], "U.S. Geological Survey")} and the {a("https://planetarycomputer.microsoft.com/dataset/naip", "Microsoft Planetary Computer")}.</p>')
+_JS = ('<script data-s50>(function(){var d=document;d.documentElement.classList.add("js");'
+ 'function sel(k){d.querySelectorAll("[data-v]").forEach(function(e){e.classList.toggle("on",e.getAttribute("data-v")===k)})}'
+ 'd.querySelectorAll(".s50dot,.s50pick button").forEach(function(b){b.addEventListener("click",function(){sel(b.getAttribute("data-v"))})});sel("mangini");'
+ 'var n=d.getElementById("s50n"),p=d.getElementById("s50p");if(n&&p){var R=' + str(_RATE) + ';'
+ 'function f(v){return"$"+Math.round(v).toLocaleString("en-US")}'
+ 'function run(){var a=n.value.split("|"),pr=parseFloat(p.value.replace(/[^0-9.]/g,""))||0,t=Math.round(pr*R/100),b=Math.round(parseFloat(a[1])),h=parseFloat(a[2])*12,y=t+b+h;'
+ 'd.getElementById("s50o1").textContent=f(t);d.getElementById("s50o2").textContent=f(b);d.getElementById("s50o3").textContent=h?f(h):"Few sales had one";'
+ 'd.getElementById("s50oy").firstChild.nodeValue=f(y)+" ";d.getElementById("s50om").firstChild.nodeValue=f(y/12)+" "}'
+ 'n.addEventListener("change",function(){p.value=f(parseFloat(n.value.split("|")[0]));run()});p.addEventListener("input",run);'
+ 'p.addEventListener("blur",function(){var v=parseFloat(p.value.replace(/[^0-9.]/g,""));if(v)p.value=f(v)});run()}'
+ 'var ba=d.getElementById("s50ba");if(ba){var r=ba.querySelector("input");r.addEventListener("input",function(){ba.style.setProperty("--p",r.value+"%")})}'
+ '})();</script>')
+_ov = QUEUE["/south-of-50/"]
+_ov["sections"] += _explore + _calc
+_s = _ov["sections"]; _a0 = _s.index('<h2 id="how-fast">'); _f0 = _s.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg"', _a0); _f1 = _s.index('</figure>', _f0) + 9
+_ov["sections"] = _s[:_f0] + _slider + _s[_f1:]
 place("/south-of-50/parks-and-trails/", ["jackrabbit-hill-park", "prospector-park", "trails", "crossing-50"], "parks", drop=["trails-old"])
 place("/south-of-50/history/", ["moving-the-dirt"], "from-plan-to-first-house")
 place("/south-of-50/whats-built/", ["fire-station-34"], "schools-parks-and-safety")
 place("/south-of-50/schools/", ["granite-springs"], "what-opens-when")
 place("/south-of-50/villages/", ["villages-on-the-way", "what-sold"], "carr-trust")
 place("/south-of-50/", ["what-sold"], "what-it-costs")
+place("/south-of-50/", ["explore"], "by-the-numbers")
+place("/south-of-50/", ["cost-calculator"], "what-it-costs")
+QUEUE["/south-of-50/"]["sections"] += _JS
 for _p in QUEUE.values():
     render(**_p)
 import shutil
