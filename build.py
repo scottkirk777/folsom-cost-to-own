@@ -1861,6 +1861,20 @@ _JS2 = ('<script data-s50>document.documentElement.classList.add("js");document.
  'q.addEventListener("input",run);run()}'
  '});</script>')
 for _p in ["/south-of-50/whats-coming/", "/south-of-50/directory/", "/south-of-50/villages/"]: QUEUE[_p]["sections"] += _JS2
+# ---- monthly update sign-up (a separate opt-in from the contact form)
+_SIGN = blk('<style>.s50sub{background:var(--stone);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:0 12px 12px 0;padding:24px;max-width:780px}'
+ '.s50sub h2{font-size:26px !important;margin:0 0 6px !important}.s50sub p{margin:0 0 14px}.s50sub form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}'
+ '.s50sub label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}.s50sub .f{flex:1 1 240px}.s50sub input[type=email]{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid #bbb;border-radius:8px;min-height:50px;background:#fff}'
+ '.s50sub .fine{font-size:14px;color:var(--mute);margin:12px 0 0}</style>'
+ '<div class="s50sub"><h2 id="monthly-update">Get the South of 50 update once a month</h2>'
+ '<p>One short email a month. What opened, what was approved and how many homes were finished, each with its source.</p>'
+ "<form action='https://api.web3forms.com/submit' name='south-of-50-update' method='POST'>"
+ '<input type="hidden" name="access_key" value="15d8a1cf-91e6-41c7-a007-feb5318450eb"><input type="hidden" name="subject" value="South of 50 monthly update sign-up"><input type="hidden" name="from_name" value="folsomcosttoown.com">'
+ '<input type="hidden" name="redirect" value="https://folsomcosttoown.com/thanks/"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">'
+ '<div class="f"><label for="s50-e">Your email</label><input id="s50-e" name="email" type="email" required autocomplete="email"></div>'
+ '<button class="btn btn-primary" type="submit">Sign me up</button></form>'
+ '<p class="fine">Sent by Scott Kirk, Weichert, Realtors&reg; - Sierra Pacific Group, 705 Gold Lake Dr., Suite 250, Folsom, CA 95630. Reply "stop" to any issue and you are off the list. Your email is used for this update only. <a href="/privacy/">Privacy policy</a></p></div>')
+for _p in ["/south-of-50/", "/south-of-50/whats-coming/"]: QUEUE[_p]["sections"] += _SIGN
 place("/south-of-50/parks-and-trails/", ["jackrabbit-hill-park", "prospector-park", "trails", "crossing-50"], "parks", drop=["trails-old"])
 place("/south-of-50/history/", ["moving-the-dirt"], "from-plan-to-first-house")
 place("/south-of-50/whats-built/", ["fire-station-34"], "schools-parks-and-safety")
@@ -1869,6 +1883,7 @@ place("/south-of-50/villages/", ["villages-on-the-way", "what-sold"], "carr-trus
 place("/south-of-50/villages/", ["compare"], "what-sold")
 place("/south-of-50/", ["what-sold"], "what-it-costs")
 place("/south-of-50/", ["explore"], "by-the-numbers")
+place("/south-of-50/", ["monthly-update"], "latest")
 place("/south-of-50/", ["cost-calculator"], "what-it-costs")
 QUEUE["/south-of-50/"]["sections"] += _JS
 for _p in QUEUE.values():
