@@ -1816,11 +1816,57 @@ _ov = QUEUE["/south-of-50/"]
 _ov["sections"] += _explore + _calc
 _s = _ov["sections"]; _a0 = _s.index('<h2 id="how-fast">'); _f0 = _s.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg"', _a0); _f1 = _s.index('</figure>', _f0) + 9
 _ov["sections"] = _s[:_f0] + _slider + _s[_f1:]
+# ---- page search, section chips and the two-community compare
+_FILT_CSS = ('<style>main [hidden]{display:none !important}.s50filt{display:none}.js .s50filt{display:block}.s50filt h2{margin-bottom:8px}.s50filt label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}'
+ '.s50filt input{width:100%;max-width:520px;font:inherit;font-size:17px;padding:11px 14px;border:1.5px solid #bbb;border-radius:8px;min-height:48px;background:#fff}'
+ '.s50chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.s50chips button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;color:var(--ink)}'
+ '.s50chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.s50count{font-size:15px;color:var(--mute);margin:12px 0 0;min-height:1.5em}'
+ '.s50cmpt th select{font:inherit;font-size:15px;font-weight:700;width:100%;min-height:44px;padding:6px 8px;border-radius:6px;border:1.5px solid #bbb;background:#fff;color:var(--ink)}'
+ '.s50cmpt thead th{background:var(--stone) !important;color:var(--ink) !important;vertical-align:bottom}.s50cmpt td{font-variant-numeric:tabular-nums;font-weight:600}.s50cmpt tbody th{font-weight:500;color:var(--mute)}'
+ '@media (max-width:760px){.s50chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.s50chips button{white-space:nowrap;flex:0 0 auto}.s50cmpt th,.s50cmpt td{padding:9px 8px;font-size:14px}}</style>')
+def _find(path, hint):
+    b = blk(_FILT_CSS + f'<div class="s50filt"><h2 id="find">Find it fast</h2><label for="s50q">Search the tables on this page</label>'
+            f'<input id="s50q" type="search" autocomplete="off" placeholder="{hint}"><div class="s50chips" role="group" aria-label="Show one section"></div><p class="s50count" aria-live="polite"></p></div>')
+    d = QUEUE[path]; i = d["sections"].index('</section>') + 10
+    d["sections"] = d["sections"][:i] + b + d["sections"][i:]
+_find("/south-of-50/whats-coming/", "Try 2027, school or Safeway")
+_find("/south-of-50/directory/", "Try pizza, school or Lennar")
+_find("/south-of-50/villages/", "Try Lennar, apartments or Village 7")
+def _crow(v):
+    n, k, lon, lat, fin, tot, note, rs = v
+    if rs:
+        lab, sales, med, ss, hoa, dist, pg = rs
+        return [f"{fin:,} of {tot:,}", f"{sales}, in {lab}" if lab != n else str(sales), _money(med), ss, ("$%d a month" % hoa) if hoa else "Few sales had one", f"${dist:,.2f} a year", _money(round(med * _RATE / 100) + round(dist) + hoa * 12) + " a year"]
+    return [f"{fin:,} of {tot:,}"] + ["None on file"] * 6
+_CLAB = ["Homes and apartments finished", "Resales in 12 months", "Median resale price", "Single-story resales", "HOA dues, median", "Mello-Roos and district charges", "Tax, districts and dues at the median"]
+_CD = {v[1]: _crow(v) for v in _VIL}
+def _csel(i, cur): return f'<select id="s50c{i}" aria-label="Community {i}">' + ''.join(f'<option value="{v[1]}"{" selected" if v[1] == cur else ""}>{v[0]}</option>' for v in _VIL) + '</select>'
+_compare = blk('<h2 id="compare">Compare two communities</h2>' + stamp('City of Folsom building report as of Nov 1, 2026. MetroList sales, Nov 1, 2025 to Oct 31, 2026') +
+ '<p>Pick any two. The numbers are the same ones in the tables on this page, set side by side.</p>'
+ f'<div class="tblwrap"><table class="s50cmpt" data-c=\'{json.dumps(_CD)}\'><thead><tr><th scope="col"><span class="note">Compare</span></th><th scope="col">{_csel(1, "mangini")}</th><th scope="col">{_csel(2, "russell")}</th></tr></thead><tbody>'
+ + ''.join(f'<tr><th scope="row">{l}</th><td>{_CD["mangini"][i]}</td><td>{_CD["russell"][i]}</td></tr>' for i, l in enumerate(_CLAB)) + '</tbody></table></div>'
+ '<p class="note">Resale and cost figures exist for four neighborhoods. The Toll Brothers column shows Regency at Folsom Ranch, the part with resales. The yearly cost uses one real 2026-27 county tax bill per neighborhood. Consult your CPA for your own situation. <a href="/method/">See the method</a>.</p>')
+QUEUE["/south-of-50/villages/"]["sections"] += _compare
+_JS2 = ('<script data-s50>document.documentElement.classList.add("js");document.addEventListener("DOMContentLoaded",function(){var d=document;'
+ 'var ct=d.querySelector(".s50cmpt");if(ct){var D=JSON.parse(ct.getAttribute("data-c")),a=d.getElementById("s50c1"),b=d.getElementById("s50c2"),rows=ct.querySelectorAll("tbody tr");'
+ 'function cmp(){for(var i=0;i<rows.length;i++){var t=rows[i].querySelectorAll("td");t[0].textContent=D[a.value][i];t[1].textContent=D[b.value][i]}}a.addEventListener("change",cmp);b.addEventListener("change",cmp)}'
+ 'var fl=d.querySelector(".s50filt");if(fl){var q=d.getElementById("s50q"),chips=fl.querySelector(".s50chips"),cnt=fl.querySelector(".s50count"),cur="",secs=[];'
+ 'd.querySelectorAll("main section.blk").forEach(function(s){if(s.querySelector("tbody tr")&&!s.querySelector(".s50cmpt")&&!s.contains(fl)){var h=s.querySelector("h2");if(h)secs.push({s:s,id:h.id,n:h.textContent,r:s.querySelectorAll("tbody tr")})}});'
+ 'function chip(id,n){var c=d.createElement("button");c.type="button";c.textContent=n;c.setAttribute("data-id",id);c.addEventListener("click",function(){cur=id;run()});chips.appendChild(c)}'
+ 'chip("","All");secs.forEach(function(x){chip(x.id,x.n)});'
+ 'function run(){var w=q.value.toLowerCase().split(/\\s+/).filter(Boolean),tot=0,vis=0;'
+ 'chips.querySelectorAll("button").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-id")===cur)});'
+ 'secs.forEach(function(x){var on=!cur||cur===x.id,v=0;x.r.forEach(function(r){var t=r.textContent.toLowerCase(),m=on&&w.every(function(k){return t.indexOf(k)>-1});r.hidden=!m;tot++;if(m)v++});vis+=v;x.s.hidden=(cur||w.length)?!v:false});'
+ 'cnt.textContent=(w.length||cur)?(vis?("Showing "+vis+" of "+tot+" rows."):"Nothing matches. Try a shorter word."):""}'
+ 'q.addEventListener("input",run);run()}'
+ '});</script>')
+for _p in ["/south-of-50/whats-coming/", "/south-of-50/directory/", "/south-of-50/villages/"]: QUEUE[_p]["sections"] += _JS2
 place("/south-of-50/parks-and-trails/", ["jackrabbit-hill-park", "prospector-park", "trails", "crossing-50"], "parks", drop=["trails-old"])
 place("/south-of-50/history/", ["moving-the-dirt"], "from-plan-to-first-house")
 place("/south-of-50/whats-built/", ["fire-station-34"], "schools-parks-and-safety")
 place("/south-of-50/schools/", ["granite-springs"], "what-opens-when")
 place("/south-of-50/villages/", ["villages-on-the-way", "what-sold"], "carr-trust")
+place("/south-of-50/villages/", ["compare"], "what-sold")
 place("/south-of-50/", ["what-sold"], "what-it-costs")
 place("/south-of-50/", ["explore"], "by-the-numbers")
 place("/south-of-50/", ["cost-calculator"], "what-it-costs")
