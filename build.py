@@ -1710,6 +1710,184 @@ cc_photo("/south-of-50/history/", "before-the-plan", "prairie-city-landmark-plaq
 cc_photo("/south-of-50/roads/", "white-rock-road", "white-rock-road-2012.jpg", 1200, 630,
          "White Rock Road in 2012. A two-lane country road with a wire fence, open grassland on both sides and power lines along the right.",
          "White Rock Road near Prairie City Road on May 17, 2012. It was two lanes through open grass.", "https://commons.wikimedia.org/wiki/File:White_Rock_Road_south_of_Folsom,_CA_-_panoramio_(1).jpg", edit="Cropped and resized")
+# ================================================================ SELLING, MELLO-ROOS END DATES, 55 AND OVER, GLOSSARY (added Dec 8, 2026)
+SUBNAV.append(("/south-of-50/selling/", "Selling"))
+_G_EXPIRED = "https://scott-kirk.wrspg.com/blog/My+Folsom+listing+expired.+What+now%3F"
+_G_RELIST = "https://scott-kirk.wrspg.com/blog/My+Folsom+house+didn%27t+sell.+Who+should+I+hire+to+relist+it%3F"
+_G_P19 = "https://scott-kirk.wrspg.com/blog/Selling+your+El+Dorado+Hills+home+at+55+or+older%3F+How+Prop+19+lets+you+keep+your+property+tax+base"
+_BOE19 = "https://www.boe.ca.gov/prop19/"
+_MR_STAMP = stamp('City of Folsom bond documents and 2026-27 county tax bills, read <time datetime="2026-11-04">Nov 4, 2026</time>')
+_BILLS = [("Regency at Folsom Ranch", "CFD 18, CFD 17 and CFD 23 Improvement Area 3", "$1,565.08"), ("Russell Ranch", "CFD 20, CFD 18 and CFD 17", "$2,941.60"),
+          ("Mangini Ranch", "CFD 23 Improvement Area 2, CFD 18 and CFD 17", "$3,330.36"), ("White Rock Springs Ranch", "CFD 21, CFD 18 and CFD 17", "$4,344.10")]
+def _bills_table():
+    return table("Mello-Roos and district charges on one real 2026-27 bill per neighborhood", ["Neighborhood", "Districts on the bill", "Total for the year"],
+                 [(n, "Pays " + d, t + " a year") for n, d, t in _BILLS], cls="s50stk")
+
+# ---- selling
+sell_sections = (
+ sold_block("what-sold", "What resold in the last 12 months") +
+ blk('<h2 id="new-next-door">You are selling next to new homes</h2>' + stamp('City of Folsom building report as of <time datetime="2026-11-01">Nov 1, 2026</time>') +
+  tiles([("13", "Homebuilders with for-sale homes south of 50"), ("227", "Homes and apartments under construction"), ("4,962", "Already finished"), ("11,461", "Homes the plan is approved for")]) +
+  '<p>North of Highway 50, a resale mostly competes with other resales. South of 50, a buyer can also walk into a sales office and order a new home. That will be true for years. The area is a little under halfway built.</p>'
+  '<p>A builder can change a price or its terms any week. Before you set your price, look at what the builder nearest you is asking today for a home your size. Then look at what resold in your own neighborhood. Both numbers matter.</p>'
+  '<p>A resale has things a new home does not. The yard is in. The window coverings are up. The buyer can move in when escrow closes and does not wait on construction. Put those in the listing.</p>'
+  f'<p><a class="fs" href="/south-of-50/villages/">See every village and builder &rarr;</a> <a class="fs" href="/south-of-50/whats-coming/">See what is coming &rarr;</a></p>'
+  f'<p class="s50src">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}. The 11,461 figure is the city\'s, as reported by ABC10 in late 2023.</p>') +
+ blk('<h2 id="mello-roos">Have the Mello-Roos answer ready</h2>' + _MR_STAMP +
+  '<p>Every home south of 50 pays Mello-Roos. Buyers ask about it early, and many compare the monthly cost, not just the price. A seller who can show the real bill takes the guessing out of it.</p>' +
+  _bills_table() +
+  '<p>These are sample bills, one home in each neighborhood. Mello-Roos is set by home size and type, so your own bill can be higher or lower. Pull your 2026-27 county tax bill and have the district lines ready to hand to a buyer.</p>'
+  '<p><a class="fs" href="/south-of-50/#cost-calculator">Run the cost calculator &rarr;</a> <a class="fs" href="/south-of-50/mello-roos-end/">See when each district ends &rarr;</a></p>'
+  '<p class="note">Consult your CPA for your own situation. <a href="/mello-roos/">Every district and its documents are on the Mello-Roos page</a>.</p>') +
+ blk('<h2 id="before-you-list">Five things to do before you list</h2>' +
+  steps([(1, "Pull your tax bill", "Know your Mello-Roos, your base tax and your HOA dues as one yearly number."),
+         (2, "Get the resales on your street", "Not the city. Your neighborhood, last 12 months, homes your size."),
+         (3, "Check the builder nearest you", "See what a new home your size is listed for today, and when it would be ready."),
+         (4, "List what is already done", "Yard, window coverings, solar, flooring. A new-home buyer pays extra for each."),
+         (5, "Know what is opening", "The first supermarket is planned for 2027. A buyer will ask what is close by.")]) +
+  '<p class="note">These are steps, not promises about price or timing. Every sale is different.</p>') +
+ blk('<h2 id="didnt-sell">If it was listed and did not sell</h2>'
+  '<p>It happens here too. Two guides on my blog walk through it, with Folsom numbers from MetroList.</p>'
+  f'<ul class="qlinks"><li>{a(_G_EXPIRED, "My Folsom listing expired. What now?")}</li><li>{a(_G_RELIST, "My Folsom house did not sell. Who should I hire to relist it?")}</li></ul>'
+  f'<p>If you are 55 or older and thinking about a smaller home, Prop 19 may let you take your property tax base with you. {a(_G_P19, "Here is how that works")}.</p>'))
+sell_faqs = pairs([
+ ("How many homes resold south of 50 in Folsom in the last year?", "MetroList shows 105 single-family resales in four neighborhoods from Nov 1, 2025 to Oct 31, 2026: 46 in Regency at Folsom Ranch, 32 in Russell Ranch, 16 in Mangini Ranch and 11 in White Rock Springs Ranch. New homes sold directly by builders are mostly not on MetroList."),
+ ("Am I competing with builders if I sell my Folsom Ranch home?", "Yes. The city listed 13 homebuilders with for-sale homes south of Highway 50 and 227 homes and apartments under construction as of Nov 1, 2026. A buyer looking at your home can also order a new one nearby."),
+ ("How much is Mello-Roos on a home south of 50?", "On four sample 2026-27 county tax bills, Mello-Roos and district charges ran from $1,565.08 a year in Regency at Folsom Ranch to $4,344.10 a year in White Rock Springs Ranch. The amount is set by home size and type, so each home differs.")])
+page("/south-of-50/selling/",
+ "Selling a Home South of 50 in Folsom: What Is Different Here",
+ "What a seller south of Highway 50 in Folsom faces: 13 builders selling new homes nearby, Mello-Roos on every bill, and 105 resales in 12 months, by neighborhood.",
+ "Selling", "South of 50 · Selling", "What is different about selling a home south of 50?",
+ "<strong>Three things. A builder is selling new homes near you, every buyer asks about Mello-Roos, and there are still few resales to compare to.</strong> 105 homes resold south of 50 in the 12 months through Oct 31, 2026. On Nov 1, 2026 the city listed 13 builders with new homes for sale.",
+ ["<strong>Resales:</strong> 105 in four neighborhoods, medians from $736,950 to $987,500.",
+  "<strong>New homes:</strong> 13 builders, 227 homes and apartments under construction on Nov 1, 2026.",
+  "<strong>Mello-Roos:</strong> $1,565 to $4,344 a year on four sample bills."],
+ '<h2 id="at-a-glance">Selling south of 50 at a glance</h2>' + stamp('MetroList sales, Nov 1, 2025 to Oct 31, 2026') +
+ table("Resales by neighborhood", [], [("Regency at Folsom Ranch", "46 sales, median $736,950"), ("Russell Ranch", "32 sales, median $987,500"), ("Mangini Ranch", "16 sales, median $767,500"), ("White Rock Springs Ranch", "11 sales, median $922,000")]) +
+ '<p class="note">MetroList resales only. Builder-direct sales are mostly not counted.</p>',
+ sell_sections, sell_faqs, "Thinking about selling south of 50?",
+ "Send me your address. I'll pull your tax bill, the resales in your neighborhood and what the builders near you are asking, and send it back on one page. No charge.",
+ btn1=("#contact", "Ask Scott about your home"), btn2=("#what-sold", "See what resold"))
+
+# ---- when Mello-Roos ends
+_MR_ROWS = [
+ ("CFD 18, Folsom Plan Area Area-Wide", "All of Folsom Ranch", "Bonds end by Sept 1, 2059"),
+ ("CFD 17, Willow Hill Pipeline", "Nearly all of Folsom Ranch", "No end date in the documents found"),
+ ("CFD 19, Mangini Ranch", "Mangini Ranch Phase 1", "No end date in the documents found"),
+ ("CFD 20, Russell Ranch", "Lennar's Russell Ranch villages", "No end date in the documents found"),
+ ("CFD 20-1, Russell Ranch 2", "118 attached homes", "Tax runs through 2064-65"),
+ ("CFD 21, White Rock Springs Ranch", "White Rock Springs Ranch", "Bonds end by Sept 1, 2050"),
+ ("CFD 22, Folsom Heights", "Folsom Heights", "Not levied yet as of June 30, 2025. No end date found"),
+ ("CFD 23, Improvement Area 1", "Part of Mangini Ranch Phase 2", "Bonds end by Sept 1, 2052"),
+ ("CFD 23, Improvement Area 2", "Part of Mangini Ranch", "No end date in the documents found"),
+ ("CFD 23, Improvement Area 3", "Regency at Folsom Ranch area", "No end date in the documents found"),
+ ("CFD 23, Improvement Area 4", "Taylor Morrison homes", "Bonds end by Sept 1, 2055"),
+ ("CFD 23, Improvement Area 7", "Toll Brothers Oak Trails and Heritage Trails", "Bonds end by Sept 1, 2056"),
+ ("CFD 24, Alder Creek West, proposed", "Between Highway 50, Prairie City Road and White Rock Road", "Facilities tax proposed through 2085-86")]
+mre_sections = (
+ blk('<h2 id="by-district">The end dates on file, district by district</h2>' + _MR_STAMP +
+  '<p>Mello-Roos is not one tax. It is a set of districts, and most homes south of 50 pay two or three of them. Each district has its own bonds and its own end date.</p>' +
+  table("What the city's documents say about each district", ["District", "Covers", "What the documents say"], [(d, "Covers " + w[0].lower() + w[1:] if not w[0].isdigit() else "Covers " + w, e) for d, w, e in _MR_ROWS], cls="s50stk") +
+  '<p class="note">"No end date in the documents found" means I read the documents listed on the <a href="/mello-roos/">Mello-Roos page</a> and did not find one. It does not mean the tax never ends. The page links each document and the page number.</p>') +
+ blk('<h2 id="not-the-whole-answer">Why the bond date is not the whole answer</h2>'
+  '<p>Three things to know before you count on a bond date.</p>' +
+  steps([(1, "Some districts have a services tax", "CFD 18 and the CFD 23 improvement areas charge for upkeep and services apart from the bonds. The documents found give no end date for that piece."),
+         (2, "The tax rises each year", "The facilities tax goes up 2% a year in CFD 18, CFD 20, CFD 21 and CFD 23. Services taxes rise with inflation."),
+         (3, "The dates can change", "They come from the documents on file on Nov 4, 2026. Read the newest bond document for your district before you count on a date.")]) +
+  '<p class="note">Consult your CPA for your own situation.</p>') +
+ blk('<h2 id="your-districts">How to find your own districts</h2>' + _bills_table() +
+  '<p>Your county tax bill lists each district on its own line, under direct levies. Match the names on your bill to the table above. If your neighborhood is not one of the four here, send me the address and I will read the bill for you.</p>'
+  '<p><a class="fs" href="/mello-roos/">See every Folsom district and its documents &rarr;</a></p>'))
+mre_faqs = pairs([
+ ("When does Mello-Roos end in Folsom Ranch?", "It depends on the district. On the bond documents read Nov 4, 2026, the area-wide district, CFD 18, has bonds that end by Sept 1, 2059. CFD 21 in White Rock Springs Ranch ends by Sept 1, 2050. CFD 23 improvement areas 1, 4 and 7 end by 2052, 2055 and 2056. Several districts have no end date in the documents found. Consult your CPA for your own situation."),
+ ("Does Mello-Roos go up every year south of 50?", "Yes, in most districts. The facilities tax rises 2% a year in CFD 18, CFD 20, CFD 21 and CFD 23, and services taxes rise with inflation, according to the city's bond documents."),
+ ("How many Mello-Roos districts does one Folsom Ranch home pay?", "Usually two or three. On four sample 2026-27 bills, each home paid CFD 18 and CFD 17, plus one more district for its own neighborhood.")])
+page("/south-of-50/mello-roos-end/",
+ "When Does Mello-Roos End South of 50 in Folsom? District by District",
+ "The bond end dates on file for each Mello-Roos district south of Highway 50 in Folsom, from 2050 to 2059, and why the bill does not simply stop on that date.",
+ "When Mello-Roos ends", "South of 50 · Mello-Roos", "When does Mello-Roos end south of 50?",
+ "<strong>Not soon. The bond end dates on file run from 2050 to 2059, and part of the tax is not tied to the bonds.</strong> The answer depends on which districts your home is in. Most homes south of 50 pay two or three.",
+ ["<strong>Area-wide district, CFD 18:</strong> bonds end by Sept 1, 2059.",
+  "<strong>Earliest date on file:</strong> Sept 1, 2050, for CFD 21 in White Rock Springs Ranch.",
+  "<strong>Yearly increase:</strong> 2% on the facilities tax in most districts."],
+ '<h2 id="at-a-glance">Bond end dates at a glance</h2>' + _MR_STAMP +
+ table("Districts with a date on file", [], [("CFD 21", "By Sept 1, 2050"), ("CFD 23, Area 1", "By Sept 1, 2052"), ("CFD 23, Area 4", "By Sept 1, 2055"), ("CFD 23, Area 7", "By Sept 1, 2056"), ("CFD 18, area-wide", "By Sept 1, 2059")]) +
+ '<p class="note">From City of Folsom bond documents. <a href="/mello-roos/">Each document is linked on the Mello-Roos page</a>.</p>',
+ mre_sections, mre_faqs, CTA_H2, CTA_P, btn2=("#by-district", "See every district"))
+
+# ---- 55 and over
+r55_sections = (
+ blk('<h2 id="the-numbers">Regency at Folsom Ranch by the numbers</h2>' + stamp('MetroList sales, Nov 1, 2025 to Oct 31, 2026. County tax bill read Nov 4, 2026') +
+  tiles([("46", "Resales in 12 months"), ("$736,950", "Median resale price"), ("46 of 46", "Were single-story"), ("$286", "Median HOA dues a month")]) +
+  '<p>Regency is by Toll Brothers. It is marketed as a 55 and over active-adult community with single-story designs. Of the four South of 50 neighborhoods with resales, it had the most sales and the lowest median price.</p>'
+  f'<p>The sales office is at 3561 Olive Orchard Drive. {a("https://www.tollbrothers.com/luxury-homes-for-sale/California/Regency-at-Folsom-Ranch", "See the community on Toll Brothers\' site")}.</p>'
+  '<p class="note">MetroList reports the dues, not what they cover. Ask the homeowners association for its current budget and rules, including the age rules, before you buy.</p>') +
+ blk('<h2 id="the-bill">What it costs to own</h2>' + stamp('2026-27 county tax bill, read <time datetime="2026-11-04">Nov 4, 2026</time>') +
+  table("District charges on one real 2026-27 bill, a home on Meadow Crest Drive", ["Line on the bill", "Amount"],
+   [("CFD 18, Folsom Plan Area Area-Wide", "$854.58"), ("CFD 23, Improvement Area 3", "$657.36"), ("CFD 17, Willow Hill Pipeline", "$51.64"), ("SAFCA flood", "$1.50"), ("Total", "$1,565.08")], numcols=(1,)) +
+  '<p>That $1,565 was the lowest of the four sample bills south of 50. Add the base tax of 1.1921% of the price and HOA dues of $286 a month, and the yearly total at the median price comes to about $13,782, or $1,148 a month.</p>'
+  '<p><a class="fs" href="/regency-folsom-ranch/">See the Regency bill, line by line &rarr;</a> <a class="fs" href="/south-of-50/#cost-calculator">Run the cost calculator &rarr;</a></p>'
+  '<p class="note">One sample bill. Mello-Roos is set by home size and type. Consult your CPA for your own situation.</p>') +
+ blk('<h2 id="prop-19">Bringing your tax base with you</h2>'
+  f'<p>If you are 55 or older and sell your primary home, Prop 19 lets you move its property tax base to a new primary home anywhere in California. The {a(_BOE19, "Board of Equalization")} sets out the rules: you buy within two years of the sale, and you can do it up to three times.</p>'
+  '<p>If the new home costs more than the one you sold, the difference is added to your tax base. Mello-Roos and HOA dues are separate and are not reduced by Prop 19.</p>'
+  f'<p>{a(_G_P19, "My guide walks through an example, with the price limits and the form to file")}.</p>'
+  '<p class="note">Consult your CPA for your own situation.</p>'))
+r55_faqs = pairs([
+ ("Is there a 55+ community in Folsom Ranch?", "Yes. Regency at Folsom Ranch, by Toll Brothers, is marketed as a 55 and over active-adult community with single-story designs. It is south of Highway 50 in Folsom."),
+ ("What do homes cost in Regency at Folsom Ranch?", "On MetroList, 46 homes resold from Nov 1, 2025 to Oct 31, 2026, at a median price of $736,950. All 46 were single-story. Median HOA dues were $286 a month."),
+ ("How much is Mello-Roos in Regency at Folsom Ranch?", "On one real 2026-27 county tax bill for a home on Meadow Crest Drive, Mello-Roos and district charges were $1,565.08 for the year. The amount is set by home size and type.")])
+page("/south-of-50/55-plus/",
+ "55 and Over South of 50 in Folsom: Regency at Folsom Ranch, by the Numbers",
+ "Regency at Folsom Ranch is the 55 and over community south of Highway 50 in Folsom. 46 resales in 12 months, median $736,950, all single-story, HOA $286 a month.",
+ "55 and over", "South of 50 · 55 and over", "Is there a 55 and over community south of 50?",
+ "<strong>Yes. Regency at Folsom Ranch, by Toll Brothers.</strong> It is marketed as a 55 and over active-adult community with single-story designs. 46 homes resold there in the 12 months through Oct 31, 2026, at a median of $736,950.",
+ ["<strong>Homes:</strong> every one of the 46 resales was single-story.",
+  "<strong>Dues:</strong> $286 a month, the median, and every sale had them.",
+  "<strong>Mello-Roos:</strong> $1,565 on a sample 2026-27 bill, the lowest of four south of 50."],
+ '<h2 id="at-a-glance">Regency at a glance</h2>' + stamp('MetroList and a 2026-27 county tax bill') +
+ table("Regency at Folsom Ranch", [], [("Builder", "Toll Brothers"), ("Resales in 12 months", "46"), ("Median resale price", "$736,950"), ("Single-story", "46 of 46"), ("HOA dues, median", "$286 a month"), ("Tax, districts and dues", "About $13,782 a year")]) +
+ '<p class="note">Sales from MetroList, Nov 1, 2025 to Oct 31, 2026.</p>',
+ r55_sections, r55_faqs, CTA_H2, CTA_P, btn2=("#the-bill", "See what it costs"))
+
+# ---- glossary
+_GL = [("Annexation", "When land becomes part of a city. The land south of Highway 50 was annexed to Folsom after a county commission approved it on Jan 18, 2012.", "/south-of-50/annexation/", "The annexation record"),
+ ("Base tax", "The property tax that is a percent of your home's assessed value. South of 50 the 2026-27 rate on sample bills was 1.1921%.", "/method/", "Sources and method"),
+ ("Certificate of occupancy", "The city's sign-off that a home is finished and can be lived in. The home counts on this site use it.", "/south-of-50/whats-built/", "What's built"),
+ ("CFD", "Community Facilities District. The legal name for a Mello-Roos district. A home south of 50 usually sits in two or three.", "/south-of-50/mello-roos-end/", "When each district ends"),
+ ("Direct levy", "A fixed charge on your county tax bill, listed on its own line. Mello-Roos shows up here.", "/mello-roos/", "The Mello-Roos page"),
+ ("Folsom Plan Area", "The city's name for the land south of Highway 50, about 3,500 acres. Builders and residents call it Folsom Ranch.", "/south-of-50/", "The overview"),
+ ("HOA dues", "Monthly dues paid to a homeowners association. They are separate from taxes and from Mello-Roos.", "/hoa-dues/", "HOA dues in Folsom"),
+ ("LAFCO", "The Local Agency Formation Commission. The county commission that decides where city limits go. Sacramento LAFCO approved Folsom's annexation.", "/south-of-50/annexation/", "The annexation record"),
+ ("Measure W", "The 2004 vote in which Folsom voters set the conditions for growing south of Highway 50.", "/south-of-50/measure-w/", "Measure W and water"),
+ ("Mello-Roos", "A special tax on homes inside a district, used to pay for roads, pipes, parks and services in a new area. Every home south of 50 pays it.", "/mello-roos/", "The Mello-Roos page"),
+ ("Resale", "A home sold by an owner, not by a builder. The sales figures on this site are MetroList resales.", "/south-of-50/selling/", "Selling south of 50"),
+ ("Specific plan", "The city's rulebook for one area. It sets how many homes, where the parks and schools go, and what the roads look like.", "/south-of-50/history/", "The history"),
+ ("Sphere of influence", "The area a county commission says a city is expected to grow into. Folsom's was extended south of Highway 50 on June 6, 2001.", "/south-of-50/annexation/", "The annexation record")]
+gl_sections = blk('<h2 id="terms">The terms, in plain words</h2><p>Thirteen terms that come up when you read about Folsom south of Highway 50. Each one links to the page where the records are.</p>'
+ '<dl class="s50gl">' + ''.join(f'<dt id="{t.lower().replace(" ", "-")}">{t}</dt><dd>{d} <a href="{u}">{l}</a>.</dd>' for t, d, u, l in _GL) + '</dl>'
+ '<style>.s50gl dt{font-weight:700;font-size:20px;margin:22px 0 4px}.s50gl dd{margin:0;font-size:17px}</style>', first=True)
+page("/south-of-50/glossary/",
+ "South of 50 Glossary: Mello-Roos, CFD, LAFCO and 10 More Terms in Plain Words",
+ "Plain-word meanings for 13 terms used about Folsom south of Highway 50, from Mello-Roos and CFD to sphere of influence, each linked to the records.",
+ "Glossary", "South of 50 · Glossary", "What do the South of 50 terms mean?",
+ "<strong>Here are 13 of them in plain words.</strong> Mello-Roos, CFD, LAFCO, specific plan and the rest. Each one links to the page on this guide where the records are.",
+ ["<strong>Mello-Roos and CFD</strong> are the same thing. One is the nickname, one is the legal name.",
+  "<strong>Folsom Ranch and the Folsom Plan Area</strong> are the same place.",
+  "<strong>LAFCO</strong> is the county commission that moved the city limit."],
+ '<h2 id="at-a-glance">Jump to a term</h2><ul class="qlinks">' + ''.join(f'<li><a href="#{t.lower().replace(" ", "-")}">{t}</a></li>' for t, *_ in _GL) + '</ul>',
+ gl_sections, pairs([("Is Mello-Roos the same as a CFD?", "Yes. CFD stands for Community Facilities District, which is the legal name for a Mello-Roos district."),
+  ("Is Folsom Ranch the same as the Folsom Plan Area?", "Yes. The City of Folsom calls the land south of Highway 50 the Folsom Plan Area. Builders and residents call it Folsom Ranch.")]),
+ CTA_H2, CTA_P)
+
+_cards = ('<a class="seg-card" href="/south-of-50/selling/"><strong>Selling here</strong><span>What a seller faces south of 50: new homes nearby, Mello-Roos, and what resold.</span></a>'
+ '<a class="seg-card" href="/south-of-50/55-plus/"><strong>55 and over</strong><span>Regency at Folsom Ranch: prices, dues, the tax bill and Prop 19.</span></a>'
+ '<a class="seg-card" href="/south-of-50/mello-roos-end/"><strong>When Mello-Roos ends</strong><span>The bond end dates on file, district by district.</span></a>'
+ '<a class="seg-card" href="/south-of-50/glossary/"><strong>Glossary</strong><span>Mello-Roos, CFD, LAFCO and ten more terms in plain words.</span></a>')
+_k = '<a class="seg-card" href="/mello-roos/"><strong>Cost to own</strong>'
+assert QUEUE["/south-of-50/"]["sections"].count(_k) == 1
+QUEUE["/south-of-50/"]["sections"] = QUEUE["/south-of-50/"]["sections"].replace(_k, _cards + _k)
+
 # ---- photos used with the owner's written yes (see the permissions log in the project)
 def perm_photo(path, hid, fn, w, h, alt, cap):
     d = QUEUE[path]; s = d["sections"]
