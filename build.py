@@ -1723,6 +1723,9 @@ _bb_alt = "The Bento Box restaurant at The Shops at Folsom Ranch. A one-story bu
 _bb_cap = "Bento Box at The Shops at Folsom Ranch, 3210 East Bidwell Street. Photo courtesy of " + a("https://www.bentoboxrestaurants.com/", "Bento Box") + "."
 perm_photo("/south-of-50/shopping-and-dining/", "the-shops", "bento-box-folsom-ranch.jpg", 750, 559, _bb_alt, _bb_cap)
 perm_photo("/south-of-50/directory/", "eat-shop-and-bank", "bento-box-folsom-ranch.jpg", 750, 559, _bb_alt, _bb_cap)
+perm_photo("/south-of-50/annexation/", "what-changed", "folsom-city-limit-2010-and-today.svg", 1200, 1277,
+           "Map of Folsom's city limit. The city as of the 2010 Census is gray and sits north of Highway 50. The land added since is yellow and sits south of Highway 50.",
+           "Folsom's city limit at the 2010 Census, in gray, and today. The land added since 2010 is yellow. The Census Bureau counts 22.0 square miles of land inside the city in 2010 and 27.9 today. Source: " + a("https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_main.html", "U.S. Census Bureau TIGERweb") + ", 2010 Census and current boundaries. Highway 50 from " + a(S["osm"], "OpenStreetMap") + ".")
 # ---- pass 6: put every section where a reader expects it
 import re as _re
 def place(path, move, after, drop=()):
