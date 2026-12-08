@@ -1923,7 +1923,7 @@ _fit = blk('<style>.s50fit{display:none}.js .s50fit{display:block}.s50fitq{displ
  _fq(3, "HOA dues", [("none", "I would rather not have them"), ("ok", "Fine with me"), ("any", "No preference")]) +
  _fq(4, "New or resale", [("new", "New from a builder"), ("resale", "A resale"), ("any", "No preference")]) +
  f'</div><div class="s50fitr" aria-live="polite" data-fit=\'{json.dumps([list(x) for x in _FIT])}\'></div>'
- '<p class="note">This ranks neighborhoods by the homes that resold there. It is a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city's report does not break out new building for Regency alone, so it is not counted as new here.</p></div>')
+ '<p class="note">This ranks neighborhoods by the homes that resold there. It is a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city report does not break out new building for Regency alone, so it is not counted as new here.</p></div>')
 QUEUE["/south-of-50/villages/"]["sections"] += _fit
 _JS3 = ('<script data-s50>document.documentElement.classList.add("js");document.addEventListener("DOMContentLoaded",function(){var d=document;'
  'var w=d.querySelector(".s50why");if(w){var P=JSON.parse(w.getAttribute("data-paths")),cards=d.querySelectorAll(".s50cards a.seg-card"),note=w.querySelector(".s50whyn");'
