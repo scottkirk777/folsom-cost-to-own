@@ -1710,6 +1710,19 @@ cc_photo("/south-of-50/history/", "before-the-plan", "prairie-city-landmark-plaq
 cc_photo("/south-of-50/roads/", "white-rock-road", "white-rock-road-2012.jpg", 1200, 630,
          "White Rock Road in 2012. A two-lane country road with a wire fence, open grassland on both sides and power lines along the right.",
          "White Rock Road near Prairie City Road on May 17, 2012. It was two lanes through open grass.", "https://commons.wikimedia.org/wiki/File:White_Rock_Road_south_of_Folsom,_CA_-_panoramio_(1).jpg", edit="Cropped and resized")
+# ---- photos used with the owner's written yes (see the permissions log in the project)
+def perm_photo(path, hid, fn, w, h, alt, cap):
+    d = QUEUE[path]; s = d["sections"]
+    a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
+    fig = f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
+    d["sections"] = s[:k] + fig + s[k:]
+perm_photo("/south-of-50/health-care/", "uc-davis-health", "uc-davis-health-folsom-clinic.jpg", 1200, 800,
+           "The UC Davis Health Folsom Medical Care Clinic. A three-story white and glass building that curves away from the camera, with the number 14264 and the UC Davis Health name near the roof.",
+           "The UC Davis Health Folsom Medical Care Clinic at 14264 Innovation Drive. &copy; Regents of the University of California, Davis. All rights reserved.")
+_bb_alt = "The Bento Box restaurant at The Shops at Folsom Ranch. A one-story building with the Bento Box sign over the entrance and outdoor seating in front."
+_bb_cap = "Bento Box at The Shops at Folsom Ranch, 3210 East Bidwell Street. Photo courtesy of " + a("https://www.bentoboxrestaurants.com/", "Bento Box") + "."
+perm_photo("/south-of-50/shopping-and-dining/", "the-shops", "bento-box-folsom-ranch.jpg", 750, 559, _bb_alt, _bb_cap)
+perm_photo("/south-of-50/directory/", "eat-shop-and-bank", "bento-box-folsom-ranch.jpg", 750, 559, _bb_alt, _bb_cap)
 # ---- pass 6: put every section where a reader expects it
 import re as _re
 def place(path, move, after, drop=()):
