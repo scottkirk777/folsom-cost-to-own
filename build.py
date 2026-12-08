@@ -1888,6 +1888,63 @@ _k = '<a class="seg-card" href="/mello-roos/"><strong>Cost to own</strong>'
 assert QUEUE["/south-of-50/"]["sections"].count(_k) == 1
 QUEUE["/south-of-50/"]["sections"] = QUEUE["/south-of-50/"]["sections"].replace(_k, _cards + _k)
 
+# ---- "What brings you here?" on the Overview, and "Which village fits?" on Villages (added Dec 8, 2026)
+_PATHS = {"buying": ["villages", "whats-built", "schools", "55-plus", "mello-roos", "mello-roos-end", "whats-coming"],
+          "selling": ["selling", "mello-roos-end", "villages", "whats-coming", "55-plus"],
+          "living": ["schools", "parks-and-trails", "shopping-and-dining", "health-care", "roads", "directory", "whats-coming"],
+          "curious": ["history", "measure-w", "annexation", "whats-built", "glossary", "sources"]}
+_PLAB = [("buying", "Buying a home"), ("selling", "Selling a home"), ("living", "Living here"), ("curious", "Just curious"), ("", "Show everything")]
+_chooser = ('<style>.s50why{display:none;margin:0 0 18px}.js .s50why{display:block}.s50why p{margin:0 0 10px;font-weight:700;font-size:19px}'
+ '.s50why div{display:flex;flex-wrap:wrap;gap:8px}.s50why button{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink)}'
+ '.s50why button.on{background:var(--yel)}.s50cards a.off{display:none}.s50whyn{font-size:15px;color:var(--mute);margin:10px 0 0;min-height:1.4em}</style>'
+ f'<div class="s50why" data-paths=\'{json.dumps(_PATHS)}\'><p>What brings you here?</p><div role="group" aria-label="Pick what you are here for">'
+ + ''.join(f'<button type="button" data-p="{k}">{l}</button>' for k, l in _PLAB) + '</div><p class="s50whyn" aria-live="polite"></p></div>')
+_ov = QUEUE["/south-of-50/"]; _k2 = '<h2 id="start-here">Start here</h2>'
+assert _ov["sections"].count(_k2) == 1
+_ov["sections"] = _ov["sections"].replace(_k2, _k2 + _chooser)
+# name, median, single-story count, sales, hoa per month, still building?, note
+_FIT = [("Regency at Folsom Ranch", 736950, 46, 46, 286, False, "A 55 and over community by Toll Brothers.", "/south-of-50/55-plus/"),
+        ("Mangini Ranch", 767500, 4, 16, 0, True, "The largest community, with both elementary schools and the first park.", "/mangini-ranch/"),
+        ("White Rock Springs Ranch", 922000, 3, 11, 120, False, "Every home the city lists here is finished, so it is resales only.", "/white-rock-springs-ranch/"),
+        ("Russell Ranch", 987500, 13, 32, 195, True, "On the east side, off Empire Ranch Road.", "/russell-ranch/")]
+def _fq(n, legend, opts):
+    return f'<fieldset><legend>{legend}</legend>' + ''.join(f'<label><input type="radio" name="fit{n}" value="{v}"{" checked" if i == len(opts) - 1 else ""}> {t}</label>' for i, (v, t) in enumerate(opts)) + '</fieldset>'
+_fit = blk('<style>.s50fit{display:none}.js .s50fit{display:block}.s50fitq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px !important}'
+ '.s50fitq fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;background:#fff}.s50fitq legend{font-weight:700;font-size:16px;padding:0 6px}'
+ '.s50fitq label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:16px;cursor:pointer}.s50fitq input{width:20px;height:20px;margin:0}'
+ '.s50fitr{display:grid;gap:12px;margin-top:18px;max-width:900px !important}.s50fitr article{border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:0 10px 10px 0;padding:14px 18px;background:#fff}'
+ '.s50fitr h3{margin:0 0 4px !important;font-size:20px !important}.s50fitr p{margin:0 0 4px;font-size:16px}.s50fitr .sc{font-weight:700}.s50fitr ul{margin:6px 0 0;padding-left:20px;font-size:15px}'
+ '@media (max-width:760px){.s50fitq{grid-template-columns:1fr}}</style>'
+ '<div class="s50fit"><h2 id="which-fits">Which village fits the home you want?</h2>' + stamp('MetroList resales, Nov 1, 2025 to Oct 31, 2026. City of Folsom building report as of Nov 1, 2026') +
+ '<p>Four questions about the home. The answers rank the four neighborhoods that had resales, using the numbers on this page.</p>'
+ '<div class="s50fitq">' +
+ _fq(1, "Price", [("low", "Under $800,000"), ("mid", "$800,000 to $950,000"), ("high", "Over $950,000"), ("any", "No preference")]) +
+ _fq(2, "Stories", [("one", "One story"), ("two", "Two stories"), ("any", "No preference")]) +
+ _fq(3, "HOA dues", [("none", "I would rather not have them"), ("ok", "Fine with me"), ("any", "No preference")]) +
+ _fq(4, "New or resale", [("new", "New from a builder"), ("resale", "A resale"), ("any", "No preference")]) +
+ f'</div><div class="s50fitr" aria-live="polite" data-fit=\'{json.dumps([list(x) for x in _FIT])}\'></div>'
+ '<p class="note">This ranks neighborhoods by the homes that resold there. It is a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city's report does not break out new building for Regency alone, so it is not counted as new here.</p></div>')
+QUEUE["/south-of-50/villages/"]["sections"] += _fit
+_JS3 = ('<script data-s50>document.documentElement.classList.add("js");document.addEventListener("DOMContentLoaded",function(){var d=document;'
+ 'var w=d.querySelector(".s50why");if(w){var P=JSON.parse(w.getAttribute("data-paths")),cards=d.querySelectorAll(".s50cards a.seg-card"),note=w.querySelector(".s50whyn");'
+ 'function slug(h){var p=h.replace(/[#?].*$/,"").replace(/index\\.html$/,"").replace(/\\/+$/,"").split("/");return p[p.length-1]}'
+ 'function pick(k){var n=0;cards.forEach(function(c){var on=!k||P[k].indexOf(slug(c.getAttribute("href")))>-1;c.classList.toggle("off",!on);if(on)n++});'
+ 'w.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",!!k&&b.getAttribute("data-p")===k)});note.textContent=k?("Showing "+n+" pages for you. Tap Show everything to see all of them."):"";try{localStorage.setItem("s50why",k)}catch(e){}}'
+ 'w.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-p"))})});var sv="";try{sv=localStorage.getItem("s50why")||""}catch(e){}if(sv&&P[sv])pick(sv)}'
+ 'var fr=d.querySelector(".s50fitr");if(fr){var F=JSON.parse(fr.getAttribute("data-fit"));function m(v){return"$"+Math.round(v).toLocaleString("en-US")}'
+ 'function val(n){var e=d.querySelector("input[name=fit"+n+"]:checked");return e?e.value:"any"}'
+ 'function fit(){var a=[val(1),val(2),val(3),val(4)],asked=a.filter(function(x){return x!=="any"}).length,out=F.map(function(v){var s=0,why=[],med=v[1],ss=v[2],n=v[3],hoa=v[4],bld=v[5];'
+ 'if(a[0]!=="any"){var ok=a[0]==="low"?med<800000:a[0]==="mid"?(med>=800000&&med<=950000):med>950000;if(ok){s++;why.push("The median resale price is in your range")}}'
+ 'if(a[1]==="one"&&ss/n>=0.4){s++;why.push(ss+" of "+n+" resales were single-story")}if(a[1]==="two"&&ss/n<0.6){s++;why.push((n-ss)+" of "+n+" resales had more than one story")}'
+ 'if(a[2]==="none"&&!hoa){s++;why.push("Few resales carried HOA dues")}if(a[2]==="ok"&&hoa){s++;why.push("Median HOA dues $"+hoa+" a month")}'
+ 'if(a[3]==="new"&&bld){s++;why.push("Homes are still being built here")}if(a[3]==="resale"){s++;why.push(n+" resales in 12 months")}'
+ 'return{v:v,s:s,why:why}});out.sort(function(x,y){return y.s-x.s||y.v[3]-x.v[3]});'
+ 'fr.innerHTML=out.map(function(o){var v=o.v;return"<article><h3>"+v[0]+"</h3>"+(asked?"<p class=\\"sc\\">Fits "+o.s+" of your "+asked+" answer"+(asked>1?"s":"")+"</p>":"")+"<p>"+v[6]+" Median resale price "+m(v[1])+"."+"</p>"+(o.why.length?"<ul><li>"+o.why.join("</li><li>")+"</li></ul>":"")+"<p><a class=\\"fs\\" href=\\""+v[7]+"\\">See the numbers &rarr;</a></p></article>"}).join("")}'
+ 'd.querySelectorAll(".s50fitq input").forEach(function(i){i.addEventListener("change",fit)});fit()}'
+ '});</script>')
+QUEUE["/south-of-50/villages/"]["sections"] += _JS3
+QUEUE["/south-of-50/"]["sections"] += _JS3
+
 # ---- photos used with the owner's written yes (see the permissions log in the project)
 def perm_photo(path, hid, fn, w, h, alt, cap):
     d = QUEUE[path]; s = d["sections"]
@@ -2009,7 +2066,34 @@ _JS = ('<script data-s50>(function(){var d=document;d.documentElement.classList.
 _ov = QUEUE["/south-of-50/"]
 _ov["sections"] += _explore + _calc
 _s = _ov["sections"]; _a0 = _s.index('<h2 id="how-fast">'); _f0 = _s.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg"', _a0); _f1 = _s.index('</figure>', _f0) + 9
-_ov["sections"] = _s[:_f0] + _slider + _s[_f1:]
+_YRS = [("2012", "June 28, 2012", "Five months after the annexation vote. Grass and oak woodland, and no streets."),
+        ("2014", "June 21, 2014", "Two years on. The land is still open."),
+        ("2016", "June 20, 2016", "Still no streets in the photo. The city issued the first home building permit the next year, in 2017."),
+        ("2018", "July 14, 2018", "The first streets and graded lots show up east of East Bidwell Street. The first home was occupied this year."),
+        ("2020", "June 17, 2020", "Whole neighborhoods now stand east of East Bidwell Street."),
+        ("2022", "June 21, 2022", "Building reaches north toward the freeway and west across East Bidwell Street. White Rock Road reopened as a four-lane expressway that October.")]
+_grow = ('<style>.s50gr{max-width:none !important;margin:18px 0 0}.s50gr figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#ddd}.s50gr img{display:block;width:100%;height:auto}'
+ '.s50grb{display:none;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}.js .s50grb{display:flex}.s50grb button{font:inherit;font-size:16px;font-weight:700;min-height:46px;min-width:64px;padding:0 12px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums}'
+ '.s50grb button.on{background:var(--ink);color:#fff}.s50grb .play{background:var(--yel);border-color:var(--ink)}.s50grc{margin:12px 0 0;font-size:17px;min-height:3.2em}.s50grc b{display:block}'
+ '.js .s50grl{display:none}.s50grl{margin:12px 0 0;padding-left:20px;font-size:16px}</style>'
+ '<div class="s50gr" id="s50gr" data-y=\'' + json.dumps([list(y) for y in _YRS]).replace("'", "&#39;") + '\'>'
+ '<figure><img id="s50gri" src="/south-of-50/south-of-50-aerial-2022-s.jpg" width="1200" height="960" loading="lazy" alt="Aerial photo of Folsom south of Highway 50 on June 21, 2022. Streets and homes fill the land east of East Bidwell Street."></figure>'
+ '<div class="s50grb" role="group" aria-label="Pick a year"><button type="button" class="play" aria-label="Play all six years">&#9654; Play</button>' + ''.join(f'<button type="button" data-i="{i}">{y[0]}</button>' for i, y in enumerate(_YRS)) + '</div>'
+ '<p class="s50grc" aria-live="polite"><b>June 21, 2022</b>' + _YRS[5][2] + '</p>'
+ '<ol class="s50grl">' + ''.join(f'<li><strong>{y[1]}.</strong> {y[2]}</li>' for y in _YRS) + '</ol></div>'
+ f'<p class="s50src">Six public aerial photos of the same land, two years apart. Highway 50 runs across the top and East Bidwell Street down the middle. Photos: USDA National Agriculture Imagery Program, public domain, from the {a("https://planetarycomputer.microsoft.com/dataset/naip", "Microsoft Planetary Computer")} and the {a(S["naip"], "U.S. Geological Survey")}.</p>')
+_ov["sections"] = _s[:_f0] + _grow + _s[_f1:]
+_JSG = ('<script data-s50>document.documentElement.classList.add("js");document.addEventListener("DOMContentLoaded",function(){var d=document,g=d.getElementById("s50gr");if(!g)return;'
+ 'var Y=JSON.parse(g.getAttribute("data-y")),im=d.getElementById("s50gri"),cap=g.querySelector(".s50grc"),bs=g.querySelectorAll("button[data-i]"),pl=g.querySelector(".play"),t=null,base=im.getAttribute("src").replace(/2022-s\\.jpg$/,"");'
+ 'function show(i){var y=Y[i];im.src=base+y[0]+"-s.jpg";im.alt="Aerial photo of Folsom south of Highway 50 on "+y[1]+". "+y[2];cap.innerHTML="<b>"+y[1]+"</b>"+y[2];bs.forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-i")===i)})}'
+ 'function stop(){if(t){clearInterval(t);t=null;pl.innerHTML="&#9654; Play"}}'
+ 'bs.forEach(function(b){b.addEventListener("click",function(){stop();show(+b.getAttribute("data-i"))})});'
+ 'pl.addEventListener("click",function(){if(t){stop();return}Y.forEach(function(y){var p=new Image();p.src=base+y[0]+"-s.jpg"});var i=0;show(0);pl.innerHTML="&#10073;&#10073; Pause";t=setInterval(function(){i++;if(i>=Y.length){stop();return}show(i)},1600)});show(5)});</script>')
+_ov["sections"] += _JSG
+# the two-photo drag slider moves to the History page
+_h = QUEUE["/south-of-50/history/"]; _hs = _h["sections"]
+_hf0 = _hs.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg"'); _hf1 = _hs.index('</figure>', _hf0) + 9
+_h["sections"] = _hs[:_hf0] + _INTER_CSS + _slider + _hs[_hf1:] + ('<script data-s50>document.addEventListener("DOMContentLoaded",function(){var ba=document.getElementById("s50ba");if(ba){var r=ba.querySelector("input");r.addEventListener("input",function(){ba.style.setProperty("--p",r.value+"%")})}});</script>')
 # ---- page search, section chips and the two-community compare
 _FILT_CSS = ('<style>main [hidden]{display:none !important}.s50filt{display:none}.js .s50filt{display:block}.s50filt h2{margin-bottom:8px}.s50filt label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}'
  '.s50filt input{width:100%;max-width:520px;font:inherit;font-size:17px;padding:11px 14px;border:1.5px solid #bbb;border-radius:8px;min-height:48px;background:#fff}'
@@ -2075,6 +2159,7 @@ place("/south-of-50/whats-built/", ["fire-station-34"], "schools-parks-and-safet
 place("/south-of-50/schools/", ["granite-springs"], "what-opens-when")
 place("/south-of-50/villages/", ["villages-on-the-way", "what-sold"], "carr-trust")
 place("/south-of-50/villages/", ["compare"], "what-sold")
+place("/south-of-50/villages/", ["which-fits"], "compare")
 place("/south-of-50/", ["what-sold"], "what-it-costs")
 place("/south-of-50/", ["explore"], "by-the-numbers")
 place("/south-of-50/", ["monthly-update"], "latest")
