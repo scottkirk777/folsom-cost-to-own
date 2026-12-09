@@ -519,7 +519,7 @@ built_sections = blk(
   (a("https://ace.fcusd.org/", "Alder Creek Elementary"), "4545 Old Ranch Way", a(S["fcusd"], "FCUSD")),
   ("Prospector Park, 11.8 acres, open since December 2024", "4578 Sparrow Dr", a(S["park"], "ABC10")),
   ("Mangini Ranch trails, about three miles, open since Oct 28, 2026", "Start at Prospector Park", a(S["ft_trails"], "Folsom Times")),
-  ("Fire Station 34, opened Sept 26, 2024", "3255 Westwood Dr", a(S["fs34"], "City of Folsom"))], cls="s50stk") +
+  ("Fire Station 34, opened Sept 26, 2024", "3255 Westwood Dr", a(S["fs34"], "City of Folsom") + ". Date from " + a(S["park"], "ABC10"))], cls="s50stk") +
  '<p>Middle school students go to Folsom Middle and high school students go to Folsom High, both north of 50, until new campuses open. The school district plans a third elementary school, Rocky Ridge, for 2028. Its dates depend on home sales and funding.</p>'
  f'<p class="s50src">Source: {a(S["fcusd"], "Folsom Cordova Unified School District, Folsom Ranch page")}.</p>') + blk(
  '<h2 id="health-care-shops-and-services">Health care, shops and services</h2>' +
@@ -609,7 +609,7 @@ dir_sections = blk(
   ("Mangini Ranch trails", "About three miles of paved trail, open since Oct 28, 2026. Start at Prospector Park", a(S["ft_trails"], "Folsom Times")),
   ("Jackrabbit Hill Park", "Planned. Empire Ranch Rd at Mangini Pkwy. City target is July 2028", a(S["projinfo"], "City of Folsom")),
   ("City parks and trails projects", "The city's running list, with schedules", a(S["projinfo"], "City of Folsom")),
-  ("Fire Station 34", "Opened Sept 26, 2024. 3255 Westwood Dr", a(S["fs34"], "City of Folsom")),
+  ("Fire Station 34", "Opened Sept 26, 2024. 3255 Westwood Dr", a(S["fs34"], "City of Folsom") + ". Date from " + a(S["park"], "ABC10")),
   ("Police records counter", "At Fire Station 34. Tuesday to Thursday, 8 a.m. to noon", a("https://www.folsom.ca.us/Home/Components/News/News/4122/211", "City of Folsom"))])) + blk(
  '<h2 id="community">Community</h2>' +
  dtable("Churches and groups", [
@@ -1544,7 +1544,7 @@ _v["sections"] = _v["sections"].replace('The city report lists them by phase num
 assert "18,000 square foot clubhouse" in _v["sections"]
 _wb = QUEUE["/south-of-50/whats-built/"]
 _wb["sections"] += blk('<h2 id="fire-station-34">Fire Station 34</h2>'
- '<p>Fire Station 34 is at 3255 Westwood Drive. It is the city\'s sixth fire station and the first one south of the freeway. The city broke ground on June 29, 2023 and built it in about 14 months. It opened on Sept 26, 2024.</p>'
+ '<p>Fire Station 34 is at 3255 Westwood Drive. It is the city\'s sixth fire station and the first one south of the freeway. The city broke ground on June 29, 2023 and built it in about 15 months. It opened on Sept 26, 2024.</p>'
  f'<p class="s50src">Sources: {a(S["fs34abc"], "ABC10")}. {a(S["fs34"], "City of Folsom")}.</p>')
 _h = QUEUE["/south-of-50/history/"]
 _h["sections"] = _h["sections"].replace('<p class="s50src">Sources: ' + a(S["pasp"], "Folsom Plan Area Specific Plan, on file with Sacramento LAFCO"),
