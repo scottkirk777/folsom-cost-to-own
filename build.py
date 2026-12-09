@@ -1329,7 +1329,7 @@ SRC = [("City of Folsom", [
   ("Aerojet Area 40 page", "The 75 acre cleanup site at the southwest corner", S["area40"]),
   ("Corporation yard news item, June 2026", "The 36 acre yard site south of the Connector", S["corpyard"]),
   ("Parks and trails current project information", "Jackrabbit Hill Park, trail projects, Area 40 park plans", S["projinfo"]),
-  ("Park planning page", "How Prospector Park was named and built", S["parkplan"])]),
+  ("Park planning page", "How Prospector Park was named and built. Read Dec 3, 2026. The city has since taken that page down, so this link goes to its Prospector Park page", "https://www.folsom.ca.us/Home/Components/FacilityDirectory/FacilityDirectory/128/375")]),
  ("Schools", [
   ("Folsom Cordova Unified School District, Folsom Ranch page", "Schools serving the area and tentative opening dates", S["fcusd"])]),
  ("Other agencies", [
@@ -1582,7 +1582,7 @@ _p["sections"] += blk('<h2 id="jackrabbit-hill-park">Next park: Jackrabbit Hill 
  '<h2 id="prospector-park">How Prospector Park got here</h2>'
  '<p>Prospector Park was Neighborhood Park 3 on the plan. The City Council approved the name in January 2022, after two public calls for names in fall 2021. The city says it honors the prospectors who came here in the Gold Rush.</p>'
  '<p>The council approved the park plan in October 2021. Bids came in March 2023, KYA Services built it, and the city says it opened in December 2024. It has a play area, a multi-use field, dog parks, and tennis, volleyball and basketball courts.</p>'
- f'<p class="s50src">Sources: {a(S["parkplan"], "City of Folsom, park planning")}. {a(S["projinfo"], "City of Folsom, current project information")}.</p>') + blk(
+ f'<p class="s50src">Sources: City of Folsom park planning page, read Dec 3, 2026 and since taken down. {a("https://www.folsom.ca.us/Home/Components/FacilityDirectory/FacilityDirectory/128/375", "City of Folsom, Prospector Park")}. {a(S["projinfo"], "City of Folsom, current project information")}.</p>') + blk(
  '<h2 id="trails">Trails, one by one</h2>' + stamp(f'City project page and Folsom Times, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
  table("Trail projects south of 50 and the links to it", ["Trail", "What it is", "Status"], [
   ("Mangini Ranch trails", "About three miles of paved, separated trail. Public access at Prospector Park", "Open. Ribbon cutting was Oct 28, 2026"),
@@ -2582,7 +2582,7 @@ _V2 = {
   ("For most of Folsom's history, Highway 50 was the south edge of town. The land past it sat outside the city limits. In 1999 the city started asking whether Folsom should grow there, and who should control it if it did.",
    "For most of Folsom's history, Highway 50 was the south edge of town. Everything past it was county land, outside the city limits. In 1999 the city started asking whether Folsom should grow there, and who should be in charge of it if it did."),
   ("One ranching name is still on the map. The city says the Russell name comes from a family that arrived in the Folsom area in the 1860s and built a large cattle operation.",
-   "One ranching name is still on the map. Russell Ranch is named for a family that came to the Folsom area in the 1860s and built a large cattle operation, according to the city."),
+   "One ranching name is still on the map. The Russells came to the Folsom area in the 1860s and went into the cattle business, according to the city."),
   ("Measure W went to Folsom voters in November 2004. It did more than say yes to annexation. It wrote seven conditions into the city charter, covering water, transportation, open space, schools, the development plan, public notice and how the measure is carried out. The city history page highlights three.",
    "Measure W went to Folsom voters in November 2004, and it did a lot more than say yes to annexation. It wrote seven conditions into the city charter. Three of them matter most to a homeowner."),
   ("Those rules still shape what you see south of 50. The second one is why the area has its own Mello-Roos districts. New homes pay for the new roads, water and schools.",
