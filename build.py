@@ -987,7 +987,7 @@ roads_sections = blk(
      ("2030", False, "White Rock Road, East Bidwell Street to Latrobe Road.", "The next phase. 2.5 miles, budgeted at $40 million. The agency says it still needs construction funding and anticipates it by 2030.")]) +
  f'<p class="s50src">Sources: {a(S["jpa"], "Capital SouthEast Connector JPA, project overview")}. {a(S["conn"], "Rancho Cordova Independent, Nov 3, 2022")}.</p>') + blk(
  '<h2 id="inside-the-area">Getting around inside the area</h2>'
- '<p><strong>Alder Creek Parkway</strong> runs most of the length of the area, alongside Highway 50. The city planned it as a dedicated transit corridor, so local trips have a way across that isn't the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.</p>'
+ '<p><strong>Alder Creek Parkway</strong> runs most of the length of the area, alongside Highway 50. The city planned it as a dedicated transit corridor, so local trips have a way across that is not the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.</p>'
  '<p>The plan calls the streets here complete streets, built for people walking and riding as well as driving. East Bidwell Street is the main way north across the freeway.</p>'
  f'<p class="s50src">Sources: {a(S["transport"], "City of Folsom, transportation and infrastructure")}.</p>') + blk(
  '<h2 id="who-pays">Who pays for the roads</h2>'
