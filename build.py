@@ -625,7 +625,7 @@ dir_sections = blk(
 
 _n = dir_sections.count('<tr') - dir_sections.count('<thead')
 _secs = re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', dir_sections)
-dir_sections = dir_sections.replace('<h2 id="homes-selling-now">', '<h2 id="whats-listed">What is listed</h2>' + tiles([(str(dir_sections.count('rel="noopener"')), "Outside links, each one opened and checked"), (str(len(_secs)), "Sections"), ("0", "Home-based businesses. They are left out"), (TODAY_TXT, "Last checked")]) +
+dir_sections = dir_sections.replace('<h2 id="homes-selling-now">', '<h2 id="whats-listed">What is listed</h2>' + tiles([(str(dir_sections.count('rel="noopener"')), "Outside links in the tables, each one opened and checked"), (str(len(_secs)), "Sections"), ("0", "Home-based businesses. They are left out"), (TODAY_TXT, "Last checked")]) +
   '<div class="s50cards">' + "".join(f'<a class="seg-card" href="#{i}"><strong>{t}</strong><span>Jump to this list.</span></a>' for i, t in _secs) + '</div></div></section><section class="blk"><div class="wrap narrow">\n<h2 id="homes-selling-now">', 1)
 dir_faqs = [
  ("What restaurants are south of 50 in Folsom?", "Capriotti's Sandwich Shop, Slice House by Tony Gemignani and Bento Box are open at The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway. More are announced for Alder Creek Marketplace, planned to open in fall 2027."),
@@ -1953,60 +1953,63 @@ def own_photo(path, hid, fn, w, h, alt, cap, sky):
     fig = (f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" width="{w}" height="{h}" loading="lazy" alt="{alt}">'
            f'<figcaption>{cap}</figcaption></figure>')
     d["sections"] = s[:k] + fig + s[k:]
-own_photo('/south-of-50/55-plus/', 'the-numbers', 'regency-at-folsom-ranch-entry.jpg', 1400, 646,
+own_photo('/south-of-50/55-plus/', 'the-numbers', 'regency-at-folsom-ranch-entry.jpg', 1200, 554,
           'Stone entry wall with the words Regency at Folsom Ranch in metal letters. Olive trees stand behind it and low green shrubs fill a planter in front.',
           'The Regency at Folsom Ranch entry.', 1)
-own_photo('/south-of-50/villages/', 'toll-brothers-phases', 'regency-at-folsom-ranch-entry-walk.jpg', 1400, 788,
+own_photo('/south-of-50/villages/', 'toll-brothers-phases', 'regency-at-folsom-ranch-entry-walk.jpg', 1200, 675,
           'A curved sidewalk leads past a stone wall that reads Regency at Folsom Ranch. Olive trees and green ground cover line the walk.',
           'The entry to Regency at Folsom Ranch.', 1)
-own_photo('/south-of-50/villages/', 'white-rock-springs-ranch', 'white-rock-entry-monument.jpg', 1400, 787,
+own_photo('/south-of-50/villages/', 'white-rock-springs-ranch', 'white-rock-entry-monument.jpg', 1200, 675,
           'A tall stone entry monument with a dark plaque that reads WR White Rock. A two-lane road curves past it on both sides, with homes on the hill to the left.',
           'The White Rock entry monument.', 1)
-own_photo('/south-of-50/villages/', 'apartments', 'atwell-at-folsom-ranch.jpg', 1400, 787,
+own_photo('/south-of-50/villages/', 'apartments', 'atwell-at-folsom-ranch.jpg', 1200, 675,
           'A brown sign on a stone base reads Atwell at Folsom Ranch. Three-story apartment buildings in white, gray and blue stand behind it.',
           'Atwell at Folsom Ranch apartments.', 1)
-own_photo('/south-of-50/villages/', 'apartments', 'mangini-place-apartments.jpg', 1400, 788,
+own_photo('/south-of-50/villages/', 'apartments', 'mangini-place-apartments.jpg', 1200, 675,
           'A cream monument sign on a stone base reads Mangini Place Apartments, St. Anton Communities. Three-story cream and green apartment buildings stand behind a metal fence.',
           'Mangini Place Apartments.', 0)
-own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-sign.jpg', 1400, 709,
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-sign.jpg', 1200, 608,
           'A brown sign with yellow letters reads Prospector Park, with the City of Folsom logo. It sits on a wire cage filled with river rock. A metal cutout of a gold miner kneels in front and the playground is behind.',
           'The Prospector Park sign.', 1)
-own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-playground.jpg', 1400, 788,
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-playground.jpg', 1200, 675,
           'The playground at Prospector Park. A gray tube slide comes down from a rope climbing tower. More climbing nets, a spinner and orange shade sails are behind it, with homes past the park.',
           'The playground at Prospector Park.', 1)
-own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-basketball-court.jpg', 1400, 788,
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-basketball-court.jpg', 1200, 675,
           'A blue and green basketball court at Prospector Park with a hoop on a black post. Fenced blue courts, benches and light poles are behind it.',
           'The basketball court at Prospector Park, with fenced courts behind it.', 1)
-own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-dredge-sculpture.jpg', 1400, 788,
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-dredge-sculpture.jpg', 1200, 675,
           'A rusted steel sculpture shaped like a gold dredge sits in a bed of river rock at Prospector Park. A wood rail fence runs around it and the playground slide is in the background.',
           'The gold dredge sculpture at Prospector Park.', 1)
-own_photo('/south-of-50/schools/', 'open-now', 'mangini-ranch-elementary.jpg', 1400, 724,
+own_photo('/south-of-50/schools/', 'open-now', 'mangini-ranch-elementary.jpg', 1200, 621,
           'The front of Mangini Ranch Elementary School. A tan and brown one-story building with the school name on the wall, a flagpole and a covered entry.',
           'Mangini Ranch Elementary School.', 1)
-own_photo('/south-of-50/schools/', 'open-now', 'alder-creek-elementary.jpg', 1400, 661,
+own_photo('/south-of-50/schools/', 'open-now', 'alder-creek-elementary.jpg', 1200, 567,
           'The front of Alder Creek Elementary School. A gray one-story building with the school name in black letters, a flagpole and a parking lot in front.',
           'Alder Creek Elementary School.', 0)
-own_photo('/south-of-50/whats-built/', 'fire-station-34', 'fire-station-34-street-view.jpg', 1400, 587,
+own_photo('/south-of-50/whats-built/', 'fire-station-34', 'fire-station-34-street-view.jpg', 1200, 503,
           'Folsom Fire Station 34 seen from across the street. A red building with three glass engine bay doors and a tower with the number 34. A two-story gray and stone wing is on the right.',
           'Fire Station 34 from the street.', 0)
-own_photo('/south-of-50/history/', 'before-the-plan', 'the-white-rocks.jpg', 900, 1216,
+own_photo('/south-of-50/history/', 'before-the-plan', 'the-white-rocks.jpg', 800, 1081,
           'A cluster of white quartz rocks on a grassy slope with homes on the ridge above. An interpretive sign titled The White Rocks stands in front.',
-          'The white rocks that gave White Rock Road its name, with the interpretive sign in front.', 1)
-own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'the-shops-at-folsom-ranch-sign.jpg', 1400, 787,
+          'The White Rocks, with the interpretive sign in front.', 1)
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'the-shops-at-folsom-ranch-sign.jpg', 1200, 675,
           'A brown monument sign reads The Shops at Folsom Ranch. Behind it are a covered patio and a building with a yellow Bento Box sign.',
           'The Shops at Folsom Ranch sign, with Bento Box behind it.', 0)
-own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'starbucks-the-shops-at-folsom-ranch.jpg', 1400, 583,
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'starbucks-the-shops-at-folsom-ranch.jpg', 1200, 500,
           'A one-story tan and stone building with a Starbucks sign and glass storefront. An empty parking lot is in front.',
           'Starbucks at The Shops.', 0)
-own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'capriottis-the-shops-at-folsom-ranch.jpg', 1400, 787,
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'capriottis-the-shops-at-folsom-ranch.jpg', 1200, 675,
           "A stone-faced corner storefront with a Capriotti's Sandwich Shop sign, tall windows and patio tables on the left.",
           "Capriotti's Sandwich Shop at The Shops.", 0)
-own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'golden-1-the-shops-at-folsom-ranch.jpg', 1400, 787,
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'golden-1-the-shops-at-folsom-ranch.jpg', 1200, 675,
           'A tan building with a Golden 1 Credit Union sign, a glass storefront and an ATM on the left. A patio and a second building are to the right.',
           'Golden 1 Credit Union at The Shops.', 0)
-own_photo('/south-of-50/health-care/', 'uc-davis-health', 'uc-davis-health-folsom-sign.jpg', 1400, 646,
+own_photo('/south-of-50/health-care/', 'uc-davis-health', 'uc-davis-health-folsom-sign.jpg', 1200, 554,
           'A long gray stone wall with white letters that read UC Davis Health Folsom Center for Health. A white shade structure stands behind it, with grass hills and homes in the distance.',
           'The UC Davis Health sign at the Folsom Center for Health.', 0)
+own_photo('/south-of-50/55-plus/', 'the-bill', 'regency-at-folsom-ranch-entry-walk.jpg', 1200, 675,
+          'A curved sidewalk leads past a stone wall that reads Regency at Folsom Ranch. Olive trees and green ground cover line the walk.',
+          'The walk at the Regency at Folsom Ranch entry.', 1)
 # ---- photos used with the owner's written yes (see the permissions log in the project)
 def perm_photo(path, hid, fn, w, h, alt, cap):
     d = QUEUE[path]; s = d["sections"]
@@ -2248,13 +2251,13 @@ _MO = ('<style>.s50prog{position:fixed;left:0;top:0;height:4px;width:0;backgroun
  'var tick=0;function onS(){if(tick)return;tick=1;requestAnimationFrame(function(){tick=0;var h=d.documentElement.scrollHeight-w.innerHeight,y=w.scrollY||0;bar.style.width=(h>0?Math.min(100,y/h*100):0)+"%";top.classList.toggle("on",y>900)})}'
  'w.addEventListener("scroll",onS,{passive:true});onS();'
  # photos: wrap, settle in, tap to enlarge
- 'var lb;function shut(){if(!lb)return;var x=lb;lb=null;x.classList.remove("on");setTimeout(function(){x.remove()},260);d.removeEventListener("keydown",key)}function key(e){if(e.key==="Escape")shut()}'
+ 'var lb;var from;function shut(){if(!lb)return;var x=lb;lb=null;if(from&&from.focus)from.focus();x.classList.remove("on");setTimeout(function(){x.remove()},260);d.removeEventListener("keydown",key)}function key(e){if(e.key==="Escape")shut()}'
  'function open(img,cap){shut();lb=d.createElement("div");lb.className="s50lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Larger photo");'
  'var b=d.createElement("button");b.type="button";b.textContent="Close";var i=d.createElement("img");i.src=img.currentSrc||img.src;i.alt=img.alt;lb.appendChild(b);lb.appendChild(i);'
- 'if(cap){var p=d.createElement("p");p.textContent=cap;lb.appendChild(p)}lb.addEventListener("click",shut);d.body.appendChild(lb);d.addEventListener("keydown",key);requestAnimationFrame(function(){if(lb)lb.classList.add("on")});b.focus()}'
+ 'if(cap){var p=d.createElement("p");p.textContent=cap;lb.appendChild(p)}lb.addEventListener("click",shut);lb.addEventListener("keydown",function(e){if(e.key==="Tab"){e.preventDefault();b.focus()}});d.body.appendChild(lb);d.addEventListener("keydown",key);requestAnimationFrame(function(){if(lb)lb.classList.add("on")});b.focus()}'
  'var phs=[];[].forEach.call(m.querySelectorAll("figure.s50mapfig > img"),function(img){if(!/\\.jpe?g($|\\?)/i.test(img.getAttribute("src")||""))return;'
  'var s=d.createElement("span");s.className="mo-ph";s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-label","Enlarge photo: "+(img.alt||"").split(".")[0]);img.parentNode.insertBefore(s,img);s.appendChild(img);'
- 'var fc=s.parentNode.querySelector("figcaption"),cap=fc?fc.textContent:"";s.addEventListener("click",function(){open(img,cap)});s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(img,cap)}});phs.push(s)});'
+ 'var fc=s.parentNode.querySelector("figcaption"),cap=fc?fc.textContent:"";s.addEventListener("click",function(){from=s;open(img,cap)});s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();from=s;open(img,cap)}});phs.push(s)});'
  'if(calm||!io){phs.forEach(function(s){s.classList.add("mo-on")});return}'
  # reveal on scroll
  'var vh=w.innerHeight,els=[].slice.call(m.querySelectorAll("section.blk h2, section.blk figure, .s50tile, .seg-card, section.blk details, .s50sub"));'
