@@ -1969,7 +1969,7 @@ _RATE = 1.19206901
 _NB = [("Regency at Folsom Ranch", 46, 736950, 1565.08, 286, 46), ("Russell Ranch", 32, 987500, 2941.60, 195, 13),
        ("Mangini Ranch", 16, 767500, 3330.36, 0, 4), ("White Rock Springs Ranch", 11, 922000, 4344.10, 120, 3)]
 _SRC_SALES = "MetroList resales, Nov 1, 2025 to Oct 31, 2026."
-_SRC_BILL = "One 2026-27 county tax bill per neighborhood, read Nov 4, 2026."
+_SRC_BILL = "Sample 2026-27 county tax bills, read Nov 4, 2026."
 def _f_median():
     mx = max(n[2] for n in _NB)
     return _chart("Median resale price in four South of 50 neighborhoods", [(n[0], n[2] / mx * 100, [(100, _INK)], f"<b>${n[2]:,}</b>, {n[1]} sales") for n in _NB],
@@ -2372,7 +2372,7 @@ _MO = ('<style>.s50prog{position:fixed;left:0;top:0;height:4px;width:0;backgroun
 _RES_OLD = "Regency is the 55 and over community, and every sale there was a single-story home. Russell Ranch had the highest median. Mangini Ranch had the lowest yearly cost, because few of its sales carried HOA dues."
 _RES_NEW = "A few things stand out. Regency is the 55 and over community, and every one of its 46 sales was a single-story. Russell Ranch had the highest median price. Mangini Ranch came out cheapest to own by the year, mostly because few of the homes that sold there had HOA dues."
 _NOTE_OLD = "These are sales on MetroList only. A new home bought straight from a builder often never goes on MetroList, so new-home sales are mostly not counted. Neighborhoods are matched from the MetroList subdivision field and assessor map pages, so treat each line as close, not exact. The yearly figure uses one real 2026-27 county tax bill per neighborhood. <a href=\"/method/\">See the method</a>."
-_NOTE_NEW = "A note on the numbers. These are MetroList sales, and a new home bought straight from a builder usually never goes on MetroList, so most new-home sales aren't in here. Each sale is matched to its neighborhood from the MetroList subdivision field and the assessor's map pages, so read each line as close, not exact. The yearly cost uses one real 2026-27 county tax bill per neighborhood. <a href=\"/method/\">Here's the method</a>."
+_NOTE_NEW = "These are MetroList resales. Most homes bought straight from a builder aren't in here. <a href=\"/method/\">Here's the method</a>."
 _VOICE = {
  "/south-of-50/": [
   ("<strong>It is Folsom's newest part of town, about 3,500 acres south of Highway 50.</strong> Builders and residents call it Folsom Ranch. The city calls it the Folsom Plan Area. 4,962 homes and apartments were finished as of Nov 1, 2026. Folsom broker Scott Kirk keeps this guide from city, school district and county records.",
@@ -2390,7 +2390,7 @@ _VOICE = {
   ("Every home south of 50 pays Mello-Roos. That is how the new roads, water lines and schools get paid for without billing the rest of Folsom. On sample 2026-27 bills, the district charges ran from $1,565 to $4,344 a year.",
    "Every home south of 50 pays Mello-Roos. That's how the new roads, water lines and schools get paid for without sending the bill to the rest of Folsom. On the sample 2026-27 bills, the district charges ran from $1,565 to $4,344 a year."),
   ("One real Sacramento County bill per neighborhood. Mello-Roos is set by home size and type, so a bigger or smaller home can pay more or less. The base tax rate south of 50 is 1.1921%, against 1.0831% north of 50.",
-   "That's one real Sacramento County bill per neighborhood. Mello-Roos depends on the size and type of home, so a bigger or smaller home can pay more or less. The base tax rate is a little higher down here too, 1.1921% against 1.0831% north of 50."),
+   "Those are sample bills, so a bigger or smaller home will pay more or less. The base tax rate is a little higher down here too, 1.1921% against 1.0831% north of 50."),
   ("Pick a neighborhood and type a price. The tool adds up the three yearly costs that come on top of the mortgage: property tax, Mello-Roos and district charges, and HOA dues.",
    "Pick a neighborhood and type in a price. It adds up the three yearly costs that sit on top of your mortgage: property tax, Mello-Roos and district charges, and HOA dues."),
   ("The price starts at the median resale price for the neighborhood. Change it to the home you are looking at.", "The price starts at the median resale price for that neighborhood. Change it to the home you're looking at."),
@@ -2414,9 +2414,9 @@ _VOICE = {
   ("A resale has things a new home does not. The yard is in. The window coverings are up. The buyer can move in when escrow closes and does not wait on construction. Put those in the listing.",
    "The good news is a resale has things a new home doesn't. The yard is in. The window coverings are up. And the buyer gets the keys when escrow closes instead of waiting on construction. Say all of that in the listing."),
   ("Every home south of 50 pays Mello-Roos. Buyers ask about it early, and many compare the monthly cost, not just the price. A seller who can show the real bill takes the guessing out of it.",
-   "Every home south of 50 pays Mello-Roos, and buyers know it. It's one of the first things they ask about. A lot of them aren't just comparing your price. They're comparing the monthly cost. So pull your actual tax bill before you list and have it ready. A real bill takes the guessing out of it."),
+   "Every home south of 50 pays Mello-Roos, and buyers know it. It's one of the first things they ask about. A lot of them aren't just comparing your price. They're comparing the monthly cost. So pull your tax bill before you list and have it ready. That takes the guessing out of it."),
   ("These are sample bills, one home in each neighborhood. Mello-Roos is set by home size and type, so your own bill can be higher or lower. Pull your 2026-27 county tax bill and have the district lines ready to hand to a buyer.",
-   "The table shows one sample bill from each neighborhood. Mello-Roos depends on the size and type of home, so yours could be higher or lower. Your 2026-27 county tax bill has the district lines on it. That's the page to hand a buyer."),
+   "These are sample bills, so yours could be higher or lower. Your own tax bill has the district lines on it. That's the page to hand a buyer."),
   (">Five things to do before you list</h2>", ">Five things I'd do before listing</h2>"),
   ("Know your Mello-Roos, your base tax and your HOA dues as one yearly number.", "Add up your Mello-Roos, your base property tax and your HOA dues. Know them as one yearly number."),
   ("Not the city. Your neighborhood, last 12 months, homes your size.", "Not Folsom as a whole. Your neighborhood, the last 12 months, homes about your size."),
@@ -2438,6 +2438,26 @@ for _pth, _prs in _VOICE.items():
         for _f in ("answer", "panel", "sections", "cta_p", "cta_h2"):
             if _o in _d[_f]: _hit += _d[_f].count(_o); _d[_f] = _d[_f].replace(_o, _n)
         if not _hit: print("VOICE MISS", _pth, _o[:70])
+# ---- said once, said short. Scott: "one real bill. never." and "the reader doesn't need everything explained." (Dec 8, 2026)
+_PLAIN = [
+ ("This is an estimate. The tax rate is the 2026-27 rate on bills south of 50. Mello-Roos and district charges come from one real bill per neighborhood and change with home size, type and phase. HOA dues are the median of the sales that had them. A new purchase can also bring a one-time supplemental tax bill. Consult your CPA for your own situation.",
+  "This is an estimate, and your own bill will be different. Consult your CPA for your own situation."),
+ (_NOTE_OLD, _NOTE_NEW),
+ (" The yearly cost uses one real 2026-27 county tax bill per neighborhood.", ""), (" The yearly figure uses one real 2026-27 county tax bill per neighborhood.", ""),
+ ("One real Sacramento County bill per neighborhood. Mello-Roos is set by home size and type, so a bigger or smaller home can pay more or less.", "These are sample bills, so a bigger or smaller home will pay more or less."),
+ ("One real Sacramento County bill per neighborhood.", "Sample bills, one per neighborhood."),
+ ("On one real 2026-27 county tax bill", "On a sample 2026-27 county tax bill"), ("on one real 2026-27 bill", "on a sample 2026-27 bill"),
+ ("one real 2026-27 county tax bill", "a sample 2026-27 county tax bill"), ("one real bill", "a sample bill"),
+ ("from real county tax bills", "from county tax bills"), ("come from real Sacramento County tax bills", "come from Sacramento County tax bills"), ("real 2026-27 county tax bills", "2026-27 county tax bills"),
+]
+def _plain(x):
+    if isinstance(x, str):
+        for _o, _n in _PLAIN: x = x.replace(_o, _n)
+        return x
+    if isinstance(x, (list, tuple)): return type(x)(_plain(v) for v in x)
+    return x
+for _d in QUEUE.values():
+    for _f in ("title", "desc", "answer", "facts", "panel", "sections", "faqs", "cta_p"): _d[_f] = _plain(_d[_f])
 for _p in QUEUE.values(): _p["sections"] += _MO
 for _p in QUEUE.values():
     render(**_p)
