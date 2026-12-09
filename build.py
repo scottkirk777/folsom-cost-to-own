@@ -987,7 +987,7 @@ roads_sections = blk(
      ("2030", False, "White Rock Road, East Bidwell Street to Latrobe Road.", "The next phase. 2.5 miles, budgeted at $40 million. The agency says it still needs construction funding and anticipates it by 2030.")]) +
  f'<p class="s50src">Sources: {a(S["jpa"], "Capital SouthEast Connector JPA, project overview")}. {a(S["conn"], "Rancho Cordova Independent, Nov 3, 2022")}.</p>') + blk(
  '<h2 id="inside-the-area">Getting around inside the area</h2>'
- '<p><strong>Alder Creek Parkway</strong> runs most of the length of the area, alongside Highway 50. The city planned it as a dedicated transit corridor, so local trips have a way across that is not the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.</p>'
+ '<p><strong>Alder Creek Parkway</strong> runs most of the length of the area, alongside Highway 50. The city planned it as a dedicated transit corridor, so local trips have a way across that isn't the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.</p>'
  '<p>The plan calls the streets here complete streets, built for people walking and riding as well as driving. East Bidwell Street is the main way north across the freeway.</p>'
  f'<p class="s50src">Sources: {a(S["transport"], "City of Folsom, transportation and infrastructure")}.</p>') + blk(
  '<h2 id="who-pays">Who pays for the roads</h2>'
@@ -2529,7 +2529,7 @@ _V2 = {
   ("Resale and cost figures exist for four neighborhoods. The Toll Brothers column shows Regency at Folsom Ranch, the part with resales. Consult your CPA for your own situation.",
    "Only four neighborhoods have resales to compare. For Toll Brothers, that's Regency. Consult your CPA for your own situation."),
   ("Four questions about the home. The answers rank the four neighborhoods that had resales, using the numbers on this page.", "Answer four questions about the home you want. It ranks the four neighborhoods that had resales."),
-  ("This ranks neighborhoods by the homes that resold there. It's a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city report doesn't break out new building for Regency alone, so it is not counted as new here.",
+  ("This ranks neighborhoods by the homes that resold there. It's a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city report doesn't break out new building for Regency alone, so it isn't counted as new here.",
    "It's a starting point, not advice. Prices are for resales, so a new home from a builder can cost more or less. Regency is 55 and over, with its own age rules."),
   ("Builders change what is for sale week to week. A builder not in the second table may still have homes for sale.", "What's for sale changes week to week, so a builder who isn't in the second table may still have homes."),
   ("Woodside Homes also sells in Broadstone Estates, as The Trails. The city report lists all 81 lots there under Shawood, so Woodside isn't counted above.", "Woodside Homes sells in Broadstone Estates too, as The Trails. The city puts all 81 lots there under Shawood, so Woodside isn't in the count above."),
@@ -2615,7 +2615,7 @@ _V2.update({
   ("The city says two existing and two proposed interchanges will serve the area, and names Empire Ranch and Oak Avenue Parkway as the proposed ones. Neither has an opening date.", "The two proposed interchanges are Empire Ranch and Oak Avenue Parkway. Neither one has an opening date."),
   ("White Rock Road is the south edge of the area. It's being rebuilt, piece by piece, as part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills.",
    "White Rock Road is the south edge of the area, and it's being rebuilt a piece at a time. It's part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills."),
-  ("The city planned it as a dedicated transit corridor, so local trips have a way across that is not the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.",
+  ("The city planned it as a dedicated transit corridor, so local trips have a way across that isn't the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.",
    "The city planned it as a transit corridor, so you can get across the area without getting on the freeway. It's meant to tie into light rail someday, with local bus routes inside the area."),
   ("The landowners and the new neighborhoods do. Measure W says residents north of Highway 50 may not be charged fees for the new transportation work that serves the area. The city says Plan Area landowners are funding the improvements.",
    "The landowners and the new neighborhoods do. Under Measure W, people north of Highway 50 can't be charged for the road work that serves this area."),
