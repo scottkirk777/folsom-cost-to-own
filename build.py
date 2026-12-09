@@ -1950,9 +1950,8 @@ def own_photo(path, hid, fn, w, h, alt, cap, sky):
     d = QUEUE[path]; s = d["sections"]
     if f'<h2 id="{hid}">' not in s: print('NO SECTION', path, hid); return
     a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
-    note = ' The sky color was edited.' if sky else ''
     fig = (f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" width="{w}" height="{h}" loading="lazy" alt="{alt}">'
-           f'<figcaption>{cap} Photo: Scott Kirk, Dec 8, 2026.{note}</figcaption></figure>')
+           f'<figcaption>{cap}</figcaption></figure>')
     d["sections"] = s[:k] + fig + s[k:]
 own_photo('/south-of-50/55-plus/', 'the-numbers', 'regency-at-folsom-ranch-entry.jpg', 1400, 788,
           'Stone entry wall with the words Regency at Folsom Ranch in metal letters. Olive trees stand behind it and low green shrubs fill a planter in front.',
