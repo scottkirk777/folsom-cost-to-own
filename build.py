@@ -2374,6 +2374,82 @@ _MO = ('<style>.s50prog{position:fixed;left:0;top:0;height:4px;width:0;backgroun
  'var g=d.getElementById("s50gr"),pl=g&&g.querySelector(".play");if(pl){var go=new IntersectionObserver(function(es){if(es[0].isIntersecting){go.disconnect();if(!g.dataset.touched)pl.click()}},{threshold:.6});go.observe(g);'
  'g.addEventListener("pointerdown",function(){g.dataset.touched="1"},true)}'
  '});</script>')
+# ---- photo page, rings, pull lines and a left-to-right timeline (Dec 8, 2026)
+_GAL = [  # file, alt, caption, link
+ ("the-shops-at-folsom-ranch-sign.jpg", "The Shops at Folsom Ranch monument sign, with a covered patio and shops behind it.", "The Shops at Folsom Ranch", "/south-of-50/shopping-and-dining/"),
+ ("capriottis-the-shops-at-folsom-ranch.jpg", "The Capriotti's Sandwich Shop storefront at The Shops.", "Capriotti's Sandwich Shop", "/south-of-50/shopping-and-dining/"),
+ ("starbucks-the-shops-at-folsom-ranch.jpg", "A one-story tan and stone Starbucks building at The Shops.", "Starbucks", "/south-of-50/shopping-and-dining/"),
+ ("golden-1-the-shops-at-folsom-ranch.jpg", "The Golden 1 Credit Union branch at The Shops.", "Golden 1 Credit Union", "/south-of-50/shopping-and-dining/"),
+ ("uc-davis-health-folsom-sign.jpg", "The UC Davis Health Folsom Center for Health sign on a long stone wall.", "UC Davis Health", "/south-of-50/health-care/"),
+ ("fire-station-34-street-view.jpg", "Folsom Fire Station 34, a red building with glass engine bay doors.", "Fire Station 34", "/south-of-50/whats-built/#fire-station-34"),
+ ("mangini-ranch-elementary.jpg", "The front of Mangini Ranch Elementary School.", "Mangini Ranch Elementary", "/south-of-50/schools/"),
+ ("alder-creek-elementary.jpg", "The front of Alder Creek Elementary School.", "Alder Creek Elementary", "/south-of-50/schools/"),
+ ("prospector-park-sign.jpg", "The Prospector Park sign on a base of river rock.", "Prospector Park", "/south-of-50/parks-and-trails/"),
+ ("prospector-park-playground.jpg", "The playground at Prospector Park, with a tube slide and shade sails.", "The playground at Prospector Park", "/south-of-50/parks-and-trails/"),
+ ("prospector-park-basketball-court.jpg", "A blue and green basketball court at Prospector Park.", "The courts at Prospector Park", "/south-of-50/parks-and-trails/"),
+ ("prospector-park-dredge-sculpture.jpg", "A rusted steel sculpture shaped like a gold dredge at Prospector Park.", "The dredge sculpture at Prospector Park", "/south-of-50/parks-and-trails/"),
+ ("regency-at-folsom-ranch-entry.jpg", "The stone entry wall at Regency at Folsom Ranch.", "Regency at Folsom Ranch", "/south-of-50/55-plus/"),
+ ("regency-at-folsom-ranch-entry-walk.jpg", "A curved sidewalk past the Regency at Folsom Ranch entry wall.", "The walk at the Regency entry", "/south-of-50/55-plus/"),
+ ("white-rock-entry-monument.jpg", "A stone White Rock entry monument where a two-lane road splits.", "The White Rock entry monument", "/south-of-50/villages/"),
+ ("atwell-at-folsom-ranch.jpg", "The Atwell at Folsom Ranch sign in front of apartment buildings.", "Atwell at Folsom Ranch", "/south-of-50/villages/#apartments"),
+ ("mangini-place-apartments.jpg", "The Mangini Place Apartments sign on a stone base.", "Mangini Place Apartments", "/south-of-50/villages/#apartments"),
+ ("the-white-rocks.jpg", "White quartz rocks on a grass hillside, with an interpretive sign in front.", "The White Rocks", "/south-of-50/history/"),
+]
+_gal_html = ('<style>.s50gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:none !important;margin:8px 0 0}.s50gal figure{margin:0}'
+ '.s50gal img{aspect-ratio:3/2;object-fit:cover;height:auto}.s50gal figcaption{font-weight:600;color:var(--ink);font-size:15px}'
+ '@media(max-width:800px){.s50gal{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.s50gal{grid-template-columns:1fr}}</style>'
+ '<h2 id="photos">South of 50 in photos</h2><p>I took these on Dec 8, 2026. Tap any photo to open it big, or tap the name to go to that page.</p><div class="s50gal">' +
+ "".join(f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" loading="lazy" alt="{alt}"><figcaption><a href="{href}">{cap}</a></figcaption></figure>' for fn, alt, cap, href in _GAL) + '</div>')
+SUBNAV.append(("/south-of-50/photos/", "Photos"))
+page("/south-of-50/photos/",
+ "South of 50 in Photos: Folsom Ranch, December 2026",
+ "Eighteen photos of Folsom south of Highway 50, taken in December 2026: The Shops at Folsom Ranch, Prospector Park, the schools, Fire Station 34, Regency and more.",
+ "Photos", "South of 50 · Photos", "What does South of 50 look like?",
+ "<strong>Here are 18 photos I took on Dec 8, 2026.</strong> The shops, the park, both schools, the fire station, the clinic and the neighborhood entries. I'm Scott Kirk, a Folsom broker, and each photo links to the page about that place.",
+ ["<strong>Shops:</strong> The Shops at Folsom Ranch, on East Bidwell Street.", "<strong>Park:</strong> Prospector Park, next to Mangini Ranch Elementary.", "<strong>Schools:</strong> Mangini Ranch Elementary and Alder Creek Elementary."],
+ '<h2 id="at-a-glance">Jump to</h2><ul class="qlinks"><li><a href="/south-of-50/shopping-and-dining/">Shopping and dining</a></li><li><a href="/south-of-50/parks-and-trails/">Parks and trails</a></li><li><a href="/south-of-50/schools/">Schools</a></li><li><a href="/south-of-50/villages/">Villages</a></li></ul>',
+ blk(_gal_html, first=True),
+ pairs([("Where is The Shops at Folsom Ranch?", "On East Bidwell Street at Alder Creek Parkway, just south of Highway 50 in Folsom."),
+        ("Where is Prospector Park?", "At 4578 Sparrow Drive in Folsom, next to Mangini Ranch Elementary School.")]),
+ CTA_H2, CTA_P, btn2=("#photos", "See the photos"))
+_X_CSS = ('<style>.s50rings{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center;margin:22px 0 4px;max-width:none !important}.s50ring{display:flex;align-items:center;gap:16px}'
+ '.s50ring svg{width:120px;height:120px;flex:none}.s50ring .trk{fill:none;stroke:var(--line);stroke-width:13}.s50ring .arc{fill:none;stroke:var(--yel);stroke-width:13;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:60px 60px}'
+ '.s50ring text{font-size:27px;font-weight:800;fill:currentColor;text-anchor:middle;dominant-baseline:central;letter-spacing:-.02em}.s50ring p{margin:0;font-size:16px;line-height:1.4;max-width:24ch}.s50ring p b{display:block;font-size:18px}'
+ '.s50pullw{padding:34px 0;border-top:1px solid var(--line)}.s50pull{font-size:clamp(26px,4.2vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin:0;padding-left:20px;border-left:6px solid var(--yel);max-width:22ch}'
+ '.s50hz{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;margin:18px 0 4px;max-width:none !important;-webkit-overflow-scrolling:touch}'
+ '.s50hz article{flex:0 0 230px;scroll-snap-align:start;border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.s50hz article.key{border-top-color:var(--yel)}'
+ '.s50hz img{display:block;width:100%;height:120px;object-fit:cover}.s50hz .ph{height:120px;background:var(--stone);display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;letter-spacing:-.03em;color:#c9c6bb}'
+ '.s50hz div.t{padding:12px 14px 16px}.s50hz b{display:block;font-size:24px;letter-spacing:-.02em}.s50hz p{margin:4px 0 0;font-size:15px;line-height:1.4}.s50hzn{font-size:14px;color:var(--mute);margin:0}</style>')
+def _ring(pct, big, sub):
+    c = 2 * 3.14159265 * 47
+    return (f'<div class="s50ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="47"/><circle class="arc" cx="60" cy="60" r="47" stroke-dasharray="{c * pct / 100:.1f} {c:.1f}"/>'
+            f'<text x="60" y="61">{round(pct)}%</text></svg><p><b>{big}</b>{sub}</p></div>')
+def _rings(aria, items): return f'<div class="s50rings" role="img" aria-label="{aria}">' + "".join(_ring(*i) for i in items) + '</div>'
+def _pull(path, hid, line):
+    d = QUEUE[path]; s = d["sections"]; k = s.find(f'<h2 id="{hid}">')
+    if k < 0: print("NO SECTION", path, hid); return
+    j = s.rfind('<section class="blk"', 0, k)
+    d["sections"] = s[:j] + f'<div class="s50pullw"><div class="wrap narrow"><p class="s50pull">{line}</p></div></div>' + s[j:]
+QUEUE["/south-of-50/"]["sections"] = _X_CSS + QUEUE["/south-of-50/"]["sections"]
+for _k in ("history", "selling", "parks-and-trails", "whats-built", "measure-w"): QUEUE[f"/south-of-50/{_k}/"]["sections"] = _X_CSS + QUEUE[f"/south-of-50/{_k}/"]["sections"]
+add_fig("/south-of-50/", "how-big", _rings("43 percent of the approved homes are finished, and 87 percent of the lots mapped so far",
+    [(4962 / 11461 * 100, "of the approved homes", "4,962 finished of 11,461 approved."), (4962 / 5719 * 100, "of the lots mapped so far", "4,962 finished of 5,719 mapped.")]))
+add_fig("/south-of-50/whats-built/", "homes-by-community", _rings("87 percent of the lots mapped so far are finished", [(4962 / 5719 * 100, "of mapped lots are finished", "4,962 of 5,719, by the city's Nov 1, 2026 report.")]))
+add_fig("/south-of-50/parks-and-trails/", "the-plan", _rings("30 percent of the area stays natural open space", [(30, "stays natural open space", "Over 1,000 acres, required by Measure W.")]))
+add_fig("/south-of-50/selling/", "what-sold", _rings("63 percent of resales were single-story", [(66 / 105 * 100, "of resales were single-story", "66 of 105 sales in 12 months.")]))
+_pull("/south-of-50/", "what-it-costs", "Every home south of 50 pays Mello-Roos.")
+_pull("/south-of-50/history/", "what-measure-w-required", "Voters said yes in 2004. The first family moved in 14 years later.")
+_pull("/south-of-50/selling/", "mello-roos", "A buyer who likes your house can also order a brand new one down the road.")
+_pull("/south-of-50/parks-and-trails/", "parks", "More than 1,000 acres stay open for good.")
+_pull("/south-of-50/whats-built/", "still-building", "4,962 homes and apartments finished. 227 more going up.")
+_pull("/south-of-50/measure-w/", "what-it-means-for-a-homeowner", "Measure W didn't approve a single house.")
+_HZ = [("2001", "The county commission says this is where Folsom will grow.", None, False), ("2004", "Folsom voters pass Measure W.", None, True),
+       ("2011", "The City Council adopts the plan.", None, False), ("2012", "The land is annexed. It's still open grassland.", "south-of-50-aerial-2012-s.jpg", True),
+       ("2017", "The first building permit for a home.", None, False), ("2018", "The first home is occupied.", "south-of-50-aerial-2018-s.jpg", True),
+       ("2022", "Four years of building, seen from above.", "south-of-50-aerial-2022-s.jpg", False)]
+add_fig("/south-of-50/history/", "the-short-version", '<h3>Twenty years, left to right</h3><div class="s50hz" tabindex="0" role="group" aria-label="Timeline from 2001 to 2022. Scroll sideways.">' + "".join(
+    f'<article{" class=key" if key else ""}>' + (f'<img src="/south-of-50/{im}" loading="lazy" alt="Aerial photo of the land south of Highway 50 in {yr}.">' if im else f'<div class="ph" aria-hidden="true">{yr[2:]}</div>') +
+    f'<div class="t"><b>{yr}</b><p>{tx}</p></div></article>' for yr, tx, im, key in _HZ) + '</div><p class="s50hzn">Swipe sideways. Aerial photos: USDA National Agriculture Imagery Program, public domain.</p>')
 # ---- voice pass. Same facts, written the way Scott talks. Old line on the left, new line on the right. (started Dec 8, 2026)
 _RES_OLD = "Regency is the 55 and over community, and every sale there was a single-story home. Russell Ranch had the highest median. Mangini Ranch had the lowest yearly cost, because few of its sales carried HOA dues."
 _RES_NEW = "A few things stand out. Regency is the 55 and over community, and every one of its 46 sales was a single-story. Russell Ranch had the highest median price. Mangini Ranch came out cheapest to own by the year, mostly because few of the homes that sold there had HOA dues."
@@ -2711,6 +2787,7 @@ _BN = {  # page: (file, alt, vertical focus, credit)
  "mello-roos-end": ("prospector-park-sign.jpg", "The Prospector Park sign on a base of river rock, with homes and the playground behind it.", "55%", ""),
  "55-plus": ("regency-at-folsom-ranch-entry.jpg", "The stone entry wall at Regency at Folsom Ranch, with olive trees behind it.", "60%", ""),
  "glossary": ("prospector-park-dredge-sculpture.jpg", "A rusted steel sculpture shaped like a gold dredge at Prospector Park.", "55%", ""),
+ "photos": ("prospector-park-playground.jpg", "The playground at Prospector Park, with a gray tube slide, rope climbing towers and orange shade sails.", "55%", ""),
  "sources": ("mangini-ranch-elementary.jpg", "The front of Mangini Ranch Elementary School, a tan and brown building with a flagpole.", "45%", ""),
 }
 def _band(path):
@@ -2761,7 +2838,7 @@ _tour = '<div class="s50tour">' + "".join(
     ("mangini-ranch-elementary.jpg", "Mangini Ranch Elementary School.", "Mangini Ranch Elementary", "/south-of-50/schools/"),
     ("alder-creek-elementary.jpg", "Alder Creek Elementary School.", "Alder Creek Elementary", "/south-of-50/schools/"),
     ("fire-station-34-street-view.jpg", "Folsom Fire Station 34.", "Fire Station 34", "/south-of-50/whats-built/#fire-station-34")]) + '</div>'
-add_fig("/south-of-50/", "where-it-is", '<h3>See it</h3><p>Tap a photo to open it big.</p>' + _tour)
+add_fig("/south-of-50/", "where-it-is", '<h3>See it</h3><p>Tap a photo to open it big. <a href="/south-of-50/photos/">See all 18 photos</a>.</p>' + _tour)
 for _pth, _d in QUEUE.items():
     _d["sections"] = _LOOK_CSS + _darken(_d["sections"])
 for _p in QUEUE.values(): _p["sections"] += _MO
