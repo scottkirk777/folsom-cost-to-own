@@ -1945,6 +1945,98 @@ _JS3 = ('<script data-s50>document.documentElement.classList.add("js");document.
 QUEUE["/south-of-50/villages/"]["sections"] += _JS3
 QUEUE["/south-of-50/"]["sections"] += _JS3
 
+# ---- charts for the pages that had no picture. Every number is already on the site in a table. (added Dec 8, 2026)
+_INK, _YEL, _GRY = "#1b1b1c", "#ffe100", "#9a988f"
+def _chart(aria, rows, key, cap, title):
+    """rows: (label, track width pct, [(seg pct of track, color)], value text)"""
+    out = f'<figure class="s50bars s50info" role="img" aria-label="{aria}"><p style="margin:0 0 10px;font-weight:700;font-size:18px">{title}</p>'
+    for lab, w, segs, val in rows:
+        out += (f'<div class="s50bar"><span class="lab">{lab}</span><span class="trk" style="width:{max(w,3):.1f}%">' +
+                "".join(f'<i style="width:{p:.1f}%;background:{c}"></i>' for p, c in segs) + f'</span><span class="val">{val}</span></div>')
+    k = "".join(f'<span><i style="background:{c}"></i>{t}</span>' for t, c in key)
+    return out + f'<figcaption class="s50key">{k}<span>{cap}</span></figcaption></figure>'
+def _line(aria, items, cap):
+    out = f'<figure class="s50bars s50info" role="img" aria-label="{aria}" style="padding-bottom:16px"><ol class="s50tl">'
+    for yr, txt, keyed in items:
+        out += f'<li{" class=key" if keyed else ""}><span class="yr">{yr}</span><span class="dot"></span><p>{txt}</p></li>'
+    return out + f'</ol><figcaption class="s50key"><span>{cap}</span></figcaption></figure>'
+def add_fig(path, hid, fig):
+    d = QUEUE[path]; s = d["sections"]
+    if f'<h2 id="{hid}">' not in s: print('NO SECTION', path, hid); return
+    a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
+    d["sections"] = s[:k] + fig + s[k:]
+_RATE = 1.19206901
+_NB = [("Regency at Folsom Ranch", 46, 736950, 1565.08, 286, 46), ("Russell Ranch", 32, 987500, 2941.60, 195, 13),
+       ("Mangini Ranch", 16, 767500, 3330.36, 0, 4), ("White Rock Springs Ranch", 11, 922000, 4344.10, 120, 3)]
+_SRC_SALES = "MetroList resales, Nov 1, 2025 to Oct 31, 2026."
+_SRC_BILL = "One 2026-27 county tax bill per neighborhood, read Nov 4, 2026."
+def _f_median():
+    mx = max(n[2] for n in _NB)
+    return _chart("Median resale price in four South of 50 neighborhoods", [(n[0], n[2] / mx * 100, [(100, _INK)], f"<b>${n[2]:,}</b>, {n[1]} sales") for n in _NB],
+                  [], _SRC_SALES, "Median resale price")
+def _f_story():
+    return _chart("Share of resales that were single-story in four South of 50 neighborhoods", [(n[0], 100, [(n[5] / n[1] * 100, _INK), (100 - n[5] / n[1] * 100, _YEL)], f"<b>{n[5]} of {n[1]}</b>") for n in _NB],
+                  [("Single-story", _INK), ("Two-story", _YEL)], _SRC_SALES, "How many resales were single-story")
+def _f_charges():
+    mx = max(n[3] for n in _NB)
+    rows = sorted(_NB, key=lambda n: n[3])
+    return _chart("Mello-Roos and district charges for a year on one sample bill in each of four South of 50 neighborhoods", [(n[0], n[3] / mx * 100, [(100, _INK)], f"<b>${n[3]:,.0f}</b> a year") for n in rows],
+                  [], _SRC_BILL, "Mello-Roos and district charges on one sample bill")
+def _f_stack(only=None):
+    rows = []; tot = {}
+    for n in _NB:
+        tax = round(n[2] * _RATE / 100); dist = round(n[3]); hoa = n[4] * 12; tot[n[0]] = (tax, dist, hoa, tax + dist + hoa)
+    mx = max(t[3] for t in tot.values())
+    for n in _NB:
+        if only and n[0] != only: continue
+        tax, dist, hoa, t = tot[n[0]]
+        rows.append((n[0], t / mx * 100 if not only else 100, [(tax / t * 100, _INK), (dist / t * 100, _YEL), (hoa / t * 100, _GRY)], f"<b>${t:,}</b> a year"))
+    return rows, tot
+def _f_year():
+    rows, _ = _f_stack()
+    return _chart("Yearly property tax, district charges and HOA dues at the median resale price in four South of 50 neighborhoods", rows,
+                  [("Property tax at 1.1921%", _INK), ("Mello-Roos and district charges", _YEL), ("HOA dues", _GRY)],
+                  "At each neighborhood's median resale price. Few Mangini Ranch sales had HOA dues, so none are counted there. " + _SRC_SALES + " " + _SRC_BILL, "What a year costs at the median price")
+def _f_anatomy():
+    rows, tot = _f_stack("Regency at Folsom Ranch"); tax, dist, hoa, t = tot["Regency at Folsom Ranch"]
+    rows = [("Property tax", tax / t * 100, [(100, _INK)], f"<b>${tax:,}</b>"), ("Mello-Roos and district charges", dist / t * 100, [(100, _YEL)], f"<b>${dist:,}</b>"),
+            ("HOA dues", hoa / t * 100, [(100, _GRY)], f"<b>${hoa:,}</b>"), ("Total for the year", 100, [(tax / t * 100, _INK), (dist / t * 100, _YEL), (hoa / t * 100, _GRY)], f"<b>${t:,}</b>")]
+    return _chart("The three parts of a year of ownership costs on a Regency at Folsom Ranch home at the median resale price of $736,950", rows,
+                  [("Property tax. On the county bill, 1.1921% of assessed value", _INK), ("Mello-Roos and district charges. On the county bill", _YEL), ("HOA dues. Billed by the association, $286 a month", _GRY)],
+                  "Example: Regency at Folsom Ranch at the median resale price of $736,950. " + _SRC_SALES + " " + _SRC_BILL, "Three terms, one year of costs")
+def _f_ends():
+    E = [("CFD 21, White Rock Springs Ranch", 2050), ("CFD 23, Area 1", 2052), ("CFD 23, Area 4", 2055), ("CFD 23, Area 7", 2056), ("CFD 18, area-wide", 2059)]
+    return _chart("The latest year the bonds end in the five South of 50 districts with an end date on file", [(n, (y - 2026) / (2059 - 2026) * 100, [(100, _INK)], f"By <b>{y}</b>") for n, y in E],
+                  [], "Each bar runs from 2026 to the Sept 1 date in the city's bond documents. The other districts have no end date in the documents found.", "When the bonds end, for the districts with a date on file")
+def _f_buildout():
+    fin, uc, appr = 4962, 227, 11461; rest = appr - fin - uc
+    return _chart("Homes finished, under construction and still to come out of the 11,461 the plan is approved for", [("South of 50", 100, [(fin / appr * 100, _INK), (uc / appr * 100, _YEL), (rest / appr * 100, "#d9d7cf")], f"<b>{fin:,}</b> of {appr:,}")],
+                  [(f"Finished, {fin:,}", _INK), (f"Under construction, {uc:,}", _YEL), (f"Still to come, {rest:,}", "#d9d7cf")], "City of Folsom building report as of Nov 1, 2026.", "How much of the plan is built")
+def _f_srcs():
+    K = [("City of Folsom", 18), ("Schools", 1), ("Other agencies", 19), ("News and company announcements", 31), ("Sacramento County and MetroList", 2)]
+    mx = max(k[1] for k in K)
+    return _chart("The 71 records behind this guide, counted by kind of source", [(n, c / mx * 100, [(100, _INK)], f"<b>{c}</b>") for n, c in K], [], "71 records in all.", "Records by kind of source")
+for _pth, _hid, _fig in [
+    ("/south-of-50/selling/", "what-sold", _f_median() + _f_story()),
+    ("/south-of-50/selling/", "mello-roos", _f_year()),
+    ("/south-of-50/mello-roos-end/", "by-district", _f_ends()),
+    ("/south-of-50/mello-roos-end/", "your-districts", _f_charges()),
+    ("/south-of-50/glossary/", "terms", _f_anatomy() + _f_year()),
+    ("/south-of-50/whats-coming/", "dated-openings", _line("Planned opening dates south of 50, from 2027 to 2033",
+        [("2027", "Safeway and Alder Creek Marketplace. Planned.", True), ("2028", "Rocky Ridge Elementary. Scheduled.", False),
+         ("2031", "Buffalo Creek High School. Tentative.", False), ("2033", "Prairie City Middle School. Tentative.", False)],
+        "Each date is a target set by the developer or the school district. The table has the source for each one.")),
+    ("/south-of-50/whats-coming/", "homes", _f_buildout()),
+    ("/south-of-50/measure-w/", "how-the-vote-went", _line("From the Measure W vote in 2004 to the annexation in 2012",
+        [("2004", "Folsom voters pass Measure W.", True), ("2011", "The City Council adopts the plan for the area.", False), ("2012", "LAFCO approves the annexation.", False)],
+        "City of Folsom and LAFCO records.")),
+    ("/south-of-50/measure-w/", "the-seven-conditions", _chart("Thirty percent of the Folsom Plan Area stays natural open space under Measure W",
+        [("Folsom Plan Area", 100, [(30, _YEL), (70, _INK)], "<b>30%</b> stays open")], [("Natural open space, 30%", _YEL), ("Everything else, 70%", _INK)],
+        "Condition C. Active parks, yards, golf courses and parking lots do not count toward the 30 percent.", "How much land stays natural open space")),
+    ("/south-of-50/sources/", "how-this-guide-is-kept", _f_srcs() + _line("The four rules this guide is kept by",
+        [("1", "Every fact has a record behind it, shown next to the fact.", True), ("2", "Every table carries the date the record was read.", False),
+         ("3", "When the records disagree, the page says so.", False), ("4", "Plans are labeled as plans, with who set the date.", False)], "How a fact gets on the page.")),
+]: add_fig(_pth, _hid, _fig)
 # ---- Scott's own photos, taken Dec 8, 2026. Sky color was edited on the ones marked
 def own_photo(path, hid, fn, w, h, alt, cap, sky):
     d = QUEUE[path]; s = d["sections"]
