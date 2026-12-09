@@ -2458,6 +2458,39 @@ def _plain(x):
     return x
 for _d in QUEUE.values():
     for _f in ("title", "desc", "answer", "facts", "panel", "sections", "faqs", "cta_p"): _d[_f] = _plain(_d[_f])
+# ---- voice, every page: first person, contractions, no pasted sign-off. Questions and answers at the bottom are left tight on purpose.
+import re as _re
+_VB = {"added": "added", "answers": "answer", "built": "built", "had": "had", "keeps": "keep", "pulled": "pulled", "put": "put", "read": "read", "summarized": "summarized", "tracks": "track"}
+_CT = [(r"\bIt is\b", "It's"), (r"\bit is\b", "it's"), (r"\bThat is\b", "That's"), (r"\bthat is\b", "that's"), (r"\bThey are\b", "They're"), (r"\bthey are\b", "they're"),
+       (r"\bYou are\b", "You're"), (r"\byou are\b", "you're"), (r"\bHere is\b", "Here's"), (r"\bThere is\b", "There's"), (r"\bthere is\b", "there's"),
+       (r"\bdoes not\b", "doesn't"), (r"\bdo not\b", "don't"), (r"\bDo not\b", "Don't"), (r"\bdid not\b", "didn't"), (r"\bis not\b", "isn't"), (r"\bare not\b", "aren't"),
+       (r"\bwas not\b", "wasn't"), (r"\bwere not\b", "weren't"), (r"\bcannot\b", "can't"), (r"\bwill not\b", "won't"), (r"\bhas not\b", "hasn't"), (r"\bhave not\b", "haven't"),
+       (r"\bI will\b", "I'll"), (r"\bWhat is\b(?! [A-Z])", "What's")]
+def _human_text(t):
+    for a, b in _CT: t = _re.sub(a, b, t)
+    return t
+def _human(x, first):
+    if isinstance(x, (list, tuple)): return type(x)(_human(v, first) for v in x)
+    if not isinstance(x, str): return x
+    def vb(m):
+        v = _VB[m.group(1)]
+        if first[0]: first[0] = False; return "I'm Scott Kirk, a Folsom broker, and I " + v
+        return "I " + v
+    x = _re.sub(r"Folsom broker Scott Kirk (" + "|".join(_VB) + r")\b", vb, x)
+    x = x.replace(" No charge.", " It's free.")
+    x = x.replace("I keep this list and checks each place", "I keep this list and check each place")
+    x = _re.sub(r'(<h2 id="at-a-glance">)(.+?) at a glance(</h2>)', r"\1\2, the quick version\3", x)
+    out = []; skip = 0
+    for part in _re.split(r"(<[^>]+>)", x):
+        if part.startswith("<"):
+            if _re.match(r"<(script|style|h1|h2|summary)\b", part): skip += 1
+            elif _re.match(r"</(script|style|h1|h2|summary)>", part): skip = max(0, skip - 1)
+            out.append(part)
+        else: out.append(part if skip else _human_text(part))
+    return "".join(out)
+for _pth, _d in QUEUE.items():
+    _first = ["I'm Scott Kirk, a Folsom broker" not in _d["answer"]]
+    for _f in ("answer", "facts", "panel", "sections", "cta_p"): _d[_f] = _human(_d[_f], _first)
 for _p in QUEUE.values(): _p["sections"] += _MO
 for _p in QUEUE.values():
     render(**_p)
