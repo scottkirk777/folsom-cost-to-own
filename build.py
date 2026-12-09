@@ -490,7 +490,7 @@ BUILDERS = [("Taylor Morrison", "Mangini Ranch: Azure, Dakota, Villages 6 and 7,
  ("Richmond American Homes", "White Rock Springs Ranch and Carr Trust"),
  ("John Mourier Construction", "White Rock Springs Ranch Village 9"),
  ("Beazer Homes", "Mangini Ranch Phase 2, Village 3"), ("Signature Homes", "Mangini Ranch Phase 2, Village 7"),
- ("Shawood", "Broadstone Estates"), ("Toll Brothers", "Its own eleven phases")]
+ ("Shawood", "Broadstone Estates"), ("Toll Brothers", "Its own twelve phases")]
 assert len(BUILDERS) == 13
 
 built_sections = blk(
@@ -1203,7 +1203,7 @@ VILL = [
  ("White Rock Springs Ranch", "", "Village 5", "Lennar", 21, True, "h"), ("White Rock Springs Ranch", "", "Village 6", "Lennar", 24, True, "h"),
  ("White Rock Springs Ranch", "", "Village 7", "Lennar", 40, True, "h"), ("White Rock Springs Ranch", "", "Village 8", "Richmond American Homes", 42, True, "h"),
  ("White Rock Springs Ranch", "", "Village 9", "John Mourier Construction", 44, True, "h"),
- ("Toll Brothers phases", "", "Phases 1A to 3B, eleven phases", "Toll Brothers", 1130, False, "h"),
+ ("Toll Brothers phases", "", "Phases 1A to 3B, twelve phases", "Toll Brothers", 1130, False, "h"),
  ("Enclave at Folsom Ranch", "", "One village", "KB Home", 111, True, "h"),
  ("Broadstone Estates", "", "One village", "Shawood", 81, False, "h"),
  ("Carr Trust", "", "One village", "Richmond American Homes", 28, True, "h")]
@@ -1232,7 +1232,7 @@ vill_sections += blk(
  '<p>The city tracks land by phase and village number. Builders sell under their own names, and a name can change when a new builder takes over or a new phase opens. So a sales office name may not appear in the city report.</p>'
  '<p>If you have an address, that settles it. Send it over and I will tell you the village, the builder and the tax bill.</p>')
 vill_faqs = pairs([
- ("How many villages are in Folsom Ranch?", f"The City of Folsom building report for Nov 1, 2026 lists {NV} villages and apartment sites south of Highway 50, in seven communities. That counts the eleven Toll Brothers phases as one. {NVDONE} of the {NV} are fully finished."),
+ ("How many villages are in Folsom Ranch?", f"The City of Folsom building report for Nov 1, 2026 lists {NV} villages and apartment sites south of Highway 50, in seven communities. That counts the twelve Toll Brothers phases as one. {NVDONE} of the {NV} are fully finished."),
  ("What are the neighborhoods south of 50 in Folsom?", "The city building report groups them into seven communities: Mangini Ranch, the Toll Brothers phases, Russell Ranch, White Rock Springs Ranch, Enclave at Folsom Ranch, Broadstone Estates and Carr Trust."),
  ("Which is the biggest community south of 50 in Folsom?", "Mangini Ranch. The city had 2,949 lots and units mapped there as of Nov 1, 2026, with 2,554 finished. The Toll Brothers phases are next at 1,130."),
  ("Which villages in Folsom Ranch are still being built?", "As of Nov 1, 2026, homes were under construction in the Toll Brothers phases, Mangini Ranch (Sendero and KB Home Villages 5 and 6), Russell Ranch Phase 2 Village 5 and Broadstone Estates. White Rock Springs Ranch, Enclave and Carr Trust are finished."),
@@ -1241,7 +1241,7 @@ page("/south-of-50/villages/",
  "Every Village South of 50 in Folsom, by Community and Builder",
  "Every village, phase and apartment site south of Highway 50 in Folsom, with its builder, lot count and status, from the City of Folsom building report of Nov 1, 2026.",
  "Villages", "South of 50 · Villages", "What are the villages south of 50 in Folsom?",
- f"<strong>The city lists {NV} villages and apartment sites, in seven communities.</strong> That counts the eleven Toll Brothers phases as one. Mangini Ranch is the largest, then the Toll Brothers phases, then Russell Ranch. {NVDONE} are fully finished. Folsom broker Scott Kirk built this list from the City of Folsom building report as of Nov 1, 2026.",
+ f"<strong>The city lists {NV} villages and apartment sites, in seven communities.</strong> That counts the twelve Toll Brothers phases as one. Mangini Ranch is the largest, then the Toll Brothers phases, then Russell Ranch. {NVDONE} are fully finished. Folsom broker Scott Kirk built this list from the City of Folsom building report as of Nov 1, 2026.",
  ["<strong>Largest:</strong> Mangini Ranch, with 2,949 lots and units mapped.",
   "<strong>Finished:</strong> White Rock Springs Ranch, Enclave at Folsom Ranch and Carr Trust.",
   "<strong>Still building:</strong> Toll Brothers, Mangini Ranch, Russell Ranch and Broadstone Estates."],
@@ -1290,7 +1290,7 @@ bld_sections = blk(
 bld_faqs = pairs([
  ("Who are the builders in Folsom Ranch?", "Thirteen homebuilders have for-sale villages in the city building report: Toll Brothers, Lennar, Tri Pointe Homes, Taylor Morrison, KB Home, Richmond American Homes, The New Home Company, Meritage Homes, Anthem United Homes, Shawood, Signature Homes, Beazer Homes and John Mourier Construction."),
  ("Which builder has built the most homes south of 50 in Folsom?", f"By lots in the city building report for Nov 1, 2026, {BSORT[0][0]} has the most at {BSORT[0][1]:,}, then {BSORT[1][0]} at {BSORT[1][1]:,} and {BSORT[2][0]} at {BSORT[2][1]:,}. That counts finished and unfinished lots."),
- ("Does Toll Brothers build in Folsom?", "Yes. Toll Brothers has eleven phases south of Highway 50 with 1,130 lots mapped. As of Nov 1, 2026, 918 homes were finished and 123 were under construction. It sells them as Regency at Folsom Ranch and Preserve at Folsom Ranch."),
+ ("Does Toll Brothers build in Folsom?", "Yes. Toll Brothers has twelve phases south of Highway 50 with 1,130 lots mapped. As of Nov 1, 2026, 918 homes were finished and 123 were under construction. It sells them as Regency at Folsom Ranch and Preserve at Folsom Ranch."),
  ("Who built Russell Ranch in Folsom?", "The New Home Company built Golden Hills and Silver Crest, Meritage Homes built Steel Canyon and Anthem United Homes built Iron Ridge. Lennar built Phases 2 and 3."),
 ])
 page("/south-of-50/builders/",
