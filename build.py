@@ -2368,6 +2368,76 @@ _MO = ('<style>.s50prog{position:fixed;left:0;top:0;height:4px;width:0;backgroun
  'var g=d.getElementById("s50gr"),pl=g&&g.querySelector(".play");if(pl){var go=new IntersectionObserver(function(es){if(es[0].isIntersecting){go.disconnect();if(!g.dataset.touched)pl.click()}},{threshold:.6});go.observe(g);'
  'g.addEventListener("pointerdown",function(){g.dataset.touched="1"},true)}'
  '});</script>')
+# ---- voice pass. Same facts, written the way Scott talks. Old line on the left, new line on the right. (started Dec 8, 2026)
+_RES_OLD = "Regency is the 55 and over community, and every sale there was a single-story home. Russell Ranch had the highest median. Mangini Ranch had the lowest yearly cost, because few of its sales carried HOA dues."
+_RES_NEW = "A few things stand out. Regency is the 55 and over community, and every one of its 46 sales was a single-story. Russell Ranch had the highest median price. Mangini Ranch came out cheapest to own by the year, mostly because few of the homes that sold there had HOA dues."
+_NOTE_OLD = "These are sales on MetroList only. A new home bought straight from a builder often never goes on MetroList, so new-home sales are mostly not counted. Neighborhoods are matched from the MetroList subdivision field and assessor map pages, so treat each line as close, not exact. The yearly figure uses one real 2026-27 county tax bill per neighborhood. <a href=\"/method/\">See the method</a>."
+_NOTE_NEW = "A note on the numbers. These are MetroList sales, and a new home bought straight from a builder usually never goes on MetroList, so most new-home sales aren't in here. Each sale is matched to its neighborhood from the MetroList subdivision field and the assessor's map pages, so read each line as close, not exact. The yearly cost uses one real 2026-27 county tax bill per neighborhood. <a href=\"/method/\">Here's the method</a>."
+_VOICE = {
+ "/south-of-50/": [
+  ("<strong>It is Folsom's newest part of town, about 3,500 acres south of Highway 50.</strong> Builders and residents call it Folsom Ranch. The city calls it the Folsom Plan Area. 4,962 homes and apartments were finished as of Nov 1, 2026. Folsom broker Scott Kirk keeps this guide from city, school district and county records.",
+   "<strong>South of 50 is the newest part of Folsom, about 3,500 acres on the far side of the freeway.</strong> Most people just call it Folsom Ranch. The city's name for it is the Folsom Plan Area, so you'll see both. The city had 4,962 homes and apartments finished on Nov 1, 2026, which puts it a little under halfway built. I'm Scott Kirk, a Folsom broker, and I keep this guide current from city, school district and county records."),
+  (">South of 50 at a glance</h2>", ">The quick version</h2>"),
+  ("The largest community. Both elementary schools, Prospector Park and most of the apartments are here.", "This is the big one. Both elementary schools, Prospector Park and most of the apartments are here."),
+  ("West of East Bidwell Street. It includes Regency, the 55 and over community.", "West of East Bidwell Street. Regency, the 55 and over community, is part of it."),
+  ("The city said in late 2023 that the area is approved for 11,461 homes and about 27,510 people. With 4,962 homes and apartments finished, it is a little under halfway there.",
+   "It's approved for 11,461 homes and about 27,510 people. That's the city's figure from late 2023. With 4,962 homes and apartments finished, we're a little under halfway there."),
+  ("These are three different records, not one running total. The 1,882 is a ceiling on what could be added, not homes that are planned or approved one by one.",
+   "Keep in mind these are three different records, not one running total. The 1,882 is a ceiling on what could be added someday. It isn't a list of homes anyone has planned or approved."),
+  ("One short email a month. What opened, what was approved and how many homes were finished, each with its source.", "I send one short email a month. What opened, what got approved and how many homes were finished, each with its source."),
+  ("The first two rows count occupied homes. The last counts homes with a certificate of occupancy. They are close, but not the same measure.",
+   "One thing to know. The first two rows count occupied homes and the last counts homes with a certificate of occupancy. They're close, but they aren't the same measure."),
+  ("Every home south of 50 pays Mello-Roos. That is how the new roads, water lines and schools get paid for without billing the rest of Folsom. On sample 2026-27 bills, the district charges ran from $1,565 to $4,344 a year.",
+   "Every home south of 50 pays Mello-Roos. That's how the new roads, water lines and schools get paid for without sending the bill to the rest of Folsom. On the sample 2026-27 bills, the district charges ran from $1,565 to $4,344 a year."),
+  ("One real Sacramento County bill per neighborhood. Mello-Roos is set by home size and type, so a bigger or smaller home can pay more or less. The base tax rate south of 50 is 1.1921%, against 1.0831% north of 50.",
+   "That's one real Sacramento County bill per neighborhood. Mello-Roos depends on the size and type of home, so a bigger or smaller home can pay more or less. The base tax rate is a little higher down here too, 1.1921% against 1.0831% north of 50."),
+  ("Pick a neighborhood and type a price. The tool adds up the three yearly costs that come on top of the mortgage: property tax, Mello-Roos and district charges, and HOA dues.",
+   "Pick a neighborhood and type in a price. It adds up the three yearly costs that sit on top of your mortgage: property tax, Mello-Roos and district charges, and HOA dues."),
+  ("The price starts at the median resale price for the neighborhood. Change it to the home you are looking at.", "The price starts at the median resale price for that neighborhood. Change it to the home you're looking at."),
+  (_RES_OLD, _RES_NEW), (_NOTE_OLD, _NOTE_NEW),
+  ("They are the same place.", "They're the same place."),
+  ("Send me the address or the neighborhood. I'll pull the tax bill, the Mello-Roos and the HOA dues and send you the yearly cost on one page. No charge.",
+   "Send me the address, or just the neighborhood. I'll pull the tax bill, the Mello-Roos and the HOA dues and send you the yearly cost on one page. It's free."),
+ ],
+ "/south-of-50/selling/": [
+  ("<strong>Three things. A builder is selling new homes near you, every buyer asks about Mello-Roos, and there are still few resales to compare to.</strong> 105 homes resold south of 50 in the 12 months through Oct 31, 2026. On Nov 1, 2026 the city listed 13 builders with new homes for sale.",
+   "<strong>Three things make it different. You're selling next to a builder, every buyer is going to ask about Mello-Roos, and there aren't many resales yet to compare your home to.</strong> Only 105 homes resold south of 50 in the 12 months through Oct 31, 2026, and the city showed 13 builders with new homes for sale on Nov 1. I'm Scott Kirk, a Folsom broker. Here's how I'd think about it."),
+  (">Selling south of 50 at a glance</h2>", ">The numbers a seller should know</h2>"),
+  ("MetroList resales only. Builder-direct sales are mostly not counted.", "These are MetroList resales. Most homes bought straight from a builder never show up here."),
+  (">What resold in the last 12 months</h2>", ">What actually resold in the last 12 months</h2>"),
+  (_RES_OLD, _RES_NEW), (_NOTE_OLD, _NOTE_NEW),
+  (">You are selling next to new homes</h2>", ">You're selling next to a sales office</h2>"),
+  ("North of Highway 50, a resale mostly competes with other resales. South of 50, a buyer can also walk into a sales office and order a new home. That will be true for years. The area is a little under halfway built.",
+   "North of the freeway, your competition is mostly the other resales on the market. South of 50 it's different. A buyer who likes your house can also walk into a sales office down the road and order a brand new one. That isn't going away soon, because the area is still a little under halfway built."),
+  ("A builder can change a price or its terms any week. Before you set your price, look at what the builder nearest you is asking today for a home your size. Then look at what resold in your own neighborhood. Both numbers matter.",
+   "A builder can change a price or its terms any week. So before you pick a number, look at what the builder closest to you is asking right now for a home your size. Then look at what has actually resold in your own neighborhood. You need both."),
+  ("A resale has things a new home does not. The yard is in. The window coverings are up. The buyer can move in when escrow closes and does not wait on construction. Put those in the listing.",
+   "The good news is a resale has things a new home doesn't. The yard is in. The window coverings are up. And the buyer gets the keys when escrow closes instead of waiting on construction. Say all of that in the listing."),
+  ("Every home south of 50 pays Mello-Roos. Buyers ask about it early, and many compare the monthly cost, not just the price. A seller who can show the real bill takes the guessing out of it.",
+   "Every home south of 50 pays Mello-Roos, and buyers know it. It's one of the first things they ask about. A lot of them aren't just comparing your price. They're comparing the monthly cost. So pull your actual tax bill before you list and have it ready. A real bill takes the guessing out of it."),
+  ("These are sample bills, one home in each neighborhood. Mello-Roos is set by home size and type, so your own bill can be higher or lower. Pull your 2026-27 county tax bill and have the district lines ready to hand to a buyer.",
+   "The table shows one sample bill from each neighborhood. Mello-Roos depends on the size and type of home, so yours could be higher or lower. Your 2026-27 county tax bill has the district lines on it. That's the page to hand a buyer."),
+  (">Five things to do before you list</h2>", ">Five things I'd do before listing</h2>"),
+  ("Know your Mello-Roos, your base tax and your HOA dues as one yearly number.", "Add up your Mello-Roos, your base property tax and your HOA dues. Know them as one yearly number."),
+  ("Not the city. Your neighborhood, last 12 months, homes your size.", "Not Folsom as a whole. Your neighborhood, the last 12 months, homes about your size."),
+  ("See what a new home your size is listed for today, and when it would be ready.", "Find out what a new home your size is listed for today, and how long a buyer would wait for it."),
+  ("The first supermarket is planned for 2027. A buyer will ask what is close by.", "The first supermarket is planned for 2027. Buyers will ask what's close by, so know the answer."),
+  ("These are steps, not promises about price or timing. Every sale is different.", "None of this is a promise about price or timing. Every sale is different."),
+  (">If it was listed and did not sell</h2>", ">If it was listed and didn't sell</h2>"),
+  ("It happens here too. Two guides on my blog walk through it, with Folsom numbers from MetroList.", "It happens down here too. I have two guides on my blog that walk through what to do next, with Folsom numbers from MetroList."),
+  ("If you are 55 or older and thinking about a smaller home, Prop 19 may let you take your property tax base with you.", "If you're 55 or older and thinking about a smaller place, Prop 19 may let you take your property tax base with you."),
+  (">Here is how that works</a>", ">Here's how that works</a>"),
+  ("Send me your address. I'll pull your tax bill, the resales in your neighborhood and what the builders near you are asking, and send it back on one page. No charge.",
+   "Send me your address. I'll pull your tax bill, the resales in your neighborhood and what the builders near you are asking today, and send it all back on one page. It's free."),
+ ],
+}
+for _pth, _prs in _VOICE.items():
+    _d = QUEUE[_pth]
+    for _o, _n in _prs:
+        _hit = 0
+        for _f in ("answer", "panel", "sections", "cta_p", "cta_h2"):
+            if _o in _d[_f]: _hit += _d[_f].count(_o); _d[_f] = _d[_f].replace(_o, _n)
+        if not _hit: print("VOICE MISS", _pth, _o[:70])
 for _p in QUEUE.values(): _p["sections"] += _MO
 for _p in QUEUE.values():
     render(**_p)
