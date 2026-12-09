@@ -1945,6 +1945,69 @@ _JS3 = ('<script data-s50>document.documentElement.classList.add("js");document.
 QUEUE["/south-of-50/villages/"]["sections"] += _JS3
 QUEUE["/south-of-50/"]["sections"] += _JS3
 
+# ---- Scott's own photos, taken Dec 8, 2026. Sky color was edited on the ones marked
+def own_photo(path, hid, fn, w, h, alt, cap, sky):
+    d = QUEUE[path]; s = d["sections"]
+    if f'<h2 id="{hid}">' not in s: print('NO SECTION', path, hid); return
+    a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
+    note = ' The sky color was edited.' if sky else ''
+    fig = (f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" width="{w}" height="{h}" loading="lazy" alt="{alt}">'
+           f'<figcaption>{cap} Photo: Scott Kirk, Dec 8, 2026.{note}</figcaption></figure>')
+    d["sections"] = s[:k] + fig + s[k:]
+own_photo('/south-of-50/55-plus/', 'the-numbers', 'regency-at-folsom-ranch-entry.jpg', 1400, 788,
+          'Stone entry wall with the words Regency at Folsom Ranch in metal letters. Olive trees stand behind it and low green shrubs fill a planter in front.',
+          'The Regency at Folsom Ranch entry.', 1)
+own_photo('/south-of-50/villages/', 'toll-brothers-phases', 'regency-at-folsom-ranch-entry-walk.jpg', 1400, 788,
+          'A curved sidewalk leads past a stone wall that reads Regency at Folsom Ranch. Olive trees and green ground cover line the walk.',
+          'The entry to Regency at Folsom Ranch.', 1)
+own_photo('/south-of-50/villages/', 'white-rock-springs-ranch', 'white-rock-entry-monument.jpg', 1400, 788,
+          'A tall stone entry monument with a dark plaque that reads WR White Rock. A two-lane road curves past it on both sides, with homes on the hill to the left.',
+          'The White Rock entry monument.', 1)
+own_photo('/south-of-50/villages/', 'apartments', 'atwell-at-folsom-ranch.jpg', 1400, 788,
+          'A brown sign on a stone base reads Atwell at Folsom Ranch. Three-story apartment buildings in white, gray and blue stand behind it.',
+          'Atwell at Folsom Ranch apartments.', 1)
+own_photo('/south-of-50/villages/', 'apartments', 'mangini-place-apartments.jpg', 1400, 788,
+          'A cream monument sign on a stone base reads Mangini Place Apartments, St. Anton Communities. Three-story cream and green apartment buildings stand behind a metal fence.',
+          'Mangini Place Apartments.', 0)
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-sign.jpg', 1400, 788,
+          'A brown sign with yellow letters reads Prospector Park, with the City of Folsom logo. It sits on a wire cage filled with river rock. A metal cutout of a gold miner kneels in front and the playground is behind.',
+          'The Prospector Park sign.', 1)
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-playground.jpg', 1400, 788,
+          'The playground at Prospector Park. A gray tube slide comes down from a rope climbing tower. More climbing nets, a spinner and orange shade sails are behind it, with homes past the park.',
+          'The playground at Prospector Park.', 1)
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-basketball-court.jpg', 1400, 788,
+          'A blue and green basketball court at Prospector Park with a hoop on a black post. Fenced blue courts, benches and light poles are behind it.',
+          'The basketball court at Prospector Park, with fenced courts behind it.', 1)
+own_photo('/south-of-50/parks-and-trails/', 'prospector-park', 'prospector-park-dredge-sculpture.jpg', 1400, 788,
+          'A rusted steel sculpture shaped like a gold dredge sits in a bed of river rock at Prospector Park. A wood rail fence runs around it and the playground slide is in the background.',
+          'The gold dredge sculpture at Prospector Park.', 1)
+own_photo('/south-of-50/schools/', 'open-now', 'mangini-ranch-elementary.jpg', 1400, 788,
+          'The front of Mangini Ranch Elementary School. A tan and brown one-story building with the school name on the wall, a flagpole and a covered entry.',
+          'Mangini Ranch Elementary School.', 1)
+own_photo('/south-of-50/schools/', 'open-now', 'alder-creek-elementary.jpg', 1400, 788,
+          'The front of Alder Creek Elementary School. A gray one-story building with the school name in black letters, a flagpole and a parking lot in front.',
+          'Alder Creek Elementary School.', 0)
+own_photo('/south-of-50/whats-built/', 'fire-station-34', 'fire-station-34-street-view.jpg', 1400, 720,
+          'Folsom Fire Station 34 seen from across the street. A red building with three glass engine bay doors and a tower with the number 34. A two-story gray and stone wing is on the right.',
+          'Fire Station 34 from the street.', 0)
+own_photo('/south-of-50/history/', 'before-the-plan', 'the-white-rocks.jpg', 900, 1216,
+          'A cluster of white quartz rocks on a grassy slope with homes on the ridge above. An interpretive sign titled The White Rocks stands in front.',
+          'The white rocks that gave White Rock Road its name, with the interpretive sign in front.', 1)
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'the-shops-at-folsom-ranch-sign.jpg', 1400, 788,
+          'A brown monument sign reads The Shops at Folsom Ranch. Behind it are a covered patio and a building with a yellow Bento Box sign.',
+          'The Shops at Folsom Ranch sign, with Bento Box behind it.', 0)
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'starbucks-the-shops-at-folsom-ranch.jpg', 1400, 788,
+          'A one-story tan and stone building with a Starbucks sign and glass storefront. An empty parking lot is in front.',
+          'Starbucks at The Shops.', 0)
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'capriottis-the-shops-at-folsom-ranch.jpg', 1400, 788,
+          "A stone-faced corner storefront with a Capriotti's Sandwich Shop sign, tall windows and patio tables on the left.",
+          "Capriotti's Sandwich Shop at The Shops.", 0)
+own_photo('/south-of-50/shopping-and-dining/', 'the-shops', 'golden-1-the-shops-at-folsom-ranch.jpg', 1400, 788,
+          'A tan building with a Golden 1 Credit Union sign, a glass storefront and an ATM on the left. A patio and a second building are to the right.',
+          'Golden 1 Credit Union at The Shops.', 0)
+own_photo('/south-of-50/health-care/', 'uc-davis-health', 'uc-davis-health-folsom-sign.jpg', 1400, 788,
+          'A long gray stone wall with white letters that read UC Davis Health Folsom Center for Health. A white shade structure stands behind it, with grass hills and homes in the distance.',
+          'The UC Davis Health sign at the Folsom Center for Health.', 0)
 # ---- photos used with the owner's written yes (see the permissions log in the project)
 def perm_photo(path, hid, fn, w, h, alt, cap):
     d = QUEUE[path]; s = d["sections"]
