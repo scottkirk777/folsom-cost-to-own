@@ -1887,7 +1887,8 @@ page("/south-of-50/glossary/",
 _cards = ('<a class="seg-card" href="/south-of-50/selling/"><strong>Selling here</strong><span>What a seller faces south of 50: new homes nearby, Mello-Roos, and what resold.</span></a>'
  '<a class="seg-card" href="/south-of-50/55-plus/"><strong>55 and over</strong><span>Regency at Folsom Ranch: prices, dues, the tax bill and Prop 19.</span></a>'
  '<a class="seg-card" href="/south-of-50/mello-roos-end/"><strong>When Mello-Roos ends</strong><span>The bond end dates on file, district by district.</span></a>'
- '<a class="seg-card" href="/south-of-50/glossary/"><strong>Glossary</strong><span>Mello-Roos, CFD, LAFCO and ten more terms in plain words.</span></a>')
+ '<a class="seg-card" href="/south-of-50/glossary/"><strong>Glossary</strong><span>Mello-Roos, CFD, LAFCO and ten more terms in plain words.</span></a>'
+ '<a class="seg-card" href="/south-of-50/photos/"><strong>Photos</strong><span>Eighteen photos of the shops, the park, the schools and the neighborhood entries.</span></a>')
 _k = '<a class="seg-card" href="/mello-roos/"><strong>Cost to own</strong>'
 assert QUEUE["/south-of-50/"]["sections"].count(_k) == 1
 QUEUE["/south-of-50/"]["sections"] = QUEUE["/south-of-50/"]["sections"].replace(_k, _cards + _k)
@@ -1895,8 +1896,8 @@ QUEUE["/south-of-50/"]["sections"] = QUEUE["/south-of-50/"]["sections"].replace(
 # ---- "What brings you here?" on the Overview, and "Which village fits?" on Villages (added Dec 8, 2026)
 _PATHS = {"buying": ["villages", "whats-built", "schools", "55-plus", "mello-roos", "mello-roos-end", "whats-coming"],
           "selling": ["selling", "mello-roos-end", "villages", "whats-coming", "55-plus"],
-          "living": ["schools", "parks-and-trails", "shopping-and-dining", "health-care", "roads", "directory", "whats-coming"],
-          "curious": ["history", "measure-w", "annexation", "whats-built", "glossary", "sources"]}
+          "living": ["schools", "parks-and-trails", "shopping-and-dining", "health-care", "roads", "directory", "whats-coming", "photos"],
+          "curious": ["history", "measure-w", "annexation", "whats-built", "glossary", "sources", "photos"]}
 _PLAB = [("buying", "Buying a home"), ("selling", "Selling a home"), ("living", "Living here"), ("curious", "Just curious"), ("", "Show everything")]
 _chooser = ('<style>.s50why{display:none;margin:0 0 18px}.js .s50why{display:block}.s50why p{margin:0 0 10px;font-weight:700;font-size:19px}'
  '.s50why div{display:flex;flex-wrap:wrap;gap:8px}.s50why button{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink)}'
@@ -2787,8 +2788,8 @@ _BN = {  # page: (file, alt, vertical focus, credit)
  "mello-roos-end": ("prospector-park-sign.jpg", "The Prospector Park sign on a base of river rock, with homes and the playground behind it.", "55%", ""),
  "55-plus": ("regency-at-folsom-ranch-entry.jpg", "The stone entry wall at Regency at Folsom Ranch, with olive trees behind it.", "60%", ""),
  "glossary": ("prospector-park-dredge-sculpture.jpg", "A rusted steel sculpture shaped like a gold dredge at Prospector Park.", "55%", ""),
- "photos": ("prospector-park-playground.jpg", "The playground at Prospector Park, with a gray tube slide, rope climbing towers and orange shade sails.", "55%", ""),
- "sources": ("mangini-ranch-elementary.jpg", "The front of Mangini Ranch Elementary School, a tan and brown building with a flagpole.", "45%", ""),
+ "photos": ("starbucks-the-shops-at-folsom-ranch.jpg", "A one-story tan and stone Starbucks building at The Shops at Folsom Ranch under a blue sky.", "40%", ""),
+ "sources": ("south-of-50-aerial-2018-s.jpg", "Aerial photo of Folsom south of Highway 50 in July 2018, with the first streets and graded lots.", "45%", "USDA NAIP, July 14, 2018"),
 }
 def _band(path):
     k = path.strip("/").split("/")[-1] if path != "/south-of-50/" else ""
@@ -2808,7 +2809,7 @@ _LOOK_CSS = ('<style>.s50band{margin:0;position:relative;height:clamp(170px,26vw
  '.s50vph{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin:0 0 12px}'
  '.s50tour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:none !important;margin:18px 0 6px}.s50tour figure{margin:0}.s50tour img{aspect-ratio:3/2;object-fit:cover;height:auto}.s50tour figcaption{font-weight:600;color:var(--ink);font-size:15px}'
  '@media(max-width:700px){.s50tour{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')
-_IC = {"history": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2", "measure-w": "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
+_IC = {"photos": "M4 7h3l2-3h6l2 3h3v12H4z M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z", "history": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2", "measure-w": "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
  "annexation": "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14", "whats-built": "M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6",
  "whats-coming": "M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4", "schools": "M2 9l10-5 10 5-10 5z M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5",
  "parks-and-trails": "M12 3l6 8h-3l4 6H5l4-6H6z M12 17v4", "roads": "M8 3L4 21 M16 3l4 18 M12 5v3 M12 11v3 M12 17v3",
@@ -2841,6 +2842,19 @@ _tour = '<div class="s50tour">' + "".join(
 add_fig("/south-of-50/", "where-it-is", '<h3>See it</h3><p>Tap a photo to open it big. <a href="/south-of-50/photos/">See all 18 photos</a>.</p>' + _tour)
 for _pth, _d in QUEUE.items():
     _d["sections"] = _LOOK_CSS + _darken(_d["sections"])
+# ---- titles and descriptions trimmed to fit a search result
+for _pth, _t, _dsc in [
+ ("/south-of-50/55-plus/", "55 and Over South of 50 in Folsom: Regency at Folsom Ranch", None),
+ ("/south-of-50/glossary/", "South of 50 Glossary: Mello-Roos, CFD, LAFCO in Plain Words", None),
+ ("/south-of-50/", None, "A plain guide to Folsom south of Highway 50, also called Folsom Ranch: how it started, what's built, who built it and what it costs to own."),
+ ("/south-of-50/roads/", None, "How you get in and out of Folsom south of Highway 50: the two interchanges open now, the two proposed, and the White Rock Road expressway."),
+ ("/south-of-50/schools/", None, "Mangini Ranch and Alder Creek elementary schools are open south of Highway 50 in Folsom. Three more schools are planned for 2028 to 2033."),
+ ("/south-of-50/villages/", None, "Every village, phase and apartment site south of Highway 50 in Folsom, with its builder, lot count and status, from the city's Nov 1, 2026 report."),
+ ("/south-of-50/whats-coming/", None, "What's planned south of Highway 50 in Folsom: the first supermarket in 2027, three more schools, 1,424 Toll Brothers lots, parks and road work."),
+]:
+    if _t: assert len(_t) <= 62, _t; QUEUE[_pth]["title"] = _t
+    if _dsc: assert len(_dsc) <= 160, (len(_dsc), _dsc); QUEUE[_pth]["desc"] = _dsc
+QUEUE["/south-of-50/glossary/"]["answer"] = QUEUE["/south-of-50/glossary/"]["answer"].replace("Each one links to the page on this guide where the records are.", "I'm Scott Kirk, a Folsom broker, and each one links to the page where the records are.")
 for _p in QUEUE.values(): _p["sections"] += _MO
 for _p in QUEUE.values():
     render(**_p)
