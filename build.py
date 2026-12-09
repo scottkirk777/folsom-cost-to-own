@@ -181,7 +181,7 @@ def render(path, title, desc, crumb, eyebrow, h1, answer, facts, panel, sections
 <nav class="s50nav" aria-label="South of 50 guide"><div class="wrap"><b>South of 50 guide</b>{sub}</div></nav>
 <main id="main">
 
-<div class="wrap hero2">
+{_band(path)}<div class="wrap hero2">
 <div>
 <span class="eyebrow">{eyebrow}</span>
 <h1>{h1}</h1>
@@ -2154,8 +2154,10 @@ _VIL = [
  ("Enclave at Folsom Ranch", "enclave", None, None, 111, 111, "Every home the city lists here is finished.", None),
  ("Carr Trust", "carr", None, None, 28, 28, "Every home the city lists here is finished.", None)]
 def _money(v): return "$" + format(round(v), ",")
+_VPH = {"Mangini Ranch": '<img class="s50vph" src="/south-of-50/prospector-park-playground.jpg" width="1200" height="675" loading="lazy" alt="The playground at Prospector Park in Mangini Ranch, with a gray tube slide and orange shade sails.">',
+        "Toll Brothers at Folsom Ranch": '<img class="s50vph" src="/south-of-50/regency-at-folsom-ranch-entry.jpg" width="1200" height="553" loading="lazy" alt="The stone entry wall at Regency at Folsom Ranch.">'}
 def _vcard(n, k, lon, lat, fin, tot, note, rs):
-    h = f'<article class="s50vc" id="v-{k}" data-v="{k}"><h3>{n}</h3><p>{note}</p><dl><dt>Homes and apartments finished</dt><dd>{fin:,} of {tot:,}</dd>'
+    h = f'<article class="s50vc" id="v-{k}" data-v="{k}"><h3>{n}</h3>{_VPH.get(n, "")}<p>{note}</p><dl><dt>Homes and apartments finished</dt><dd>{fin:,} of {tot:,}</dd>'
     if rs:
         lab, sales, med, ss, hoa, dist, pg = rs
         yr = round(med * _RATE / 100) + round(dist) + hoa * 12
@@ -2465,8 +2467,8 @@ for _d in QUEUE.values():
 # ---- voice, every page: first person, contractions, no pasted sign-off. Questions and answers at the bottom are left tight on purpose.
 import re as _re
 _VB = {"added": "added", "answers": "answer", "built": "built", "had": "had", "keeps": "keep", "pulled": "pulled", "put": "put", "read": "read", "summarized": "summarized", "tracks": "track"}
-_CT = [(r"\bIt is\b", "It's"), (r"\bit is\b", "it's"), (r"\bThat is\b", "That's"), (r"\bthat is\b", "that's"), (r"\bThey are\b", "They're"), (r"\bthey are\b", "they're"),
-       (r"\bYou are\b", "You're"), (r"\byou are\b", "you're"), (r"\bHere is\b", "Here's"), (r"\bThere is\b", "There's"), (r"\bthere is\b", "there's"),
+_CT = [(r"\bIt is\b", "It's"), (r"\bThat is\b", "That's"), (r"\bThey are\b", "They're"), (r"\bthey are\b", "they're"),
+       (r"\bYou are\b", "You're"), (r"\byou are\b", "you're"), (r"\bHere is\b", "Here's"), (r"\bThere is\b", "There's"),
        (r"\bdoes not\b", "doesn't"), (r"\bdo not\b", "don't"), (r"\bDo not\b", "Don't"), (r"\bdid not\b", "didn't"), (r"\bis not\b", "isn't"), (r"\bare not\b", "aren't"),
        (r"\bwas not\b", "wasn't"), (r"\bwere not\b", "weren't"), (r"\bcannot\b", "can't"), (r"\bwill not\b", "won't"), (r"\bhas not\b", "hasn't"), (r"\bhave not\b", "haven't"),
        (r"\bI will\b", "I'll"), (r"\bWhat is\b(?! [A-Z])", "What's")]
@@ -2527,7 +2529,7 @@ _V2 = {
   ("Resale and cost figures exist for four neighborhoods. The Toll Brothers column shows Regency at Folsom Ranch, the part with resales. Consult your CPA for your own situation.",
    "Only four neighborhoods have resales to compare. For Toll Brothers, that's Regency. Consult your CPA for your own situation."),
   ("Four questions about the home. The answers rank the four neighborhoods that had resales, using the numbers on this page.", "Answer four questions about the home you want. It ranks the four neighborhoods that had resales."),
-  ("This ranks neighborhoods by the homes that resold there. It's a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city report doesn't break out new building for Regency alone, so it's not counted as new here.",
+  ("This ranks neighborhoods by the homes that resold there. It's a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city report doesn't break out new building for Regency alone, so it is not counted as new here.",
    "It's a starting point, not advice. Prices are for resales, so a new home from a builder can cost more or less. Regency is 55 and over, with its own age rules."),
   ("Builders change what is for sale week to week. A builder not in the second table may still have homes for sale.", "What's for sale changes week to week, so a builder who isn't in the second table may still have homes."),
   ("Woodside Homes also sells in Broadstone Estates, as The Trails. The city report lists all 81 lots there under Shawood, so Woodside isn't counted above.", "Woodside Homes sells in Broadstone Estates too, as The Trails. The city puts all 81 lots there under Shawood, so Woodside isn't in the count above."),
@@ -2613,7 +2615,7 @@ _V2.update({
   ("The city says two existing and two proposed interchanges will serve the area, and names Empire Ranch and Oak Avenue Parkway as the proposed ones. Neither has an opening date.", "The two proposed interchanges are Empire Ranch and Oak Avenue Parkway. Neither one has an opening date."),
   ("White Rock Road is the south edge of the area. It's being rebuilt, piece by piece, as part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills.",
    "White Rock Road is the south edge of the area, and it's being rebuilt a piece at a time. It's part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills."),
-  ("The city planned it as a dedicated transit corridor, so local trips have a way across that's not the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.",
+  ("The city planned it as a dedicated transit corridor, so local trips have a way across that is not the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.",
    "The city planned it as a transit corridor, so you can get across the area without getting on the freeway. It's meant to tie into light rail someday, with local bus routes inside the area."),
   ("The landowners and the new neighborhoods do. Measure W says residents north of Highway 50 may not be charged fees for the new transportation work that serves the area. The city says Plan Area landowners are funding the improvements.",
    "The landowners and the new neighborhoods do. Under Measure W, people north of Highway 50 can't be charged for the road work that serves this area."),
@@ -2690,6 +2692,78 @@ _V2.update({
  ],
 })
 _apply_v2()
+# ---- look: a photo across the top of every page, dark bands, icons on the cards, photos by the map (Dec 8, 2026)
+_BN = {  # page: (file, alt, vertical focus, credit)
+ "": ("the-shops-at-folsom-ranch-sign.jpg", "The Shops at Folsom Ranch monument sign, with a covered patio and shops behind it under a blue sky.", "42%", ""),
+ "history": ("south-of-50-aerial-2022-s.jpg", "Aerial photo of Folsom south of Highway 50 in June 2022, with new neighborhoods across former ranch land.", "40%", "USDA NAIP, June 21, 2022"),
+ "measure-w": ("the-white-rocks.jpg", "White quartz rocks on an open grass hillside south of Highway 50, with homes on the ridge above.", "40%", ""),
+ "annexation": ("south-of-50-aerial-2012-s.jpg", "Aerial photo of the land south of Highway 50 in June 2012, open grassland before any homes were built.", "40%", "USDA NAIP, June 28, 2012"),
+ "whats-built": ("fire-station-34-street-view.jpg", "Folsom Fire Station 34, a red building with glass engine bay doors and the number 34 on its tower.", "45%", ""),
+ "whats-coming": ("south-of-50-aerial-2020-s.jpg", "Aerial photo of Folsom south of Highway 50 in June 2020, with built neighborhoods next to open land still to be developed.", "70%", "USDA NAIP, June 17, 2020"),
+ "schools": ("alder-creek-elementary.jpg", "The front of Alder Creek Elementary School, a gray building with a flagpole.", "45%", ""),
+ "parks-and-trails": ("prospector-park-playground.jpg", "The playground at Prospector Park, with a gray tube slide, rope climbing towers and orange shade sails.", "55%", ""),
+ "roads": ("white-rock-entry-monument.jpg", "A two-lane road curving around a stone entry monument south of Highway 50, with homes on the hill.", "60%", ""),
+ "shopping-and-dining": ("capriottis-the-shops-at-folsom-ranch.jpg", "The Capriotti's Sandwich Shop storefront at The Shops at Folsom Ranch.", "40%", ""),
+ "health-care": ("uc-davis-health-folsom-sign.jpg", "The UC Davis Health Folsom Center for Health sign on a long stone wall, with grass hills behind it.", "55%", ""),
+ "villages": ("atwell-at-folsom-ranch.jpg", "The Atwell at Folsom Ranch sign in front of three-story apartment buildings in white, gray and blue.", "60%", ""),
+ "directory": ("golden-1-the-shops-at-folsom-ranch.jpg", "Storefronts at The Shops at Folsom Ranch, with a Golden 1 Credit Union branch in front.", "45%", ""),
+ "selling": ("mangini-place-apartments.jpg", "The Mangini Place Apartments sign on a stone base, with cream and green buildings behind a fence.", "55%", ""),
+ "mello-roos-end": ("prospector-park-sign.jpg", "The Prospector Park sign on a base of river rock, with homes and the playground behind it.", "55%", ""),
+ "55-plus": ("regency-at-folsom-ranch-entry.jpg", "The stone entry wall at Regency at Folsom Ranch, with olive trees behind it.", "60%", ""),
+ "glossary": ("prospector-park-dredge-sculpture.jpg", "A rusted steel sculpture shaped like a gold dredge at Prospector Park.", "55%", ""),
+ "sources": ("mangini-ranch-elementary.jpg", "The front of Mangini Ranch Elementary School, a tan and brown building with a flagpole.", "45%", ""),
+}
+def _band(path):
+    k = path.strip("/").split("/")[-1] if path != "/south-of-50/" else ""
+    if k not in _BN: return ""
+    fn, alt, pos, cr = _BN[k]
+    c = f'<figcaption>Photo: {cr}</figcaption>' if cr else ''
+    return (f'<figure class="s50band{" s50hero" if k == "" else ""}"><img src="/south-of-50/{fn}" alt="{alt}" width="1200" height="675" fetchpriority="high" decoding="async" style="object-position:50% {pos}">{c}</figure>\n')
+_LOOK_CSS = ('<style>.s50band{margin:0;position:relative;height:clamp(170px,26vw,340px);overflow:hidden;background:#1b1b1c}.s50band.s50hero{height:clamp(220px,36vw,470px)}'
+ '.s50band img{width:100%;height:100%;object-fit:cover;display:block}.s50band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--yel)}'
+ '.s50band figcaption{position:absolute;right:10px;bottom:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:4px}'
+ '@keyframes s50drift{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-1.5%)}}.s50hero img{animation:s50drift 26s ease-in-out infinite alternate;transform-origin:50% 60%}'
+ '@media(prefers-reduced-motion:reduce){.s50hero img{animation:none}}'
+ '.blk.dark{background:#161616;color:#f1f0ea;border-top:0;--ink:#fff;--mute:#c4c2b9;--line:#3b3a37;--stone:#232322}.blk.dark h2,.blk.dark h3,.blk.dark strong,.blk.dark b{color:#fff}.blk.dark p,.blk.dark li{color:#e6e4dc}'
+ '.blk.dark a{color:var(--yel)}.blk.dark .s50tile{background:#232322;border-color:#3b3a37}.blk.dark .stamp{background:transparent;border-color:#3b3a37;color:#c4c2b9}.blk.dark .s50tile span,.blk.dark .s50stamp,.blk.dark .s50src,.blk.dark .note{color:#c4c2b9}'
+ '.blk.dark .s50tl .dot{background:#161616;border-color:#fff}.blk.dark .s50tl li.key .dot{background:var(--yel);border-color:var(--yel)}.blk.dark .s50tl::before{background:#3b3a37}'
+ '.s50ic{display:block;width:30px;height:30px;margin:0 0 12px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.seg-card .s50ic{background:var(--yel);border-radius:8px;padding:6px;width:42px;height:42px;stroke:#1b1b1c}'
+ '.s50vph{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin:0 0 12px}'
+ '.s50tour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:none !important;margin:18px 0 6px}.s50tour figure{margin:0}.s50tour img{aspect-ratio:3/2;object-fit:cover;height:auto}.s50tour figcaption{font-weight:600;color:var(--ink);font-size:15px}'
+ '@media(max-width:700px){.s50tour{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')
+_IC = {"history": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2", "measure-w": "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
+ "annexation": "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14", "whats-built": "M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6",
+ "whats-coming": "M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4", "schools": "M2 9l10-5 10 5-10 5z M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5",
+ "parks-and-trails": "M12 3l6 8h-3l4 6H5l4-6H6z M12 17v4", "roads": "M8 3L4 21 M16 3l4 18 M12 5v3 M12 11v3 M12 17v3",
+ "shopping-and-dining": "M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2", "health-care": "M4 4h16v16H4z M12 8v8 M8 12h8",
+ "villages": "M3 12l4.5-4 4.5 4v8H3z M12 12l4.5-4 4.5 4v8h-9", "directory": "M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01",
+ "sources": "M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6", "selling": "M3 12V4h8l10 10-8 8z M7.5 8.5h.01",
+ "mello-roos-end": "M7 3h10 M7 21h10 M8 3v3l4 6 4-6V3 M8 21v-3l4-6 4 6v3", "55-plus": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6",
+ "glossary": "M4 5h7v14H4z M13 5h7v14h-7 M6.5 9h2 M6.5 12h2 M15.5 9h2", "": "M5 12h14 M13 6l6 6-6 6"}
+def _icon(m):
+    k = m.group(1).strip("/").split("/")[-1].split("#")[0]
+    d = _IC.get(k, _IC[""])
+    return m.group(0) + f'<svg class="s50ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+def _darken(x, limit=1):
+    parts = x.split('<section class="blk"'); n = 0
+    for i in range(2, len(parts)):   # never the first section on a page
+        p = parts[i]
+        if n < limit and 's50tiles' in p and '<table' not in p and 's50bars' not in p and '<figure' not in p and '<form' not in p and 's50fit' not in p and 's50ex' not in p:
+            parts[i] = ' data-dark' + p; n += 1
+    return '<section class="blk"'.join(parts).replace('<section class="blk" data-dark', '<section class="blk dark"')
+_ov = QUEUE["/south-of-50/"]
+_ov["sections"] = _re.sub(r'<a class="seg-card" href="([^"]+)">', _icon, _ov["sections"])
+_tour = '<div class="s50tour">' + "".join(
+    f'<figure class="s50mapfig"><img src="/south-of-50/{fn}" width="1200" height="800" loading="lazy" alt="{alt}"><figcaption><a href="{href}">{cap}</a></figcaption></figure>' for fn, alt, cap, href in [
+    ("the-shops-at-folsom-ranch-sign.jpg", "The Shops at Folsom Ranch monument sign.", "The Shops at Folsom Ranch", "/south-of-50/shopping-and-dining/"),
+    ("uc-davis-health-folsom-sign.jpg", "The UC Davis Health Folsom Center for Health sign.", "UC Davis Health", "/south-of-50/health-care/"),
+    ("prospector-park-playground.jpg", "The playground at Prospector Park.", "Prospector Park", "/south-of-50/parks-and-trails/"),
+    ("mangini-ranch-elementary.jpg", "Mangini Ranch Elementary School.", "Mangini Ranch Elementary", "/south-of-50/schools/"),
+    ("alder-creek-elementary.jpg", "Alder Creek Elementary School.", "Alder Creek Elementary", "/south-of-50/schools/"),
+    ("fire-station-34-street-view.jpg", "Folsom Fire Station 34.", "Fire Station 34", "/south-of-50/whats-built/#fire-station-34")]) + '</div>'
+add_fig("/south-of-50/", "where-it-is", '<h3>See it</h3><p>Tap a photo to open it big.</p>' + _tour)
+for _pth, _d in QUEUE.items():
+    _d["sections"] = _LOOK_CSS + _darken(_d["sections"])
 for _p in QUEUE.values(): _p["sections"] += _MO
 for _p in QUEUE.values():
     render(**_p)
