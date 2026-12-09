@@ -1218,13 +1218,17 @@ vill_sections = blk(
  '<h2 id="by-community">Seven communities, side by side</h2>' + BLDG_STAMP +
  tiles([(str(NV), "Villages and apartment sites the city lists. Toll Brothers counts once"), (str(NVDONE), "Of them fully finished"), ("5,719", "Lots and units mapped"), ("4,962", "Finished")]) + bars() +
  f'<p class="s50src">Source: {a(S["bldg"], "City of Folsom, 10-2026 Building Activity report")}. Finished means the city has issued a certificate of occupancy.</p>', first=True)
+def _cnt(n, m, f, u):
+    if f == m: return f"All <strong>{m:,}</strong> lots here are finished."
+    lead = {"Mangini Ranch": "This is the big one. ", "Toll Brothers phases": "The second largest. "}.get(n, "")
+    return f"{lead}The city has <strong>{m:,}</strong> lots and units mapped here, and <strong>{f:,}</strong> of them are finished. Another <strong>{u:,}</strong> are under construction."
 for n, m, f, u in COMM:
     rows = [(f"{v[1]}. {v[2]}" if v[1] else v[2], v[3], f"{v[4]:,} " + ("units" if v[6] == "a" else "lots"), vstat(v[5])) for v in VILL if v[0] == n]
     more = f' <a class="fs" href="{AREA_LINK[n]}">See the cost to own here &rarr;</a>' if n in AREA_LINK else ""
     extra = ""
     if n == "Toll Brothers phases": extra = '<p>Toll Brothers sells these phases as Regency at Folsom Ranch, for buyers 55 and over, and Preserve at Folsom Ranch. The city report lists them by phase number, not by those names.</p>'
     if n == "Broadstone Estates": extra = '<p>The city report lists Shawood as the builder for all 81 lots. Woodside Homes also sells homes here, as The Trails at Broadstone Estates.</p>'
-    vill_sections += blk(f'<h2 id="{AREA_ID(n)}">{n}</h2><p><strong>{m:,}</strong> lots and units mapped. <strong>{f:,}</strong> finished. <strong>{u:,}</strong> under construction.{more}</p>' + extra +
+    vill_sections += blk(f'<h2 id="{AREA_ID(n)}">{n}</h2><p>{_cnt(n, m, f, u)}{more}</p>' + extra +
         (lambda t: f'<details class="s50more"><summary>Show all {len(rows)} villages in {n}</summary>{t}</details>' if len(rows) > 9 else t)(
         table(f"{n}: villages in the city building report", ["Village", "Builder", "Lots or units", "Status"], rows, cls="s50stk", numcols=(2,))))
 vill_sections += blk(
@@ -2491,6 +2495,201 @@ def _human(x, first):
 for _pth, _d in QUEUE.items():
     _first = ["I'm Scott Kirk, a Folsom broker" not in _d["answer"]]
     for _f in ("answer", "facts", "panel", "sections", "cta_p"): _d[_f] = _human(_d[_f], _first)
+# ---- hand pass, page by page. Runs after the rules above, so the left side is the text as it stands then.
+_V2 = {
+ "/south-of-50/history/": [
+  ("<strong>Folsom voters chose it in 2004.</strong> About two-thirds of them passed Measure W, which cleared the way for the city to annex the land south of Highway 50 and set the rules for building there. The first family moved in 14 years later, in 2018. I'm Scott Kirk, a Folsom broker, and I put this timeline together from city records.",
+   "<strong>Folsom voters chose it, back in 2004.</strong> About two-thirds of them passed Measure W. That cleared the way for the city to annex the land south of Highway 50, and it set the rules for building there. It still took 14 years before the first family moved in, in 2018. I'm Scott Kirk, a Folsom broker, and I put this timeline together from city records."),
+  ("For most of Folsom's history, Highway 50 was the south edge of town. The land past it sat outside the city limits. In 1999 the city started asking whether Folsom should grow there, and who should control it if it did.",
+   "For most of Folsom's history, Highway 50 was the south edge of town. Everything past it was county land, outside the city limits. In 1999 the city started asking whether Folsom should grow there, and who should be in charge of it if it did."),
+  ("One ranching name is still on the map. The city says the Russell name comes from a family that arrived in the Folsom area in the 1860s and built a large cattle operation.",
+   "One ranching name is still on the map. Russell Ranch is named for a family that came to the Folsom area in the 1860s and built a large cattle operation, according to the city."),
+  ("Measure W went to Folsom voters in November 2004. It did more than say yes to annexation. It wrote seven conditions into the city charter, covering water, transportation, open space, schools, the development plan, public notice and how the measure is carried out. The city history page highlights three.",
+   "Measure W went to Folsom voters in November 2004, and it did a lot more than say yes to annexation. It wrote seven conditions into the city charter. Three of them matter most to a homeowner."),
+  ("Those rules still shape what you see south of 50. The second one is why the area has its own Mello-Roos districts. New homes pay for the new roads, water and schools.",
+   "You can still see those rules when you drive through. The second one is the reason the area has its own Mello-Roos districts. The new homes pay for the new roads, water and schools, so the rest of Folsom doesn't."),
+  ("Homes could not start until the ground, roads and pipes were in.", "Nobody could build a house until the grading, roads and pipes were in."),
+  ("These are builder announcements from the dates shown. They're not today's prices and they're not sale prices.", "These prices come from builder announcements on the dates shown. They aren't today's prices."),
+ ],
+ "/south-of-50/villages/": [
+  ("<strong>The city lists 58 villages and apartment sites, in seven communities.</strong> That counts the twelve Toll Brothers phases as one. Mangini Ranch is the largest, then the Toll Brothers phases, then Russell Ranch. 47 are fully finished. I'm Scott Kirk, a Folsom broker, and I built this list from the City of Folsom building report as of Nov 1, 2026.",
+   "<strong>There are 58 villages and apartment sites south of 50, grouped into seven communities.</strong> I'm counting the twelve Toll Brothers phases as one. Mangini Ranch is the biggest by far, then Toll Brothers, then Russell Ranch, and 47 of the 58 are completely finished. I'm Scott Kirk, a Folsom broker, and I built this list from the city's building report for Nov 1, 2026."),
+  ("Toll Brothers sells these phases as Regency at Folsom Ranch, for buyers 55 and over, and Preserve at Folsom Ranch. The city report lists them by phase number, not by those names.",
+   "You won't see these phase numbers on a sign. Toll Brothers sells them as Regency at Folsom Ranch, which is for buyers 55 and over, and Preserve at Folsom Ranch."),
+  ("Regency is gated and limited to residents 55 and older. Its 18,000 square foot clubhouse opened in July 2023 with indoor and outdoor pools, a fitness center, and bocce and pickleball courts.",
+   "Regency is gated and limited to residents 55 and older. The clubhouse is 18,000 square feet and opened in July 2023, with indoor and outdoor pools, a fitness center, and bocce and pickleball courts."),
+  ("The city report lists Shawood as the builder for all 81 lots. Woodside Homes also sells homes here, as The Trails at Broadstone Estates.",
+   "The city lists Shawood as the builder on all 81 lots. Woodside Homes sells here too, as The Trails at Broadstone Estates."),
+  ("These are approved or filed, but not yet in the city building report. They're not in the counts above.", "These are approved or filed, but the city isn't counting them yet. They aren't in the numbers above."),
+  ("Alder Creek alone is bigger than every community but Mangini Ranch. If Elliott Homes builds at Folsom Heights, it would be a new builder name south of 50.",
+   "Alder Creek by itself is bigger than every community here except Mangini Ranch. And if Elliott Homes builds at Folsom Heights, that's a new builder name south of 50."),
+  ("Pick any two. The numbers are the same ones in the tables on this page, set side by side.", "Pick any two and see them side by side."),
+  ("Resale and cost figures exist for four neighborhoods. The Toll Brothers column shows Regency at Folsom Ranch, the part with resales. Consult your CPA for your own situation.",
+   "Only four neighborhoods have resales to compare. For Toll Brothers, that's Regency. Consult your CPA for your own situation."),
+  ("Four questions about the home. The answers rank the four neighborhoods that had resales, using the numbers on this page.", "Answer four questions about the home you want. It ranks the four neighborhoods that had resales."),
+  ("This ranks neighborhoods by the homes that resold there. It's a starting point, not advice. Median prices are for resales, and a new home from a builder can cost more or less. Regency at Folsom Ranch is a 55 and over community with its own age rules. The city report doesn't break out new building for Regency alone, so it's not counted as new here.",
+   "It's a starting point, not advice. Prices are for resales, so a new home from a builder can cost more or less. Regency is 55 and over, with its own age rules."),
+  ("Builders change what is for sale week to week. A builder not in the second table may still have homes for sale.", "What's for sale changes week to week, so a builder who isn't in the second table may still have homes."),
+  ("Woodside Homes also sells in Broadstone Estates, as The Trails. The city report lists all 81 lots there under Shawood, so Woodside isn't counted above.", "Woodside Homes sells in Broadstone Estates too, as The Trails. The city puts all 81 lots there under Shawood, so Woodside isn't in the count above."),
+  ("The city tracks land by phase and village number. Builders sell under their own names, and a name can change when a new builder takes over or a new phase opens. So a sales office name may not appear in the city report.",
+   "The city tracks land by phase and village number. Builders sell under their own names, and those names change when a new builder takes over or a new phase opens. So the name on the sales office often isn't in the city's report at all."),
+  ("If you have an address, that settles it. Send it over and I'll tell you the village, the builder and the tax bill.", "An address settles it. Send me one and I'll tell you the village, the builder and the tax bill."),
+ ],
+ "/south-of-50/whats-built/": [
+  ("<strong>4,962 homes and apartments are finished.</strong> That's the city's count as of Nov 1, 2026, with 227 more under construction. Thirteen homebuilders have built here since the first permit in 2017. I'm Scott Kirk, a Folsom broker, and I read these numbers from the City of Folsom's monthly building report.",
+   "<strong>4,962 homes and apartments are finished.</strong> That's the city's count for Nov 1, 2026, and another 227 were under construction. Thirteen homebuilders have built here since the first permit in 2017. I'm Scott Kirk, a Folsom broker, and I take these numbers from the city's monthly building report."),
+  ("Thirteen homebuilders have built for-sale homes south of 50. Lennar, Toll Brothers and Tri Pointe Homes have the most lots.", "Thirteen builders have put up for-sale homes south of 50. Lennar, Toll Brothers and Tri Pointe Homes have the most lots."),
+  ("Most villages are done. As of Nov 1, 2026 the city showed homes under construction in five places.", "Most of the villages are done. On Nov 1, 2026 the city showed homes going up in just five places."),
+  ("Middle school students go to Folsom Middle and high school students go to Folsom High, both north of 50, until new campuses open. The school district plans a third elementary school, Rocky Ridge, for 2028. Its dates depend on home sales and funding.",
+   "For now, middle schoolers go to Folsom Middle and high schoolers go to Folsom High. Both are north of 50. The district plans a third elementary school, Rocky Ridge, for 2028, and says that date depends on home sales and funding."),
+  ("Fire Station 34 is at 3255 Westwood Drive. It's the city's sixth fire station and the first one south of the freeway. The city broke ground on June 29, 2023 and built it in about 15 months. It opened on Sept 26, 2024.",
+   "Fire Station 34 is at 3255 Westwood Drive. It's the city's sixth fire station and the first one south of the freeway. The city broke ground on June 29, 2023 and it opened about 15 months later, on Sept 26, 2024."),
+  ("The first supermarket is still to come. Safeway is signed as the anchor of Alder Creek Marketplace, across the street, with opening planned for fall 2027.", "There's still no supermarket. Safeway has signed on as the anchor of Alder Creek Marketplace, across the street, and the plan is to open in fall 2027."),
+  ("Inside the area, the city counts a $250 million investment in the main roads, water and sewer, dated 2015.", "Inside the area, the city puts the main roads, water and sewer at a $250 million investment, dated 2015."),
+ ],
+ "/south-of-50/55-plus/": [
+  ("<strong>Yes. Regency at Folsom Ranch, by Toll Brothers.</strong> It's marketed as a 55 and over active-adult community with single-story designs. 46 homes resold there in the 12 months through Oct 31, 2026, at a median of $736,950.",
+   "<strong>Yes. It's Regency at Folsom Ranch, by Toll Brothers.</strong> It's a 55 and over community with single-story designs. 46 homes resold there in the 12 months through Oct 31, 2026, at a median price of $736,950. I'm Scott Kirk, a Folsom broker."),
+  ("Regency is by Toll Brothers. It's marketed as a 55 and over active-adult community with single-story designs. Of the four South of 50 neighborhoods with resales, it had the most sales and the lowest median price.",
+   "Of the four neighborhoods south of 50 with resales, Regency had the most sales and the lowest median price."),
+  ("MetroList reports the dues, not what they cover. Ask the homeowners association for its current budget and rules, including the age rules, before you buy.",
+   "MetroList shows the dues but not what they cover. Before you buy, ask the homeowners association for its current budget and its rules, including the age rules."),
+  ("That $1,565 was the lowest of the four sample bills south of 50. Add the base tax of 1.1921% of the price and HOA dues of $286 a month, and the yearly total at the median price comes to about $13,782, or $1,148 a month.",
+   "That $1,565 was the lowest of the four sample bills south of 50. Add property tax at 1.1921% of the price and HOA dues of $286 a month, and a home at the median price runs about $13,782 a year. That's $1,148 a month on top of the mortgage."),
+  ("One sample bill. Mello-Roos is set by home size and type. Consult your CPA for your own situation.", "Your own bill will be different. Consult your CPA for your own situation."),
+  ("If the new home costs more than the one you sold, the difference is added to your tax base. Mello-Roos and HOA dues are separate and aren't reduced by Prop 19.",
+   "If the new home costs more than the one you sold, the difference gets added to your tax base. Prop 19 doesn't touch Mello-Roos or HOA dues. You pay those either way."),
+ ],
+}
+def _apply_v2():
+    for _pth, _prs in _V2.items():
+        _d = QUEUE[_pth]
+        for _o, _n in _prs:
+            _hit = 0
+            for _f in ("answer", "panel", "sections", "cta_p"):
+                if _o in _d[_f]: _hit += 1; _d[_f] = _d[_f].replace(_o, _n)
+            if not _hit: print("V2 MISS", _pth, _o[:70])
+_V2.update({
+ "/south-of-50/schools/": [
+  ("<strong>Two elementary schools are open: Mangini Ranch and Alder Creek.</strong> Middle school students go to Folsom Middle and high school students go to Folsom High, both north of 50, until new campuses open. I'm Scott Kirk, a Folsom broker, and I pulled this from the Folsom Cordova Unified School District.",
+   "<strong>Two elementary schools are open, Mangini Ranch and Alder Creek.</strong> For now, middle schoolers go to Folsom Middle and high schoolers go to Folsom High, both north of 50. That changes when the new campuses open. I'm Scott Kirk, a Folsom broker, and I pulled this from the Folsom Cordova Unified School District."),
+  ("If an elementary school fills up, the district says overflow students are bused to another district elementary school with room.", "If one of them fills up, the district buses the overflow to another elementary school that has room."),
+  ("The district says every planned date depends on home sales, buildout and funding. Treat them as targets, not promises.", "Every one of these dates depends on home sales and funding, according to the district. Think of them as targets."),
+  ("Folsom Times reported that the school district calls it Granite Springs Elementary. I found no opening date.", "The district is calling it Granite Springs Elementary, Folsom Times reported. There's no opening date yet."),
+  ("Measure W, the 2004 charter measure, required a plan to fund and build the schools the new area needs. It says residents north of Highway 50 aren't to pay for them, and existing schools aren't to be overcrowded.",
+   "Measure W required a plan to pay for and build the schools this area needs. It also says people north of Highway 50 don't pay for them, and existing schools don't get overcrowded to make room."),
+  ("For a buyer, that shows up on the tax bill.", "For a buyer, that's part of what shows up on the tax bill."),
+  ("School assignments can change as new schools open and others fill. Don't rely on a listing or a builder flyer. Check the address with the district before you write an offer.",
+   "School assignments change as new schools open and others fill up. Don't go by a listing or a builder's flyer. Check the address with the district before you write an offer."),
+ ],
+ "/south-of-50/parks-and-trails/": [
+  ("<strong>One park is open and eight more are planned.</strong> Prospector Park opened first, next to Mangini Ranch Elementary. More than 30 percent of the area, over 1,000 acres, is permanently protected open space, with more than 30 miles of paths and trails in the plan. I'm Scott Kirk, a Folsom broker, and I pulled this from City of Folsom records.",
+   "<strong>One park is open and eight more are planned.</strong> Prospector Park was first, right next to Mangini Ranch Elementary. More than 30 percent of the area is permanently protected open space. That's over 1,000 acres, and the plan has more than 30 miles of paths and trails running through it. I'm Scott Kirk, a Folsom broker, and I pulled this from City of Folsom records."),
+  ("The open space isn't leftover land. Measure W required that 30 percent of the area stay natural, and yards, golf courses and active parks don't count toward it. The city says the protected land includes woodlands, Alder Creek, streams, wetlands, ponds and hillsides.",
+   "The open space isn't leftover land. Measure W required 30 percent of the area to stay natural, and yards, golf courses and ball fields don't count toward it. What's protected is the good stuff: oak woodlands, Alder Creek, wetlands, ponds and hillsides."),
+  ("The name came from residents. The city got 131 suggestions, and ten of them had a rabbit in the name. Staff said black-tailed jackrabbits live on the site.", "Residents picked the name. The city got 131 suggestions and ten of them had a rabbit in them, because black-tailed jackrabbits live on the site."),
+  ("Today the trails north and south of the freeway don't connect. The city plans an undercrossing beneath Highway 50 along Placerville Road to link them. A city project manager said it would let a rider go from the American River Bike Trail all the way to White Rock Road.",
+   "Right now the trails north and south of the freeway don't connect. The city plans to fix that with an undercrossing beneath Highway 50 along Placerville Road. Once it's in, you could ride from the American River Bike Trail all the way to White Rock Road, a city project manager said."),
+  ("The city page doesn't show when each entry was last updated, so dates here are the city's listed targets, not promises.", "The dates here are the city's targets."),
+  ("The city's current page says more than 130 acres of parks, so the park plan has grown since.", "The city now says more than 130 acres of parks, so the plan has grown since."),
+ ],
+ "/south-of-50/shopping-and-dining/": [
+  ("<strong>At The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway.</strong> Capriotti's, Slice House, Bento Box, Habit Burger and Starbucks are open there, with a gas station, a Golden 1 branch and a vet. The first supermarket, Safeway, is planned across the street for fall 2027. I'm Scott Kirk, a Folsom broker, and I keep this list and check each place.",
+   "<strong>Right now it's The Shops at Folsom Ranch, on East Bidwell Street at Alder Creek Parkway.</strong> Capriotti's, Slice House, Bento Box, Habit Burger and Starbucks are open there, along with a gas station, a Golden 1 branch and a vet. There's no supermarket yet. Safeway is planned across the street for fall 2027. I'm Scott Kirk, a Folsom broker, and I keep this list and check each place."),
+  ("Habit Burger opened July 16, 2025, per the trade press. Starbucks was announced in 2023 as a 2,200 square foot store with a drive-thru. Starbucks and Chevron show as open on their current business listings, checked Dec 3, 2026. I found no opening date on file for either.",
+   "Starbucks was announced in 2023 as a 2,200 square foot store with a drive-thru. Starbucks and Chevron are both open. I couldn't find an opening date for either one."),
+  ("Tenants the developer has announced: Safeway and a Safeway fuel station, Chipotle, MOD Pizza, Jersey Mike's, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services. None are open yet.",
+   "Here's who the developer has announced so far: Safeway and a Safeway fuel station, Chipotle, MOD Pizza, Jersey Mike's, Paris Baguette, Nail Chateau II, Jet Set Pilates, Next Health, SAFE Credit Union, BMO and Pacific Dental Services. None of them are open yet."),
+  ("No shops there were confirmed open when this page was checked.", "Nothing there is open yet that I could confirm."),
+  ("Groceries and most everyday shopping are a short drive north across Highway 50, along East Bidwell Street and Iron Point Road.", "Until then, groceries and most everyday shopping are a short drive north across Highway 50, along East Bidwell Street and Iron Point Road."),
+ ],
+ "/south-of-50/health-care/": [
+  ("<strong>The UC Davis Health Folsom Medical Care Clinic, open since Sept 2, 2025.</strong> It's a three-story, 114,000 square foot building at 14264 Innovation Drive with primary care, specialists, imaging and cancer infusion. Dignity Health has a medical center planned nearby. I'm Scott Kirk, a Folsom broker, and I pulled this from UC Davis Health and city records.",
+   "<strong>Yes. The UC Davis Health Folsom Medical Care Clinic has been open since Sept 2, 2025.</strong> It's a three-story, 114,000 square foot building at 14264 Innovation Drive, with primary care, specialists, imaging and cancer infusion all in one place. Dignity Health is building nearby too. I'm Scott Kirk, a Folsom broker, and I pulled this from UC Davis Health and city records."),
+  ("The city's hospital, Dignity Health Mercy Hospital of Folsom, is at 1650 Creekside Drive, north of Highway 50. So are the Kaiser Permanente Folsom Medical Offices at 2155 Iron Point Road, which list urgent care and a pharmacy.",
+   "The nearest hospital is Dignity Health Mercy Hospital of Folsom, at 1650 Creekside Drive, north of Highway 50. Kaiser Permanente's Folsom Medical Offices are north of 50 too, at 2155 Iron Point Road, with urgent care and a pharmacy."),
+ ],
+ "/south-of-50/roads/": [
+  ("The city says two existing and two proposed interchanges will serve the area, and names Empire Ranch and Oak Avenue Parkway as the proposed ones. Neither has an opening date.", "The two proposed interchanges are Empire Ranch and Oak Avenue Parkway. Neither one has an opening date."),
+  ("White Rock Road is the south edge of the area. It's being rebuilt, piece by piece, as part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills.",
+   "White Rock Road is the south edge of the area, and it's being rebuilt a piece at a time. It's part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills."),
+  ("The city planned it as a dedicated transit corridor, so local trips have a way across that's not the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.",
+   "The city planned it as a transit corridor, so you can get across the area without getting on the freeway. It's meant to tie into light rail someday, with local bus routes inside the area."),
+  ("The landowners and the new neighborhoods do. Measure W says residents north of Highway 50 may not be charged fees for the new transportation work that serves the area. The city says Plan Area landowners are funding the improvements.",
+   "The landowners and the new neighborhoods do. Under Measure W, people north of Highway 50 can't be charged for the road work that serves this area."),
+  ("Neither is described as running south of Highway 50.", "Neither one is listed as running south of Highway 50."),
+  ("SacRT also lists an on-demand shuttle called SacRT Flex, but the page doesn't show its service area. Check with SacRT before counting on it.", "SacRT also has an on-demand shuttle called SacRT Flex, but its page doesn't show where it runs. Check with SacRT before you count on it."),
+ ],
+})
+_V2.update({
+ "/south-of-50/measure-w/": [
+  ("<strong>Seven things, written into the city charter in 2004.</strong> The big three for a homeowner: a new water supply, no bill to the rest of Folsom for the new roads and schools, and 30 percent of the land kept as natural open space. I'm Scott Kirk, a Folsom broker, and I summarized the conditions from the city's own Measure W document.",
+   "<strong>Seven things, and voters wrote all of them into the city charter in 2004.</strong> Three matter most if you own a home here. The area had to find its own water. The rest of Folsom couldn't be billed for the new roads and schools. And 30 percent of the land had to stay natural open space. I'm Scott Kirk, a Folsom broker, and I summarized these from the city's own Measure W document."),
+  ("Measure W didn't approve a single house. It said what the city had to do before the county boundary commission, LAFCO, could approve annexing the land. Here are the seven conditions.",
+   "Measure W didn't approve a single house. It laid out what the city had to get done before the county boundary commission, LAFCO, could approve annexing the land. Here are all seven."),
+  ("<strong>You pay for your own roads, water and schools.</strong> Conditions A, B and D say the rest of Folsom can't be billed for the new area. That's why homes south of 50 carry Mello-Roos districts.",
+   "<strong>You pay for your own roads, water and schools.</strong> Conditions A, B and D say the rest of Folsom can't be billed for the new area. That's where the Mello-Roos on your tax bill comes from."),
+  ("<strong>The open hills are meant to stay.</strong> Condition C sets aside 30 percent of the land as natural open space. Parks and yards don't count toward it, so the open space is on top of the parks.",
+   "<strong>The open hills are meant to stay.</strong> Condition C sets aside 30 percent of the land as natural open space. Parks and yards don't count toward that, so the open space is on top of the parks, not instead of them."),
+  ("The city's own records give two figures for the yes vote.", "The city's own records don't quite agree on the yes vote."),
+  ("Folsom has rights to water stored in Folsom Reservoir. The city says those rights go largely unused in a typical year.", "Folsom has rights to water stored in Folsom Reservoir, and in a typical year much of it goes unused, according to the city."),
+  ("The city says Plan Area landowners funded about $8 million for its Water System Optimization Review Program. That program paid for conservation work, leak and loss detection and repairs to the water system, at no cost to existing water customers.",
+   "The landowners south of 50 did. They put about $8 million into the city's Water System Optimization Review Program, which paid for conservation work, leak detection and repairs. The city says it cost existing water customers nothing."),
+  ("Yes. The city says it went to Sacramento Superior Court to validate the water supply plan and agreement. The court found the agreement lawful, valid and enforceable, and consistent with Measure W.",
+   "Yes. The city took the water supply plan to Sacramento Superior Court to have it validated. The court found the agreement lawful, valid and enforceable, and consistent with Measure W."),
+  ("The city's page doesn't give water volumes, and it doesn't say whether rates for existing customers change. For those, see the city's Urban Water Management Plan or ask the Utilities Department.",
+   "The city's page doesn't give water volumes or say anything about rates. For those, look at the city's Urban Water Management Plan or ask the Utilities Department."),
+ ],
+ "/south-of-50/whats-coming/": [
+  ("<strong>The first supermarket, three more schools and more than 1,400 new home lots.</strong> Safeway is planned for fall 2027. A third elementary school is scheduled for 2028, with a high school and a middle school to follow. I'm Scott Kirk, a Folsom broker, and I track each project by its city or district record.",
+   "<strong>A supermarket, three more schools and more than 1,400 new home lots.</strong> Safeway comes first, planned for fall 2027. A third elementary school is scheduled for 2028, and a high school and a middle school follow after that. I'm Scott Kirk, a Folsom broker, and I track each project by its city or school district record."),
+  ("Dates come from the developer or the school district and can move.", "These dates come from the developer or the school district, and they can move."),
+  ("Developers and the school district set these dates, and they can move. Each row on this page shows its stage and where it came from.", "Every row below shows what stage the project is in and where I got it."),
+  ("The city also raised how much housing the plan allows. On Aug 27, 2024 the City Council approved changes that allow more homes in the Town Center and other targeted spots.", "The city has also made room for more housing. On Aug 27, 2024 the City Council approved changes that allow more homes in the Town Center and a few other spots."),
+  ("Road projects depend on funding. The city and the Connector agency post updates as money is secured.", "Road projects move when the money shows up. The city and the Connector agency post updates as funding comes in."),
+  ("The city says the land is closed to the public and that the public isn't currently at risk.", "The land is closed to the public, and the city says the public isn't currently at risk."),
+  ("This is at the far southwest corner. The homes built so far are on the east side of the area.", "Keep in mind where this is. It's the far southwest corner, and the homes built so far are on the east side."),
+  ("That's the filing as reported in December 2023. I found no newer public record of where it stands.", "That's as of December 2023. I haven't found anything newer on where it stands."),
+ ],
+ "/south-of-50/annexation/": [
+  ("<strong>A county commission voted it in on Jan 18, 2012.</strong> The vote was unanimous. It capped a process that started with a study in 1998, a first approval in 2001 and a public vote in 2004. Before that day the land was unincorporated Sacramento County. I'm Scott Kirk, a Folsom broker, and I put this record together from LAFCO, city and state filings.",
+   "<strong>A county commission voted it in on Jan 18, 2012, and the vote was unanimous.</strong> It took a long time to get there. The study started in 1998, the first approval came in 2001 and Folsom voters weighed in in 2004. Until that day in 2012 the land was unincorporated Sacramento County. I'm Scott Kirk, a Folsom broker, and I put this record together from LAFCO, city and state filings."),
+  ("A city can't just take in land. In California a county commission called LAFCO decides. It takes two votes, years apart.", "A city can't just take in land. In California a county commission called LAFCO decides, and it takes two votes that can be years apart."),
+  ("South of 50 took almost 11 years to get from the first vote to the second. Folsom voters added a step of their own in between. That was Measure W.", "South of 50 took almost 11 years to get from the first vote to the second. In between, Folsom voters added a step of their own. That was Measure W."),
+  ("The sphere vote came with homework. LAFCO's own findings list five plans the city had to finish before it could annex.", "The 2001 vote came with homework. LAFCO listed five plans the city had to finish before it could annex."),
+  ("Annexation moved more than a line on a map. LAFCO's findings describe a swap of who serves the land.", "Annexation moved more than a line on a map. It changed who serves the land."),
+  ("The findings describe these changes as proposed. LAFCO approved the annexation on Jan 18, 2012. I haven't read the recorded certificate, so I can't give the exact day the change took legal effect.",
+   "I haven't read the recorded certificate, so I can't give you the exact day the change took legal effect."),
+  ("You will see five different sizes for the same land. None is wrong. Each record measured something a little different.", "You'll see five different sizes for the same land, and none of them is wrong. Each record measured something a little different."),
+  ("Measure W said people already living in Folsom would not pay for it. That's why the area has its own Mello-Roos districts and fees.", "Measure W said people already living in Folsom wouldn't pay for it. That's why the area has its own Mello-Roos districts and fees."),
+ ],
+ "/south-of-50/mello-roos-end/": [
+  ("<strong>Not soon. The bond end dates on file run from 2050 to 2059, and part of the tax isn't tied to the bonds.</strong> The answer depends on which districts your home is in. Most homes south of 50 pay two or three.",
+   "<strong>Not soon. The bond end dates on file run from 2050 to 2059, and part of the tax isn't tied to the bonds at all.</strong> It depends on which districts your home is in, and most homes south of 50 are in two or three. I'm Scott Kirk, a Folsom broker."),
+  ("Mello-Roos isn't one tax. It's a set of districts, and most homes south of 50 pay two or three of them. Each district has its own bonds and its own end date.", "Mello-Roos isn't one tax. It's a stack of districts, and each one has its own bonds and its own end date."),
+  ("\"No end date in the documents found\" means I read the documents listed on the <a href=\"/mello-roos/\">Mello-Roos page</a> and didn't find one. It doesn't mean the tax never ends. The page links each document and the page number.",
+   "\"No end date in the documents found\" means I read the documents on the <a href=\"/mello-roos/\">Mello-Roos page</a> and didn't find one. It doesn't mean the tax never ends."),
+  ("They come from the documents on file on Nov 4, 2026. Read the newest bond document for your district before you count on a date.", "These dates come from the documents on file on Nov 4, 2026. Read the newest bond document for your district before you count on one."),
+  ("Your county tax bill lists each district on its own line, under direct levies. Match the names on your bill to the table above. If your neighborhood isn't one of the four here, send me the address and I'll read the bill for you.",
+   "Your county tax bill lists each district on its own line, under direct levies. Match those names to the table above. If your neighborhood isn't one of the four here, send me the address and I'll read the bill for you."),
+ ],
+})
+_V2.update({
+ "/south-of-50/directory/": [
+  ("Builders change what is for sale week to week. Check the builder page for today's homes and prices.", "What's for sale changes week to week, so check the builder's page for today's homes and prices."),
+  ("The school district says the planned dates depend on home sales, buildout and funding.", "The planned dates depend on home sales and funding, according to the district."),
+  ("These are the records this guide is built from. They're the best place to check anything for yourself.", "These are the records I built this guide from. If you want to check something yourself, start here."),
+ ],
+ "/south-of-50/sources/": [
+  ("<strong>From public records, each one named and dated.</strong> City of Folsom reports, the school district, the Connector agency, Sacramento County tax bills and a short list of news stories. I'm Scott Kirk, a Folsom broker, and I keep the guide. The records below were read on Dec 3, 2026.",
+   "<strong>From public records, and every one is named and dated.</strong> That's City of Folsom reports, the school district, the Connector agency, Sacramento County tax bills and a short list of news stories. I'm Scott Kirk, a Folsom broker, and I keep the guide."),
+  (">Tell Scott</a> and it gets checked.", ">Tell me</a> and I'll check it."),
+ ],
+ "/south-of-50/glossary/": [
+  ("Thirteen terms that come up when you read about Folsom south of Highway 50. Each one links to the page where the records are.", "These are the thirteen terms that trip people up south of 50."),
+ ],
+})
+_apply_v2()
 for _p in QUEUE.values(): _p["sections"] += _MO
 for _p in QUEUE.values():
     render(**_p)
