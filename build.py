@@ -657,6 +657,9 @@ page("/south-of-50/directory/",
 S.update({
  "council": "https://www.folsom.ca.us/government/city-council-and-commissions/council-meetings-agendas-and-minutes",
  "semi": "https://www.folsom.ca.us/home/showpublisheddocument/20730/638803242484000000",
+ "veranda_pp": "https://www.folsom.ca.us/home/showpublisheddocument/22618/638944036065930000",
+ "tcn_pp": "https://www.folsom.ca.us/home/showpublisheddocument/19965/638737577629700000",
+ "hills_pp": "https://www.folsom.ca.us/home/showpublisheddocument/19629/638695052707200000",
  "tollnoe": "https://ceqanet.lci.ca.gov/2008092051/44",
  "tollstaff": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/folsomca-meet-8dd88e3260824242a8ac2d1cac741b89/ITEM-Attachment-001-995efaa297f440e9b0c0458f7b01c850.pdf",
  "density": "https://folsom.ca.us/government/community-development/housing-services/targeted-multi-family-and-mixed-use-housing-study",
@@ -786,9 +789,9 @@ coming_sections = blk(
   ("Folsom Heights, Villages 4 to 8. 273 detached homes on about 53 acres, east of Empire Ranch Road. Applicant: Elliott Homes", "Design approved by the Planning Commission, reported Apr 29, 2026", a(S["ft_heights"], "Folsom Times")),
   ("Toll Brothers at Folsom Ranch, Phase 1A. 49 lots on about 8.8 acres, south of Mangini Parkway and west of East Bidwell Street", "Final map approved by the City Council in March 2026", a(S["ft_49"], "Folsom Times, Mar 12, 2026")),
   ("Javanifard and Zarghami project. A residential community on about 30 acres near 13953 Mangini Parkway", "State notice of determination filed Mar 20, 2026", a(S["javan"], "State CEQA record")),
-  ("Veranda at Folsom Heights. Detached townhomes", "Small-lot map went to the City Council Sept 23, 2025, as Resolution 11461", C("City council records")),
-  ("Town Center North", "Large-lot map approved by the City Council Jan 28, 2025", C("City council records")),
-  ("Hillsborough, Area 40", "Large-lot map before the City Council Dec 10, 2024, and listed by the city as approved", a(S["semi"], "City update, Mar 2025"))]) +
+  ("Veranda at Folsom Heights. Part of the Folsom Heights subdivision", "Small-lot map went to the City Council Sept 23, 2025, as Resolution 11461", a(S["veranda_pp"], "City council slides")),
+  ("Town Center North. Taylor Morrison and Build SF", "Large-lot map went to the City Council Jan 28, 2025. The city lists it as approved", a(S["tcn_pp"], "City council slides") + ", " + a(S["semi"], "City update, Mar 2025")),
+  ("Hillsborough, Area 40. Seven large lots near Prairie City Road and Mangini Parkway", "Large-lot map went to the City Council Dec 10, 2024. The city lists it as approved", a(S["hills_pp"], "City council slides") + ", " + a(S["semi"], "City update, Mar 2025"))]) +
  f'<p>The city also raised how much housing the plan allows. On Aug 27, 2024 the City Council approved changes that allow more homes in the Town Center and other targeted spots. Source: {a(S["density"], "City of Folsom housing study page")}.</p>'
  '<p>227 homes were already under construction as of Nov 1, 2026. <a href="/south-of-50/whats-built/#still-building">See where</a>.</p>') + blk(
  '<h2 id="shops-and-services">Shops and services</h2>' +
@@ -1687,18 +1690,18 @@ QUEUE["/south-of-50/villages/"]["faqs"] += pairs(_sq[:1])
 # ---- aerial photo (USDA NAIP via USGS The National Map, acquired June 21, 2022, public domain)
 S["naip"] = "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
 def aerial(cap):
-    return ('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg" width="1600" height="1280" loading="lazy" '
-            'alt="Aerial photo of Folsom south of Highway 50, taken June 21, 2022. Highway 50 runs across the upper part of the picture. '
-            'East Bidwell Street runs north to south through the middle. New streets and homes fill the land east of East Bidwell Street. '
-            'The land to the west is still open grass and oak woodland.">'
-            f'<figcaption>{cap} Photo: USDA National Agriculture Imagery Program, June 21, 2022, from the '
+    return ('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2024.jpg" width="1600" height="1280" loading="lazy" '
+            'alt="Aerial photo of Folsom south of Highway 50, taken June 14, 2024. Highway 50 runs across the upper part of the picture. '
+            'East Bidwell Street runs north to south through the middle. Streets and homes fill most of the land east of it and spread west of it. '
+            'Open grass and oak woodland remain on the west side.">'
+            f'<figcaption>{cap} Photo: USDA National Agriculture Imagery Program, June 14, 2024, from the '
             f'{a(S["naip"], "U.S. Geological Survey")}. Public domain.</figcaption></figure>')
 def add_aerial(path, hid, cap):
     d = QUEUE[path]; s = d["sections"]
     a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
     d["sections"] = s[:k] + aerial(cap) + s[k:]
-add_aerial("/south-of-50/", "how-fast", 'South of 50 from the air in June 2022. Highway 50 runs across the top. East Bidwell Street runs down the middle. Homes were going up east of it. The land to the west was still open.')
-add_aerial("/south-of-50/history/", "the-firsts-since-then", 'Four years after the first family moved in. Highway 50 runs across the top and East Bidwell Street down the middle.')
+add_aerial("/south-of-50/", "how-fast", 'South of 50 from the air in June 2024.')
+add_aerial("/south-of-50/history/", "the-firsts-since-then", 'Six years after the first family moved in. Highway 50 runs across the top and East Bidwell Street down the middle.')
 def city_photo(path, hid, fn, w, h, alt, cap, src):
     d = QUEUE[path]; s = d["sections"]
     a0 = s.index(f'<h2 id="{hid}">'); j = s.index('</section>', a0); k = s.rindex('</div>', a0, j)
@@ -2220,11 +2223,11 @@ _calc = blk('<h2 id="cost-calculator">What would it cost me to own here?</h2>' +
  '<div class="ln"><span>HOA dues</span><b id="s50o3">$0</b></div>'
  '<div class="tot"><span id="s50oy">$12,479 <small>a year</small></span><span id="s50om">$1,040 <small>a month</small></span></div></div></div>'
  '<p class="note">This is an estimate. The tax rate is the 2026-27 rate on bills south of 50. Mello-Roos and district charges come from one real bill per neighborhood and change with home size, type and phase. HOA dues are the median of the sales that had them. A new purchase can also bring a one-time supplemental tax bill. Consult your CPA for your own situation. <a href="/method/">See the method</a> and the <a href="/mello-roos/">Mello-Roos page</a>.</p>')
-_slider = ('<figure class="s50ba" id="s50ba" style="--p:50%"><img src="/south-of-50/south-of-50-aerial-2022.jpg" width="1600" height="1280" loading="lazy" alt="Aerial photo of Folsom south of Highway 50 on June 21, 2022. New streets and homes fill the land east of East Bidwell Street.">'
+_slider = ('<figure class="s50ba" id="s50ba" style="--p:50%"><img src="/south-of-50/south-of-50-aerial-2024.jpg" width="1600" height="1280" loading="lazy" alt="Aerial photo of Folsom south of Highway 50 on June 14, 2024. Streets and homes fill most of the land east of East Bidwell Street and spread west of it.">'
  '<div class="old"><img src="/south-of-50/south-of-50-aerial-2012.jpg" width="1600" height="1280" loading="lazy" alt="Aerial photo of the same land on June 28, 2012. South of Highway 50 it is open grass and oak woodland with no streets."></div>'
- '<span class="bar" aria-hidden="true"></span><span class="tag l">2012</span><span class="tag r">2022</span>'
- '<input type="range" min="0" max="100" value="50" aria-label="Slide to compare 2012 with 2022"></figure>'
- f'<p class="s50src">Drag across the photo. Left is June 28, 2012. Right is June 21, 2022. Highway 50 runs across the top and East Bidwell Street down the middle. Photos: USDA National Agriculture Imagery Program, public domain, from the {a(S["naip"], "U.S. Geological Survey")} and the {a("https://planetarycomputer.microsoft.com/dataset/naip", "Microsoft Planetary Computer")}.</p>')
+ '<span class="bar" aria-hidden="true"></span><span class="tag l">2012</span><span class="tag r">2024</span>'
+ '<input type="range" min="0" max="100" value="50" aria-label="Slide to compare 2012 with 2024"></figure>'
+ f'<p class="s50src">Drag across the photo. Left is June 28, 2012. Right is June 14, 2024. Highway 50 runs across the top and East Bidwell Street down the middle. Photos: USDA National Agriculture Imagery Program, public domain, from the {a(S["naip"], "U.S. Geological Survey")} and the {a("https://planetarycomputer.microsoft.com/dataset/naip", "Microsoft Planetary Computer")}.</p>')
 _JS = ('<script data-s50>(function(){var d=document;d.documentElement.classList.add("js");'
  'function sel(k){d.querySelectorAll("[data-v]").forEach(function(e){e.classList.toggle("on",e.getAttribute("data-v")===k)})}'
  'd.querySelectorAll(".s50dot,.s50pick button").forEach(function(b){b.addEventListener("click",function(){sel(b.getAttribute("data-v"))})});sel("mangini");'
@@ -2239,34 +2242,36 @@ _JS = ('<script data-s50>(function(){var d=document;d.documentElement.classList.
  '})();</script>')
 _ov = QUEUE["/south-of-50/"]
 _ov["sections"] += _explore + _calc
-_s = _ov["sections"]; _a0 = _s.index('<h2 id="how-fast">'); _f0 = _s.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg"', _a0); _f1 = _s.index('</figure>', _f0) + 9
+_s = _ov["sections"]; _a0 = _s.index('<h2 id="how-fast">'); _f0 = _s.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2024.jpg"', _a0); _f1 = _s.index('</figure>', _f0) + 9
 _YRS = [("2012", "June 28, 2012", "Five months after the annexation vote. Grass and oak woodland, and no streets."),
         ("2014", "June 21, 2014", "Two years on. The land is still open."),
         ("2016", "June 20, 2016", "Still no streets in the photo. The city issued the first home building permit the next year, in 2017."),
         ("2018", "July 14, 2018", "The first streets and graded lots show up east of East Bidwell Street. The first home was occupied this year."),
         ("2020", "June 17, 2020", "Whole neighborhoods now stand east of East Bidwell Street."),
-        ("2022", "June 21, 2022", "Building reaches north toward the freeway and west across East Bidwell Street. White Rock Road reopened as a four-lane expressway that October.")]
+        ("2022", "June 21, 2022", "Building reaches north toward the freeway and west across East Bidwell Street. White Rock Road reopened as a four-lane expressway that October."),
+        ("2024", "June 14, 2024", "Homes fill most of the land east of East Bidwell Street, and neighborhoods spread west of it along White Rock Road."),
+        ("2026", "Nov 11, 2026", "The newest picture, from a satellite, so it shows less detail. Fresh grading shows on open land to the west, and the open corner by the freeway on the east side is being built on.")]
 _grow = ('<style>.s50gr{max-width:none !important;margin:18px 0 0}.s50gr figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#ddd}.s50gr img{display:block;width:100%;height:auto}'
  '.s50grb{display:none;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}.js .s50grb{display:flex}.s50grb button{font:inherit;font-size:16px;font-weight:700;min-height:46px;min-width:64px;padding:0 12px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums}'
  '.s50grb button.on{background:var(--ink);color:#fff}.s50grb .play{background:var(--yel);border-color:var(--ink)}.s50grc{margin:12px 0 0;font-size:17px;min-height:3.2em}.s50grc b{display:block}'
  '.js .s50grl{display:none}.s50grl{margin:12px 0 0;padding-left:20px;font-size:16px}</style>'
  '<div class="s50gr" id="s50gr" data-y=\'' + json.dumps([list(y) for y in _YRS]).replace("'", "&#39;") + '\'>'
- '<figure><img id="s50gri" src="/south-of-50/south-of-50-aerial-2022-s.jpg" width="1200" height="960" loading="lazy" alt="Aerial photo of Folsom south of Highway 50 on June 21, 2022. Streets and homes fill the land east of East Bidwell Street."></figure>'
- '<div class="s50grb" role="group" aria-label="Pick a year"><button type="button" class="play" aria-label="Play all six years">&#9654; Play</button>' + ''.join(f'<button type="button" data-i="{i}">{y[0]}</button>' for i, y in enumerate(_YRS)) + '</div>'
- '<p class="s50grc" aria-live="polite"><b>June 21, 2022</b>' + _YRS[5][2] + '</p>'
+ '<figure><img id="s50gri" src="/south-of-50/south-of-50-aerial-2026-s.jpg" width="1200" height="960" loading="lazy" alt="Satellite photo of Folsom south of Highway 50 on Nov 11, 2026."></figure>'
+ '<div class="s50grb" role="group" aria-label="Pick a year"><button type="button" class="play" aria-label="Play all eight pictures">&#9654; Play</button>' + ''.join(f'<button type="button" data-i="{i}">{y[0]}</button>' for i, y in enumerate(_YRS)) + '</div>'
+ '<p class="s50grc" aria-live="polite"><b>' + _YRS[-1][1] + '</b>' + _YRS[-1][2] + '</p>'
  '<ol class="s50grl">' + ''.join(f'<li><strong>{y[1]}.</strong> {y[2]}</li>' for y in _YRS) + '</ol></div>'
- f'<p class="s50src">Six public aerial photos of the same land, two years apart. Highway 50 runs across the top and East Bidwell Street down the middle. Photos: USDA National Agriculture Imagery Program, public domain, from the {a("https://planetarycomputer.microsoft.com/dataset/naip", "Microsoft Planetary Computer")} and the {a(S["naip"], "U.S. Geological Survey")}.</p>')
+ f'<p class="s50src">The same land, 2012 to 2026. Highway 50 runs across the top and East Bidwell Street down the middle. 2012 to 2024: USDA National Agriculture Imagery Program aerial photos, public domain, from the {a("https://planetarycomputer.microsoft.com/dataset/naip", "Microsoft Planetary Computer")} and the {a(S["naip"], "U.S. Geological Survey")}. 2026: contains modified {a("https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a", "Copernicus Sentinel data")}, 2026. The newest public aerial photo is from 2024.</p>')
 _ov["sections"] = _s[:_f0] + _grow + _s[_f1:]
 _JSG = ('<script data-s50>document.documentElement.classList.add("js");document.addEventListener("DOMContentLoaded",function(){var d=document,g=d.getElementById("s50gr");if(!g)return;'
- 'var Y=JSON.parse(g.getAttribute("data-y")),im=d.getElementById("s50gri"),cap=g.querySelector(".s50grc"),bs=g.querySelectorAll("button[data-i]"),pl=g.querySelector(".play"),t=null,base=im.getAttribute("src").replace(/2022-s\\.jpg$/,"");'
+ 'var Y=JSON.parse(g.getAttribute("data-y")),im=d.getElementById("s50gri"),cap=g.querySelector(".s50grc"),bs=g.querySelectorAll("button[data-i]"),pl=g.querySelector(".play"),t=null,base=im.getAttribute("src").replace(/\\d{4}-s\\.jpg$/,"");'
  'function show(i){var y=Y[i];im.src=base+y[0]+"-s.jpg";im.alt="Aerial photo of Folsom south of Highway 50 on "+y[1]+". "+y[2];cap.innerHTML="<b>"+y[1]+"</b>"+y[2];bs.forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-i")===i)})}'
  'function stop(){if(t){clearInterval(t);t=null;pl.innerHTML="&#9654; Play"}}'
  'bs.forEach(function(b){b.addEventListener("click",function(){stop();show(+b.getAttribute("data-i"))})});'
- 'pl.addEventListener("click",function(){if(t){stop();return}Y.forEach(function(y){var p=new Image();p.src=base+y[0]+"-s.jpg"});var i=0;show(0);pl.innerHTML="&#10073;&#10073; Pause";t=setInterval(function(){i++;if(i>=Y.length){stop();return}show(i)},1600)});show(5)});</script>')
+ 'pl.addEventListener("click",function(){if(t){stop();return}Y.forEach(function(y){var p=new Image();p.src=base+y[0]+"-s.jpg"});var i=0;show(0);pl.innerHTML="&#10073;&#10073; Pause";t=setInterval(function(){i++;if(i>=Y.length){stop();return}show(i)},1600)});show(Y.length-1)});</script>')
 _ov["sections"] += _JSG
 # the two-photo drag slider moves to the History page
 _h = QUEUE["/south-of-50/history/"]; _hs = _h["sections"]
-_hf0 = _hs.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2022.jpg"'); _hf1 = _hs.index('</figure>', _hf0) + 9
+_hf0 = _hs.index('<figure class="s50mapfig"><img src="/south-of-50/south-of-50-aerial-2024.jpg"'); _hf1 = _hs.index('</figure>', _hf0) + 9
 _h["sections"] = _hs[:_hf0] + _INTER_CSS + _slider + _hs[_hf1:] + ('<script data-s50>document.addEventListener("DOMContentLoaded",function(){var ba=document.getElementById("s50ba");if(ba){var r=ba.querySelector("input");r.addEventListener("input",function(){ba.style.setProperty("--p",r.value+"%")})}});</script>')
 # ---- page search, section chips and the two-community compare
 _FILT_CSS = ('<style>main [hidden]{display:none !important}.s50filt{display:none}.js .s50filt{display:block}.s50filt h2{margin-bottom:8px}.s50filt label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}'
@@ -2381,7 +2386,7 @@ _MO = ('<style>.s50prog{position:fixed;left:0;top:0;height:4px;width:0;backgroun
  'var end=parseFloat(mm[2].replace(/,/g,"")+(mm[3]||"")),dec=mm[3]?mm[3].length-1:0,com=mm[2].indexOf(",")>-1;if(!(end>0)||(!com&&!dec&&end>=1900&&end<=2100))return;var t0=performance.now();'
  'b.style.fontVariantNumeric="tabular-nums";(function st(now){var p=Math.min(1,(now-t0)/1100),v=end*(1-Math.pow(1-p,3)),sv=dec?v.toFixed(dec):String(Math.round(v));if(com)sv=sv.replace(/\\B(?=(\\d{3})+(?!\\d))/g,",");'
  'if(p<1){b.textContent=mm[1]+sv+mm[4];requestAnimationFrame(st)}else b.textContent=full})(t0)})},{threshold:.6});[].forEach.call(m.querySelectorAll(".s50tile b"),function(b){if(!b.children.length)co.observe(b)});'
- # the six aerial photos start playing once when they scroll into view
+ # the aerial photos start playing once when they scroll into view
  'var g=d.getElementById("s50gr"),pl=g&&g.querySelector(".play");if(pl){var go=new IntersectionObserver(function(es){if(es[0].isIntersecting){go.disconnect();if(!g.dataset.touched)pl.click()}},{threshold:.6});go.observe(g);'
  'g.addEventListener("pointerdown",function(){g.dataset.touched="1"},true)}'
  '});</script>')
@@ -2457,10 +2462,11 @@ _pull("/south-of-50/measure-w/", "what-it-means-for-a-homeowner", "Measure W did
 _HZ = [("2001", "The county commission says this is where Folsom will grow.", None, False), ("2004", "Folsom voters pass Measure W.", None, True),
        ("2011", "The City Council adopts the plan.", None, False), ("2012", "The land is annexed. It's still open grassland.", "south-of-50-aerial-2012-s.jpg", True),
        ("2017", "The first building permit for a home.", None, False), ("2018", "The first home is occupied.", "south-of-50-aerial-2018-s.jpg", True),
-       ("2022", "Four years of building, seen from above.", "south-of-50-aerial-2022-s.jpg", False)]
-add_fig("/south-of-50/history/", "the-short-version", '<h3>Twenty years, left to right</h3><div class="s50hz" tabindex="0" role="group" aria-label="Timeline from 2001 to 2022. Scroll sideways.">' + "".join(
-    f'<article{" class=key" if key else ""}>' + (f'<img src="/south-of-50/{im}" loading="lazy" alt="Aerial photo of the land south of Highway 50 in {yr}.">' if im else f'<div class="ph" aria-hidden="true">{yr[2:]}</div>') +
-    f'<div class="t"><b>{yr}</b><p>{tx}</p></div></article>' for yr, tx, im, key in _HZ) + '</div><p class="s50hzn">Swipe sideways. Aerial photos: USDA National Agriculture Imagery Program, public domain.</p>')
+       ("2024", "Six years of building, seen from above.", "south-of-50-aerial-2024-s.jpg", False),
+       ("2026", "From a satellite in November. Still building.", "south-of-50-aerial-2026-s.jpg", True)]
+add_fig("/south-of-50/history/", "the-short-version", '<h3>Twenty years, left to right</h3><div class="s50hz" tabindex="0" role="group" aria-label="Timeline from 2001 to 2026. Scroll sideways.">' + "".join(
+    f'<article{" class=key" if key else ""}>' + (f'<img src="/south-of-50/{im}" loading="lazy" alt="{"Satellite" if yr == "2026" else "Aerial"} photo of the land south of Highway 50 in {yr}.">' if im else f'<div class="ph" aria-hidden="true">{yr[2:]}</div>') +
+    f'<div class="t"><b>{yr}</b><p>{tx}</p></div></article>' for yr, tx, im, key in _HZ) + '</div><p class="s50hzn">Swipe sideways. Aerial photos: USDA National Agriculture Imagery Program, public domain. 2026: contains modified Copernicus Sentinel data.</p>')
 # ---- voice pass. Same facts, written the way Scott talks. Old line on the left, new line on the right. (started Dec 8, 2026)
 _RES_OLD = "Regency is the 55 and over community, and every sale there was a single-story home. Russell Ranch had the highest median. Mangini Ranch had the lowest yearly cost, because few of its sales carried HOA dues."
 _RES_NEW = "A few things stand out. Regency is the 55 and over community, and every one of its 46 sales was a single-story. Russell Ranch had the highest median price. Mangini Ranch came out cheapest to own by the year, mostly because few of the homes that sold there had HOA dues."
@@ -2781,7 +2787,7 @@ _apply_v2()
 # ---- look: a photo across the top of every page, dark bands, icons on the cards, photos by the map (Dec 8, 2026)
 _BN = {  # page: (file, alt, vertical focus, credit)
  "": ("the-shops-at-folsom-ranch-sign.jpg", "The Shops at Folsom Ranch monument sign, with a covered patio and shops behind it under a blue sky.", "42%", ""),
- "history": ("south-of-50-aerial-2022-s.jpg", "Aerial photo of Folsom south of Highway 50 in June 2022, with new neighborhoods across former ranch land.", "40%", "USDA NAIP, June 21, 2022"),
+ "history": ("south-of-50-aerial-2024-s.jpg", "Aerial photo of Folsom south of Highway 50 in June 2024, with new neighborhoods across former ranch land.", "40%", "USDA NAIP, June 14, 2024"),
  "measure-w": ("the-white-rocks.jpg", "White quartz rocks on an open grass hillside south of Highway 50, with homes on the ridge above.", "40%", ""),
  "annexation": ("south-of-50-aerial-2012-s.jpg", "Aerial photo of the land south of Highway 50 in June 2012, open grassland before any homes were built.", "40%", "USDA NAIP, June 28, 2012"),
  "whats-built": ("fire-station-34-street-view.jpg", "Folsom Fire Station 34, a red building with glass engine bay doors and the number 34 on its tower.", "45%", ""),
