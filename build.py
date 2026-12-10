@@ -662,6 +662,9 @@ S.update({
  "density": "https://folsom.ca.us/government/community-development/housing-services/targeted-multi-family-and-mixed-use-housing-study",
  "jpa": "https://www.connectorjpa.com/project-overview",
  "transport": "https://www.folsom.ca.us/government/community-development/planning-services/folsom-plan-area/transportation-and-infrastructure",
+ "erri": "https://folsomca.portal.civicclerk.com/event/132/files/report/94",
+ "erri_pp": "https://folsomca.portal.civicclerk.com/event/132/files/attachment/168",
+ "ft_erri": "https://folsomtimes.com/folsom-approves-10-72m-design-agreement-for-empire-ranch-road-interchange-project/",
  "parks": "https://www.folsom.ca.us/Home/Components/News/News/3254/211?npage=4",
  "aces": "https://www.abc10.com/article/news/local/fcusd-board-approves-construction-of-alder-creek-elementary-school-folsom/103-b9d8e321-cc1f-4f68-aa87-7fefd1c25fec",
  "kfbk": "https://kfbk.iheart.com/featured/the-afternoon-news-with-kitty-o-neal/content/2020-02-11-folsom-cordova-will-break-ground-on-first-new-school-in-over-a-decade/",
@@ -808,13 +811,14 @@ coming_sections = blk(
  '<h2 id="roads">Roads</h2>' +
  ctable("Road work on the way", [
   ("White Rock Road expressway, Phase 2. East Bidwell Street to Latrobe Road, 2.5 miles", "Active project, budgeted at $40 million", a(S["jpa"], "Connector JPA")),
-  ("New Highway 50 interchanges at Empire Ranch Road and Oak Avenue Parkway", "Planned by the city", a(S["transport"], "City of Folsom"))]) +
+  ("New Highway 50 interchange at Empire Ranch Road", "In final design. The city's timeline shows bids in August 2028 and construction in 2029 to 2030, pending funding", a(S["erri_pp"], "City of Folsom, Dec 8, 2026")),
+  ("New Highway 50 interchange at Oak Avenue Parkway", "Planned by the city. No date", a(S["transport"], "City of Folsom"))]) +
  '<p class="note">Road projects depend on funding. The city and the Connector agency post updates as money is secured.</p>')
 coming_faqs = pairs([
  ("When is the Safeway opening in Folsom Ranch?", "The developer of Alder Creek Marketplace plans to open in fall 2027. Safeway is the anchor, with a fuel station. The center is at East Bidwell Street and Alder Creek Parkway."),
  ("What is being built south of 50 in Folsom?", "As of Nov 1, 2026, 227 homes were under construction. Alder Creek Marketplace, with the first supermarket, is planned to open in fall 2027. A third elementary school is scheduled for 2028."),
  ("How many more homes are coming to Folsom Ranch?", "The largest project on the way is Toll Brothers at Alder Creek, with 1,424 home lots on about 464 acres. The city has mapped 5,719 lots and units so far."),
- ("Will there be a new freeway interchange for Folsom Ranch?", "The city's plan lists new Highway 50 interchanges at Empire Ranch Road and Oak Avenue Parkway. They depend on funding, and no opening date is set."),
+ ("Will there be a new freeway interchange for Folsom Ranch?", "Two are planned, at Empire Ranch Road and Oak Avenue Parkway. Empire Ranch is in final design. The city's timeline shows bids in August 2028 and construction in 2029 to 2030, pending funding. Oak Avenue Parkway has no date."),
 ])
 page("/south-of-50/whats-coming/",
  "What's Coming South of 50 in Folsom: Safeway, Schools, Homes and Roads",
@@ -977,8 +981,14 @@ roads_sections = blk(
  tiles([("2", "Highway 50 interchanges serve the area today"), ("2", "More are proposed"), ("34", "Miles in the full Capital SouthEast Connector"), ("11", "Connector miles delivered so far")]) +
  table("Highway 50 interchanges for South of 50", ["Interchange", "Status"], [
   ("East Bidwell Street", "Existing"), ("Prairie City Road", "Existing"),
-  ("Empire Ranch Road", "Proposed"), ("Oak Avenue Parkway", "Proposed")]) +
- f'<p class="note">The city says two existing and two proposed interchanges will serve the area, and names Empire Ranch and Oak Avenue Parkway as the proposed ones. Neither has an opening date. Source: {a(S["transport"], "City of Folsom")}.</p>', first=True) + blk(
+  ("Empire Ranch Road", "In final design. Bids targeted for August 2028"), ("Oak Avenue Parkway", "Proposed")]) +
+ f'<p class="note">Neither proposed interchange has an opening date. Source: {a(S["transport"], "City of Folsom")}.</p>', first=True) + blk(
+ '<h2 id="empire-ranch-interchange">The Empire Ranch Road interchange</h2>'
+ '<p>This is the one that is moving. It would be a new way over Highway 50 on the east side, with freeway ramps, running parallel to East Bidwell Street. The city says the point is to take pressure off East Bidwell.</p>'
+ '<p>On Dec 8, 2026 the City Council took up a $10,721,052 contract with Dewberry Engineers for final design, right of way and utility work. The Folsom Times reported it was approved.</p>'
+ '<p>The city puts construction at about $120 million. Its timeline shows the job going out to bid in August 2028 and construction in 2029 to 2030, pending funding.</p>'
+ '<p>If only part of the money comes in, the city would build it in phases. Phase 1 is the bridge over Highway 50 and the roads that tie into it, with no ramps. The eastbound ramps and the westbound ramps would follow.</p>' +
+ f'<p class="s50src">Sources: {a(S["erri"], "City of Folsom, staff report for Dec 8, 2026")} and {a(S["erri_pp"], "council presentation")}. {a(S["ft_erri"], "Folsom Times, Dec 9, 2026")}.</p>') + blk(
  '<h2 id="white-rock-road">White Rock Road and the Capital SouthEast Connector</h2>'
  '<p>White Rock Road is the south edge of the area. It is being rebuilt, piece by piece, as part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills.</p>' +
  tl([("2015", False, "Highway 50 interchange at Silva Valley Parkway.", "The east end of the Connector, in El Dorado Hills."),
@@ -994,10 +1004,10 @@ roads_sections = blk(
  '<p>The landowners and the new neighborhoods do. Measure W says residents north of Highway 50 may not be charged fees for the new transportation work that serves the area. The city says Plan Area landowners are funding the improvements.</p>'
  '<p>For a homeowner, that is part of what Mello-Roos covers. <a href="/mello-roos/">See Mello-Roos by neighborhood</a>, or <a href="/south-of-50/measure-w/">read what Measure W required</a>.</p>')
 roads_faqs = pairs([
- ("Which Highway 50 exits serve Folsom Ranch?", "Two interchanges serve the area today, East Bidwell Street and Prairie City Road. The city has proposed two more, at Empire Ranch Road and Oak Avenue Parkway. Neither has an opening date."),
+ ("Which Highway 50 exits serve Folsom Ranch?", "Two interchanges serve the area today, East Bidwell Street and Prairie City Road. The city has proposed two more, at Empire Ranch Road and Oak Avenue Parkway. Empire Ranch is in final design. Neither has an opening date."),
  ("Is White Rock Road in Folsom finished?", "The stretch from Prairie City Road to East Bidwell Street was rebuilt as a four-lane expressway, with a ribbon cutting on Oct 26, 2022. The next phase, East Bidwell Street to Latrobe Road, is 2.5 miles, budgeted at $40 million, and still needs construction funding."),
  ("What is the Capital SouthEast Connector?", "A 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills. In Folsom it runs along White Rock Road, the south edge of the area. The Connector agency says 11 miles have been delivered."),
- ("Will there be a new Highway 50 interchange at Empire Ranch Road?", "The City of Folsom lists a new interchange at Empire Ranch Road as proposed, along with one at Oak Avenue Parkway. No opening date is set."),
+ ("Will there be a new Highway 50 interchange at Empire Ranch Road?", "Yes, it's planned, and it's in final design. On Dec 8, 2026 the City Council took up a $10.7 million design contract. The city's timeline shows bids in August 2028 and construction in 2029 to 2030, pending funding. Construction is estimated at about $120 million."),
  ("Is there public transit south of 50 in Folsom?", "The plan includes a dedicated transit corridor on Alder Creek Parkway, meant to link to regional light rail, plus local bus routes. Check with the city or SacRT for what runs today."),
 ])
 page("/south-of-50/roads/",
@@ -1006,11 +1016,11 @@ page("/south-of-50/roads/",
  "Roads", "South of 50 · Roads", "How do you get in and out of South of 50 in Folsom?",
  "<strong>Two Highway 50 interchanges serve it today: East Bidwell Street and Prairie City Road.</strong> Two more are proposed, at Empire Ranch Road and Oak Avenue Parkway. Along the south edge, White Rock Road is now a four-lane expressway from Prairie City Road to East Bidwell Street. Folsom broker Scott Kirk pulled this from city and Connector agency records.",
  ["<strong>Open now:</strong> the East Bidwell Street and Prairie City Road interchanges.",
-  "<strong>Proposed:</strong> interchanges at Empire Ranch Road and Oak Avenue Parkway. No dates.",
+  "<strong>Planned:</strong> interchanges at Empire Ranch Road and Oak Avenue Parkway. Empire Ranch is in final design, with bids targeted for August 2028.",
   "<strong>Next road project:</strong> White Rock Road from East Bidwell Street to Latrobe Road."],
  '<h2 id="at-a-glance">Roads at a glance</h2>' + stamp(f'City and Connector agency records, read <time datetime="{TODAY}">{TODAY_TXT}</time>') +
  table("In and out of South of 50", [], [("East Bidwell St at Hwy 50", "Open"), ("Prairie City Rd at Hwy 50", "Open"),
-  ("Empire Ranch Rd at Hwy 50", "Proposed"), ("Oak Avenue Pkwy at Hwy 50", "Proposed"),
+  ("Empire Ranch Rd at Hwy 50", "In final design"), ("Oak Avenue Pkwy at Hwy 50", "Proposed"),
   ("White Rock Rd expressway, Phase 1", "Open"), ("White Rock Rd expressway, Phase 2", "By 2030, needs funding")], numcols=(1,)) +
  f'<p class="note">Sources: {a(S["transport"], "City of Folsom")} and the {a(S["jpa"], "Connector JPA")}.</p>',
  roads_sections, roads_faqs, CTA_H2, CTA_P, btn2=("#white-rock-road", "See the White Rock Road timeline"))
@@ -1911,7 +1921,7 @@ _ov["sections"] = _ov["sections"].replace(_k2, _k2 + _chooser)
 _FIT = [("Regency at Folsom Ranch", 736950, 46, 46, 286, False, "A 55 and over community by Toll Brothers.", "/south-of-50/55-plus/"),
         ("Mangini Ranch", 767500, 4, 16, 0, True, "The largest community, with both elementary schools and the first park.", "/mangini-ranch/"),
         ("White Rock Springs Ranch", 922000, 3, 11, 120, False, "Every home the city lists here is finished, so it is resales only.", "/white-rock-springs-ranch/"),
-        ("Russell Ranch", 987500, 13, 32, 195, True, "On the east side, off Empire Ranch Road.", "/russell-ranch/")]
+        ("Russell Ranch", 987500, 13, 32, 195, True, "On the east side, off Empire Ranch Road. The city plans a Highway 50 crossing there.", "/russell-ranch/")]
 def _fq(n, legend, opts):
     return f'<fieldset><legend>{legend}</legend>' + ''.join(f'<label><input type="radio" name="fit{n}" value="{v}"{" checked" if i == len(opts) - 1 else ""}> {t}</label>' for i, (v, t) in enumerate(opts)) + '</fieldset>'
 _fit = blk('<style>.s50fit{display:none}.js .s50fit{display:block}.s50fitq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px !important}'
@@ -2149,7 +2159,7 @@ _RATE = 1.19206901
 _VIL = [
  ("Mangini Ranch", "mangini", -121.1060, 38.6270, 2554, 2949, "The largest community. Both elementary schools, Prospector Park and most of the apartments are here.", ("Mangini Ranch", 16, 767500, "4 of 16", 0, 3330.36, "/mangini-ranch/")),
  ("Toll Brothers at Folsom Ranch", "toll", -121.1260, 38.6225, 918, 1130, "West of East Bidwell Street. It includes Regency, the 55 and over community.", ("Regency at Folsom Ranch", 46, 736950, "46 of 46", 286, 1565.08, "/regency-folsom-ranch/")),
- ("Russell Ranch", "russell", -121.0960, 38.6360, 907, 1025, "On the east side, off Empire Ranch Road.", ("Russell Ranch", 32, 987500, "13 of 32", 195, 2941.60, "/russell-ranch/")),
+ ("Russell Ranch", "russell", -121.0960, 38.6360, 907, 1025, "On the east side, off Empire Ranch Road. The city plans a Highway 50 crossing there.", ("Russell Ranch", 32, 987500, "13 of 32", 195, 2941.60, "/russell-ranch/")),
  ("White Rock Springs Ranch", "wrsr", -121.0906, 38.6306, 395, 395, "At the east end of Mangini Parkway. Every home the city lists here is finished.", ("White Rock Springs Ranch", 11, 922000, "3 of 11", 120, 4344.10, "/white-rock-springs-ranch/")),
  ("Broadstone Estates", "broadstone", -121.1057, 38.6417, 49, 81, "On the north side, near the freeway.", None),
  ("Enclave at Folsom Ranch", "enclave", None, None, 111, 111, "Every home the city lists here is finished.", None),
@@ -2689,7 +2699,6 @@ _V2.update({
    "Folsom's hospital is Dignity Health Mercy Hospital of Folsom, at 1650 Creekside Drive, north of Highway 50. Kaiser Permanente's Folsom Medical Offices are north of 50 too, at 2155 Iron Point Road, with urgent care and a pharmacy."),
  ],
  "/south-of-50/roads/": [
-  ("The city says two existing and two proposed interchanges will serve the area, and names Empire Ranch and Oak Avenue Parkway as the proposed ones. Neither has an opening date.", "The two proposed interchanges are Empire Ranch and Oak Avenue Parkway. Neither one has an opening date."),
   ("White Rock Road is the south edge of the area. It's being rebuilt, piece by piece, as part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills.",
    "White Rock Road is the south edge of the area, and it's being rebuilt a piece at a time. It's part of the Capital SouthEast Connector, a 34-mile expressway planned from Interstate 5 in Elk Grove to Highway 50 in El Dorado Hills."),
   ("The city planned it as a dedicated transit corridor, so local trips have a way across that isn't the freeway. The city says the corridor is meant to link to regional light rail, with local bus routes inside the area.",
